@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ce qui dépend de quoi · Atlas</title><meta name="description" content="Ce qu'Atlas garde autour du diff d'une feature, et pourquoi : les contrats dont d'autres dépendent, les flux qui subissent le changement sans en porter une ligne — et ce qu'il coupe quand plus rien n'en dépend."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/manuel/ce-qui-depend-de-quoi"><meta property="og:title" content="Ce qui dépend de quoi · Atlas"><meta property="og:description" content="Ce qu'Atlas garde autour du diff d'une feature, et pourquoi : les contrats dont d'autres dépendent, les flux qui subissent le changement sans en porter une ligne — et ce qu'il coupe quand plus rien n'en dépend."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/manuel/ce-qui-depend-de-quoi"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.D32RNicN.css"></head><body><header class="tete"><a class="marque" href="/atlas-site">🗺️ Atlas</a><nav><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main" aria-current="page">Manuel</a><a href="/atlas-site/articles">Écrits</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Changer de thème">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="Le manuel"><h2>Le manuel</h2><ol><li><a href="/atlas-site/manuel/prise-en-main">Prise en main</a></li><li><a href="/atlas-site/manuel/l-arbre">L&#39;Arbre</a></li><li><a href="/atlas-site/manuel/ce-qui-depend-de-quoi" aria-current="page">Ce qui dépend de quoi</a></li><li><a href="/atlas-site/manuel/le-code">Le Code</a></li><li><a href="/atlas-site/manuel/relire-et-endosser">Relire et endosser</a></li><li><a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers et inventaire</a></li><li><a href="/atlas-site/manuel/le-panneau-git">L&#39;onglet Git</a></li><li><a href="/atlas-site/manuel/le-tableau">Le Tableau</a></li><li><a href="/atlas-site/manuel/ticket-fils-et-journal">Ticket, fils et Journal</a></li><li><a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a></li><li><a href="/atlas-site/manuel/les-stacks-et-project-json">Les stacks et project.json</a></li><li><a href="/atlas-site/manuel/brancher-l-ia">Brancher l&#39;IA</a></li><li><a href="/atlas-site/manuel/ce-que-l-ia-lit-et-ecrit">Ce que l&#39;IA lit et écrit</a></li><li><a href="/atlas-site/manuel/quand-atlas-ne-voit-pas">Quand Atlas ne voit pas</a></li><li><a href="/atlas-site/manuel/la-ligne-de-commande">La ligne de commande</a></li><li><a href="/atlas-site/manuel/gitlab-et-github">GitLab et GitHub</a></li><li><a href="/atlas-site/manuel/le-clavier">Le clavier</a></li><li><a href="/atlas-site/manuel/les-precedents">Les précédents — retiré au 422</a></li><li><a href="/atlas-site/manuel/les-decisions-metier">Les décisions métier</a></li><li><a href="/atlas-site/manuel/le-glossaire">Le glossaire</a></li><li><a href="/atlas-site/manuel/la-recette">La recette</a></li><li><a href="/atlas-site/manuel/deposer-une-recette">Déposer une recette</a></li><li><a href="/atlas-site/manuel/les-panneaux-et-les-modules">Les panneaux et les modules</a></li><li><a href="/atlas-site/manuel/le-suivi-d-un-ticket">Le suivi d&#39;un ticket</a></li></ol></nav><article class="corps"><h1>Ce qui dépend de quoi</h1><p class="chapo">Ce qu&#39;Atlas garde autour du diff d&#39;une feature, et pourquoi : les contrats dont d&#39;autres dépendent, les flux qui subissent le changement sans en porter une ligne — et ce qu&#39;il coupe quand plus rien n&#39;en dépend.</p><blockquote>
+<p>Ce qu’Atlas garde autour du diff d’une feature, et pourquoi : les contrats dont d’autres dépendent,
+les flux qui subissent le changement sans en
+porter une ligne — et ce qu’il coupe quand plus rien n’en dépend.</p>
+</blockquote>
+<p>Cette page se lit sur les lignes de <a href="/atlas-site/manuel/l-arbre">l’Arbre</a>, qui en donne les dispositions, le
+vocabulaire et les raccourcis. Les mots qui reviennent ici : un <strong><a href="/atlas-site/manuel/le-glossaire#noeud">nœud</a></strong> est une ligne de
+l’<a href="/atlas-site/manuel/le-glossaire#arbre">Arbre</a> (un symbole, un fichier, un groupe) ; un <strong><a href="/atlas-site/manuel/le-glossaire#flux">flux</a></strong> est un chemin d’exécution complet, d’un
+point d’<a href="/atlas-site/manuel/le-glossaire#entree">entrée</a> jusqu’au bout de ce qu’il appelle ; la <strong><a href="/atlas-site/manuel/le-glossaire#couche">couche</a></strong> (controller, service, <a href="/atlas-site/manuel/le-glossaire#repo">repo</a>…) est ce
+que dit la couleur de sa <a href="/atlas-site/manuel/le-glossaire#pastille">pastille</a> ; un <strong><a href="/atlas-site/manuel/le-glossaire#angle-mort">angle mort</a></strong> est un endroit où le moteur a renoncé et le
+déclare ; <strong>endosser</strong> un nœud, c’est le relire et le valider, ce que décrit
+<a href="/atlas-site/manuel/relire-et-endosser">Relire et endosser</a>.</p>
+<h2 id="-contrat-dabord---par-quoi-commencer">« Contrat d’abord » : par quoi commencer</h2>
+<p>Au-dessus de la couche, Atlas classe chaque nœud sur un axe qui répond à <em>« par quoi je commence ? »</em>
+— la <strong><a href="/atlas-site/manuel/le-glossaire#classe">classe</a></strong>. Trois valeurs, un canal de rendu chacune :</p>
+<table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Ce que ça veut dire</th>
+<th>Comment ça se voit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="/atlas-site/manuel/le-glossaire#contrat">contrat</a></strong></td>
+<td>d’autres en dépendent</td>
+<td>le nom prend la teinte contrat, la pastille est un <code>c</code> à la même encre</td>
+</tr>
+<tr>
+<td><strong><a href="/atlas-site/manuel/le-glossaire#frontiere-non-comparee">frontière non comparée</a></strong></td>
+<td>une <a href="/atlas-site/manuel/le-glossaire#signature">signature</a> ou une route touchée, dont Atlas <strong>ne sait pas</strong> dire si elle a changé</td>
+<td>pastille entourée de tirets</td>
+</tr>
+<tr>
+<td><strong><a href="/atlas-site/manuel/le-glossaire#implementation">implémentation</a></strong></td>
+<td>du code confiné derrière un contrat</td>
+<td>rien du tout</td>
+</tr>
+</tbody>
+</table>
+<p>La troisième, la plus nombreuse, se tait pour que les deux autres se voient ; un <code>voir ↑</code> ne porte
+aucune classe. Survole la pastille et tu lis la <strong>preuve</strong> verbatim :
+<code>contrat — preuve convention : migration SQL</code> ; ouvre le nœud, la seconde ligne de l’en-tête du Code
+la porte aussi (<code>preuve : migration SQL</code>), atteignable au clavier. La frontière, elle, a pour preuve <code>default</code> : elle
+nomme une ignorance, jamais une mesure.</p>
+<h3 id="chaque-contrat-touché-est-une-ligne">Chaque contrat touché est une ligne</h3>
+<p>Un contrat que le <a href="/atlas-site/manuel/le-glossaire#diff">diff</a> touche est un <strong>nœud à part entière</strong> : il porte son nom — pas celui de son
+fichier —, son poids, son <a href="/atlas-site/manuel/le-glossaire#empreinte">empreinte</a> et son <a href="/atlas-site/manuel/le-glossaire#endossement">endossement</a>, et il se greffe sous le premier symbole, dans
+l’ordre des appels, du fichier qui importe <strong>ce nom-là</strong> ; les autres consommateurs reçoivent un
+<code>voir ↑</code>. Un fichier de surface qui déclare sept
+types et dont la <a href="/atlas-site/manuel/le-glossaire#feature">feature</a> en modifie deux donne donc deux lignes, et ce qui n’a pas bougé n’en donne
+aucune.</p>
+<p>Un type déclaré <strong>à côté de fonctions</strong> se pose sous chaque méthode touchée qui l’écrit dans sa
+<a href="/atlas-site/manuel/le-glossaire#signature">signature</a> <strong>et</strong> peut le désigner : il est déclaré dans son fichier, ou ce fichier l’importe du
+sien. Un homonyme ne compte pas — deux composants qui déclarent chacun leur <code>Props</code> gardent chacun le
+leur. Un type que personne n’emploie ainsi reste une ligne à part, sans hôte, quand son fichier se lit
+comme une surface de types ; ailleurs, l’angle mort « lignes sans nœud » compte ses lignes (<a href="/atlas-site/manuel/quand-atlas-ne-voit-pas">Quand Atlas
+ne voit pas</a>).</p>
+<p>Trois cas gardent le grain du fichier, et la ligne porte alors son nom : une surface de <strong>routes</strong> (un
+module de constantes) ne se scinde jamais ; un fichier dont Atlas ne lit aucun nom de type (un
+<code>.graphql</code>, importé par son chemin seul) ; un fichier dont le diff n’a touché <strong>aucune déclaration</strong> —
+un import changé en tête est vrai du fichier, d’aucun de ses contrats.</p>
+<blockquote>
+<p>⚠️ Ce grain est aussi celui de l’endossement. Ce qui avait été endossé sur un fichier de surface
+avant qu’il se scinde ne retrouve plus sa ligne : Atlas ne le perd pas en silence, il l’inscrit en
+angle mort <code>endossé sans nœud</code>, et c’est à toi de ré-endosser — il n’écrit jamais ta curation.</p>
+</blockquote>
+<p>Un contrat porte aussi le nombre de ses consommateurs : <code>↑ 3</code>, avec les noms en infobulle — sur sa ligne
+au survol et à la sélection. Ce sont ceux de <strong>ce type</strong>, désormais,
+et non ceux de son fichier.</p>
+<blockquote>
+<p>⚠️ <code>↑ 0</code> n’existe pas. Quand personne n’a lu les consommateurs (un <code>.sql</code>, un <code>.graphql</code>, un front
+hors diff), Atlas écrit <code>↑ ?</code> — <em>consommateurs non lus</em>. Ce n’est pas « personne n’en dépend ».</p>
+</blockquote>
+<h3 id="le-filtre--contrats-">Le filtre « contrats »</h3>
+<p>Dans la tête de l’Arbre, le bouton <code>contrats</code> (ou <code>Espace ← k</code>, l’Arbre étant montré) pose le <strong>filtre « contrats »</strong> : l’Arbre ne garde
+que ce dont d’autres dépendent — les contrats —, <strong>seulement ces nœuds, à plat</strong>, une occurrence chacun, sans le symbole qui les porte ni le chemin qui y mène : un filtre masque, il n’atténue rien. Le bouton dit combien la carte en porte ; posé, il dit ce qu’on voit.</p>
+<ul>
+<li>On y lit et on y navigue comme dans l’Arbre, parce que c’est l’Arbre : le rond à gauche, le clic qui ouvre le
+code, <code>0</code> et <code>1</code>–<code>4</code> qui endossent. Un contrat relu reste là, rond plein, son nom en encre plus discrète.</li>
+<li>Le filtre s’ajoute aux autres : une étape filtrée, une comparaison, « ★ seulement » gardent leur coupe, il
+n’en garde que les contrats.</li>
+<li>Il reste posé sur cette machine d’une feature à l’autre ; le bouton, <code>Espace ← k</code> ou « tout montrer » le retirent.</li>
+</ul>
+<p>Son voisin, le bouton <code>entrées</code> (ou <code>Espace ← e</code>), pose le <strong>filtre « entrées »</strong> : ne restent que ce par
+quoi le code est appelé — routes HTTP, crons, messages et sockets, appels d’un autre service, événements d’écran. Posés
+ensemble, les deux filtres gardent l’un ou l’autre.</p>
+<p>La tête d’un flux ne compte ni ses contrats ni ses frontières : la <a href="/atlas-site/manuel/le-glossaire#ventilation-par-classe">ventilation par classe</a> vit dans
+l’onglet <a href="/atlas-site/manuel/relire-et-endosser">Todo</a>.</p>
+<h2 id="un-filtre-masque-il-natténue-pas">Un filtre masque, il n’atténue pas</h2>
+<p>Aucune ligne d’Atlas n’est jamais rendue à demi transparente. Un filtre — <code>contrats</code>, <code>entrées</code>, une étape du Parcours, une loupe de repo ou d’impact — <strong>masque</strong> ce qu’il écarte ; quand il garde un chemin, ses dossiers restent à pleine encre. La sélection d’une ligne marque sa cible et son chemin, sans rien griser autour. Ce qui recule — un symbole déjà relu, un endossement périmé — recule par la <strong>couleur de son encre</strong>, pas par l’opacité : le texte reste lisible à tous les contrastes.</p>
+<h2 id="flux-travaillé-impact-par-ricochet">Flux travaillé, impact par ricochet</h2>
+<p>Un <strong><a href="/atlas-site/manuel/le-glossaire#flux-travaille">flux travaillé</a></strong> porte du code modifié : il reste dans l’Arbre, avec ses ronds — c’est ce qu’il y
+a à relire. Un <strong><a href="/atlas-site/manuel/le-glossaire#impact-par-ricochet">impact par ricochet</a></strong> est une entrée dont le chemin est intégralement <strong>intact</strong> :
+elle subit le changement sans en porter une ligne, donc elle quitte l’Arbre et descend dans une
+<strong><a href="/atlas-site/manuel/le-glossaire#bande">bande</a></strong>, tout en bas. Deux cas seulement l’y envoient : tout ce qu’elle atteint dans le diff est
+une surface (on la consomme, on ne l’exécute pas), ou elle n’atteint le diff que par des <code>voir ↑</code> —
+un autre flux, gardé, montre déjà tout ça.</p>
+<p>Toutes les bandes sont sous un seul séparateur, <strong>Impact par ricochet</strong>, sous-titré <em>flux non
+travaillés — <a href="/atlas-site/manuel/le-glossaire#contexte">contexte</a>, hors <a href="/atlas-site/manuel/le-glossaire#worklist">worklist</a></em>. Une bande par origine, et une bande
+tient sur une ligne au repos : le nom de l’origine et un compteur <code>7 flux · →1…→3</code> (<code>→1</code> seul quand
+toutes ses entrées sont au même degré). Le <strong><a href="/atlas-site/manuel/le-glossaire#degre">degré</a></strong> <code>→N</code> est le
+nombre de sauts prouvés jusqu’à l’origine : il trie, <strong>il ne filtre jamais</strong>.
+Chaque ligne se déplie sur son chemin complet, l’entrée en tête, l’origine au bout, chaque pas entre
+les deux marqué <code>(intact)</code>, et un bouton <code>↗ voir le code de cette entrée</code> ; cinq lignes d’emblée, le
+reste derrière <code>+ N autres ↓</code>. Ce sont des lignes de contexte : pas de <a href="/atlas-site/manuel/le-glossaire#rond">rond</a>, rien à valider. Quand
+aucun flux travaillé n’atteint l’origine, la bande s’ouvre d’office : c’est elle, le sujet de la carte.</p>
+<p>Deux badges font le lien depuis l’Arbre :</p>
+<ul>
+<li><strong><code>⊚ N</code></strong> sur un nœud modifié : N flux non travaillés consomment ce code. Clic = le <strong>tiroir
+d’impact</strong> s’ouvre sous l’Arbre et allume les occurrences du nœud (<code>voir ↑</code> comprises). Son en-tête
+dit combien sont visibles — et dit le zéro (<code>aucune occurrence visible dans l'Arbre</code>) au lieu de se
+taire. De là, <code>◎ situer dans l'Arbre</code> passe à la loupe d’impact — l’une des trois loupes de
+<a href="/atlas-site/manuel/l-arbre">l’Arbre</a> —, <code>✕ Échap</code> ferme.</li>
+<li><strong><code>⋔ N</code></strong> sur la tête d’un flux : N <strong>autres</strong> flux mènent au même code. Atlas ne tranche pas
+laquelle est la vraie porte d’entrée, il le dit. Quand une bande correspond, le clic ouvre le même
+tiroir ; sinon le badge informe sans promettre le clic.</li>
+</ul>
+<p>Ricochet et « <a href="/atlas-site/manuel/le-glossaire#usages">usages</a> » ne se fondent jamais : le premier est fait d’appels <strong>prouvés</strong>, le second
+d’une recherche par nom.</p>
+<h2 id="ce-que-larbre-range-et-ce-quil-coupe">Ce que l’Arbre range, et ce qu’il coupe</h2>
+<p><strong>Le <a href="/atlas-site/manuel/le-glossaire#contexte-sterile">contexte stérile</a> est élagué</strong>, à toute profondeur : un nœud de code intact dont rien, en dessous,
+ne dit quoi que ce soit de la feature disparaît. Ne s’élaguent jamais ce qui porte du diff, ce qui
+produit un fait prouvé (<a href="/atlas-site/manuel/le-glossaire#appel-reseau">appel réseau</a>, contrat référencé, impact), ce qui porte une identité que la
+feature touche ailleurs, ce dont quelqu’un a parlé dans un <a href="/atlas-site/manuel/le-glossaire#fil">fil</a>, et les <code>voir ↑</code> — c’est leur
+occurrence pleine, ailleurs, qui décide pour eux. Une entrée modifiée garde toujours son <strong>premier
+saut vers une autre classe</strong>.</p>
+<p>Cinq groupes rassemblent par repo ce qui n’a pas de flux — en vue par flux seulement —, répartis
+entre deux zones sous les flux. Un groupe qui contient au moins une ligne touchée va sous
+<strong>Reste du diff</strong> (<em>hors flux, rangé par repo</em>) : c’est du diff, il se relit. Un groupe sans aucune
+ligne touchée descend plus bas, en dernier, sous <strong>Hors du diff</strong> (<em>rien de touché ici — ce qui
+appelle ou cite la feature</em>) : il éclaire, rien ne s’y endosse. Les deux derniers du tableau y vont
+toujours.</p>
+<table>
+<thead>
+<tr>
+<th>Groupe</th>
+<th>Ce qu’il contient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>N fichiers touchés hors flux</code></td>
+<td>des fichiers modifiés qu’aucun flux n’atteint (<code>N fichiers supprimés</code> s’ils le sont tous)</td>
+</tr>
+<tr>
+<td><code>N infra transverse (guards, interceptors…)</code></td>
+<td>des transverses modifiés qu’Atlas n’a rattachés à aucun endpoint</td>
+</tr>
+<tr>
+<td><code>🗂 N de côté</code></td>
+<td>rangé par la config, plié par l’IA, ou binaire — jamais supprimé, sa raison au survol</td>
+</tr>
+<tr>
+<td><code>💬 N commentés hors diff</code></td>
+<td>des symboles <a href="/atlas-site/manuel/le-glossaire#hors-du-diff">hors du diff</a> sur lesquels un fil est ancré (ou <code>— repo hors feature</code>)</td>
+</tr>
+<tr>
+<td><code>⇄ N appelants hors diff</code></td>
+<td>des appelants prouvés d’un endpoint de la feature, qui vivent hors du diff</td>
+</tr>
+</tbody>
+</table>
+<p>Les deux derniers sont ouverts d’emblée, les trois premiers repliés. Ce qui est « de côté » n’a pas de
+rond d’état et ne compte dans aucun reste.</p>
+<h2 id="ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</h2>
+<ul>
+<li><strong>Il ne dit pas si une signature a changé.</strong> C’est ce que « frontière non comparée » déclare.</li>
+<li><strong>Il ne retire jamais du diff.</strong> Ce qui est « de côté » est plié, pas supprimé ; ce que l’élagage
+coupe est du code intact, jamais du code modifié.</li>
+<li><strong>Il n’écrit jamais ta curation.</strong> Un endossement qui ne retrouve plus sa ligne devient l’angle
+mort <code>endossé sans nœud</code> — un endroit où le moteur dit ce qu’il constate au lieu de le combler —,
+et c’est à toi de ré-endosser.</li>
+</ul>
+<h2 id="limites-connues">Limites connues</h2>
+<ul>
+<li><strong>Les lignes d’une surface qui ne sont dans aucune déclaration</strong> — les imports, surtout — n’ont plus
+de porteur depuis que chaque contrat touché est une ligne : elles ne sont comptées nulle part. Atlas
+sous-compte plutôt que de mentir, mais c’est un choix, pas une fatalité.</li>
+<li><strong>La remontée vers les appelants a un plafond de profondeur</strong>, et les appelants d’un composant front
+vivent dans les templates, hors de portée d’une recherche dans les <code>.ts</code>. Dans les deux cas Atlas le
+déclare en angle mort au lieu de conclure « aucun appelant ».</li>
+</ul>
+<nav class="suite" aria-label="Page suivante et précédente"><a href="/atlas-site/manuel/l-arbre"><small>← précédent</small>L&#39;Arbre</a><a class="droite" href="/atlas-site/manuel/le-code"><small>suivant →</small>Le Code</a></nav></article><nav class="cote toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ul><li><a href="#-contrat-dabord---par-quoi-commencer">« Contrat d’abord » : par quoi commencer</a></li><li><a class="h3" href="#chaque-contrat-touché-est-une-ligne">Chaque contrat touché est une ligne</a></li><li><a class="h3" href="#le-filtre--contrats-">Le filtre « contrats »</a></li><li><a href="#un-filtre-masque-il-natténue-pas">Un filtre masque, il n’atténue pas</a></li><li><a href="#flux-travaillé-impact-par-ricochet">Flux travaillé, impact par ricochet</a></li><li><a href="#ce-que-larbre-range-et-ce-quil-coupe">Ce que l’Arbre range, et ce qu’il coupe</a></li><li><a href="#ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</a></li><li><a href="#limites-connues">Limites connues</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — suivi et validation de code.</span><a href="/atlas-site/manuel/prise-en-main">Manuel</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

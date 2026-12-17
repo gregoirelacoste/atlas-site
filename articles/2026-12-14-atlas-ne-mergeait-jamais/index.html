@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atlas ne mergeait jamais. Maintenant il merge, mais il te montre la commande · Atlas</title><meta name="description" content="Pendant trois mois, la règle d'Atlas tenait en une ligne : lire, jamais agir. Pourquoi on l'a assouplie pour l'onglet Git, et où on a posé la frontière à la place."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/articles/2026-12-14-atlas-ne-mergeait-jamais"><meta property="og:title" content="Atlas ne mergeait jamais. Maintenant il merge, mais il te montre la commande · Atlas"><meta property="og:description" content="Pendant trois mois, la règle d'Atlas tenait en une ligne : lire, jamais agir. Pourquoi on l'a assouplie pour l'onglet Git, et où on a posé la frontière à la place."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/articles/2026-12-14-atlas-ne-mergeait-jamais"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.D32RNicN.css"></head><body><header class="tete"><a class="marque" href="/atlas-site">🗺️ Atlas</a><nav><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main">Manuel</a><a href="/atlas-site/articles" aria-current="page">Écrits</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Changer de thème">◐</button></nav></header><main class><article class="corps" style="margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem;"><div style="color: var(--encre-2); font-size: .85rem;">14 décembre 2026</div><h1 id="atlas-ne-mergeait-jamais-maintenant-il-merge-mais-il-te-montre-la-commande">Atlas ne mergeait jamais. Maintenant il merge, mais il te montre la commande</h1>
+<p>Jusqu’au 11 décembre, la page où Atlas se décrit disait, dans sa liste de ce qu’il ne fait pas :
+« Il ne fusionne rien — <code>pull --ff-only</code>, et le refus de git rendu tel quel — et ne supprime
+jamais une branche ni un worktree : il montre la commande, il ne la lance pas. »</p>
+<p>C’était une bonne règle. Atlas lit des dépôts qui ne sont pas les siens, souvent pendant que
+quelqu’un d’autre y travaille, et sa valeur tient à ce que ce qu’il montre est exact. Un outil qui
+ne fait que lire ne peut pas abîmer ce qu’il lit. La règle se vérifiait d’un coup d’œil : pas de
+<code>merge</code> dans le code, on dormait tranquille. Elle avait pourtant un coût.</p>
+<h2 id="ce-que-coûtait--il-montre-la-commande-">Ce que coûtait « il montre la commande »</h2>
+<p>Tu relis la fonctionnalité d’<code>alice</code> sur <code>projet-api</code>. Sa branche est en retard sur <code>master</code>, il
+faut la mettre à jour avant de juger quoi que ce soit. Atlas le voit et te l’écrit : « divergée ».
+Puis tu copies, tu changes de fenêtre, tu retrouves le bon dossier — celui du worktree, pas celui
+d’à côté —, tu colles, tu reviens. Dix fois par jour, sur trois dépôts.</p>
+<p>Ce n’est pas la commande qui est dangereuse, c’est le dossier dans lequel on la lance. Atlas sait
+lequel est le principal, lequel est un worktree, ce qui est commité et ce qui ne l’est pas. En
+refusant d’agir, il laissait à l’humain la partie du geste où l’humain se trompe, et gardait pour
+lui celle où il ne se trompe pas.</p>
+<h2 id="un-journal-comme-dans-un-ide">Un journal, comme dans un IDE</h2>
+<p>Le 11 décembre, l’onglet a été refait sur le modèle du journal d’un IDE : un dépôt à la fois, une
+pastille par dépôt (au-delà de six, un sélecteur qui met en tête ceux qui demandent un geste),
+l’historique au centre avec une couleur par branche, et à gauche l’arbre — <code>master</code> et ses
+semblables au couloir zéro, les worktrees, les branches groupées par préfixe, les remotes, les
+tags. Et ce journal a un clic droit : basculer, créer une branche ou un worktree, merger, rebaser,
+cherry-picker, réinitialiser, revert, pousser, nettoyer les worktrees disparus, retirer un worktree.</p>
+<h2 id="où-poser-la-frontière">Où poser la frontière</h2>
+<p>Il a fallu décider ce qui remplace « Atlas n’écrit jamais ». La nouvelle règle est plus longue, et
+c’est le prix de la précision : <strong>Atlas n’agit que sur un geste humain, et ce geste ne part
+qu’après avoir été montré.</strong></p>
+<p>Chaque geste passe par une confirmation qui dit quatre choses : la commande exacte, écrite telle
+qu’on la taperait (<code>git -C /home/moi/dev/acme/projet-api merge --no-edit feature/paiement</code>), le
+dossier où elle s’exécute, la conséquence en une phrase, et le nombre de modifications non
+commitées. Tant que tu n’as pas confirmé, le serveur ne renvoie que cet aperçu. Deux conséquences,
+telles qu’elles s’affichent :</p>
+<blockquote>
+<p>Réécrit l’historique de <code>feature/paiement</code>. Déjà sur un remote, il faudra un push
+–force-with-lease.</p>
+</blockquote>
+<blockquote>
+<p><code>feature/paiement</code> revient à ce commit et les fichiers du dossier principal aussi : les
+modifications non commitées sont PERDUES.</p>
+</blockquote>
+<p>Elles sont écrites pour quelqu’un de pressé.</p>
+<h2 id="ce-qui-est-refusé-davance">Ce qui est refusé d’avance</h2>
+<p>La confirmation ne suffit pas, et plusieurs choses sont refusées avant même qu’on te la présente :</p>
+<ul>
+<li><strong>un dossier pas propre</strong> quand le geste exige qu’il le soit : « 2 modifs non commitées dans le
+dossier principal : commit ou stash d’abord » ;</li>
+<li><strong>un dossier qu’Atlas n’a pas pu lire</strong> : l’ignorance ne vaut pas « propre » — oui, non, ou je n’ai
+pas pu regarder, jamais deux ;</li>
+<li><strong>une opération déjà en cours</strong> : un merge resté en plan se termine ou s’abandonne d’abord.</li>
+</ul>
+<p>Et deux choses ne se font jamais. Un push n’est <strong>jamais forcé</strong> : si le remote a des commits que ta
+branche n’a pas, c’est git qui refuse, et son refus est rendu tel quel. Et aucun geste ne supprime
+une branche. Retirer un worktree, oui — git refuse s’il porte des modifications.</p>
+<p>Sur un conflit, le geste reste « en cours » et l’écran propose d’abandonner : l’équivalent de
+<code>git merge --abort</code>, ou du même verbe pour un rebase, un cherry-pick, un revert. On ne résout pas un
+conflit dans Atlas : on l’abandonne, ou on le termine dans son éditeur.</p>
+<h2 id="ce-qui-na-pas-bougé">Ce qui n’a pas bougé</h2>
+<p><strong>Atlas n’écrit toujours pas dans l’index d’un repo qu’il lit</strong> : ses lectures passent par une copie
+privée, pour qu’une relecture ne verrouille jamais le <code>git status</code> que tu lances à côté.
+<strong>Il ne fait toujours ni <code>add</code>, ni <code>commit</code>, ni <code>stash</code>.</strong> Et <strong>ton IA n’a aucun accès à ces gestes</strong> :
+ils partent d’un clic, pas d’un outil qu’un agent pourrait appeler. C’était la vraie crainte derrière
+l’ancienne règle — pas qu’un humain clique sur « merger », mais qu’une session de code, dans une
+boucle, finisse par le faire sans que personne n’ait lu la commande. Là, rien n’a bougé.</p>
+<h2 id="ce-quon-ne-sait-pas-encore">Ce qu’on ne sait pas encore</h2>
+<p>On ne sait pas si ces quatre informations suffisent. La conséquence est écrite à la main, geste par
+geste, et un geste de plus demandera de savoir la dire aussi bien. On ne sait pas non plus si la
+confirmation, à force, se lit : un dialogue validé cent fois par semaine devient un réflexe. La seule
+défense, pour l’instant, est de refuser tôt et de ne rien dire quand il n’y a rien à dire.</p>
+<p>Et la règle qui se lisait d’un coup d’œil n’existe plus : il faut maintenant lire la liste des gestes
+pour savoir ce qu’Atlas peut faire à tes dépôts. C’est un recul réel, accepté en connaissance de
+cause : une règle simple qui oblige à quitter l’écran dix fois par jour finit contournée, et une
+règle contournée ne protège plus rien.</p>
+</article></main><footer class="pied"><div class="dedans"><span>Atlas — suivi et validation de code.</span><a href="/atlas-site/manuel/prise-en-main">Manuel</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>
