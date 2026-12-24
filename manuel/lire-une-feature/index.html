@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lire une feature · Atlas</title><meta name="description" content="Du moment où la feature s'ouvre jusqu'au dernier nœud relu : ce qui s'affiche, dans quel ordre, comment réduire la lecture à une étape ou à un critère, et ce qu'Atlas t'avoue ne pas savoir."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/manuel/lire-une-feature"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/lire-une-feature"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/reading-a-feature"><meta property="og:title" content="Lire une feature · Atlas"><meta property="og:description" content="Du moment où la feature s'ouvre jusqu'au dernier nœud relu : ce qui s'affiche, dans quel ordre, comment réduire la lecture à une étape ou à un critère, et ce qu'Atlas t'avoue ne pas savoir."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/manuel/lire-une-feature"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site">🗺️ Atlas</a><nav><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main" aria-current="page">Manuel</a><a href="/atlas-site/articles" class="large">Écrits</a><a class="langue" href="/atlas-site/en/manual/reading-a-feature" hreflang="en" lang="en" title="Read this page in English">English</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Changer de thème">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="Le manuel"><h2>Le manuel</h2><ol><li><a href="/atlas-site/manuel/prise-en-main">Prise en main</a></li><li><a href="/atlas-site/manuel/lire-une-feature" aria-current="page">Lire une feature</a></li><li><a href="/atlas-site/manuel/ce-qui-depend-de-quoi">Ce qui dépend de quoi</a></li><li><a href="/atlas-site/manuel/le-code">Le Code</a></li><li><a href="/atlas-site/manuel/relire-et-endosser">Relire et endosser</a></li><li><a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers et inventaire</a></li><li><a href="/atlas-site/manuel/le-panneau-git">L&#39;onglet Git</a></li><li><a href="/atlas-site/manuel/le-tableau">Le Tableau</a></li><li><a href="/atlas-site/manuel/ticket-fils-et-journal">Ticket, fils et Journal</a></li><li><a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a></li><li><a href="/atlas-site/manuel/les-stacks-et-project-json">Les stacks et project.json</a></li><li><a href="/atlas-site/manuel/brancher-l-ia">Brancher l&#39;IA</a></li><li><a href="/atlas-site/manuel/ce-que-l-ia-lit-et-ecrit">Ce que l&#39;IA lit et écrit</a></li><li><a href="/atlas-site/manuel/quand-atlas-ne-voit-pas">Quand Atlas ne voit pas</a></li><li><a href="/atlas-site/manuel/la-ligne-de-commande">La ligne de commande</a></li><li><a href="/atlas-site/manuel/gitlab-et-github">GitLab et GitHub</a></li><li><a href="/atlas-site/manuel/le-clavier">Le clavier</a></li><li><a href="/atlas-site/manuel/les-decisions-metier">Les décisions métier</a></li><li><a href="/atlas-site/manuel/le-glossaire">Le glossaire</a></li><li><a href="/atlas-site/manuel/la-recette">La recette</a></li><li><a href="/atlas-site/manuel/deposer-une-recette">Déposer une recette</a></li><li><a href="/atlas-site/manuel/les-panneaux-et-les-modules">Les panneaux et les modules</a></li><li><a href="/atlas-site/manuel/le-suivi-d-un-ticket">Le suivi d&#39;un ticket</a></li></ol></nav><article class="corps"><h1>Lire une feature</h1><p class="chapo">Du moment où la feature s&#39;ouvre jusqu&#39;au dernier nœud relu : ce qui s&#39;affiche, dans quel ordre, comment réduire la lecture à une étape ou à un critère, et ce qu&#39;Atlas t&#39;avoue ne pas savoir.</p><p>Une <strong><a href="/atlas-site/manuel/le-glossaire#feature">feature</a></strong>, c’est un ticket ou une branche, avec le code modifié dans tous les dépôts qu’il
+touche. Ce code modifié est son <strong><a href="/atlas-site/manuel/le-glossaire#diff">diff</a></strong>. Atlas le découpe en <strong><a href="/atlas-site/manuel/le-glossaire#noeud">nœuds</a></strong> : une méthode, une
+fonction, un type, l’en-tête d’une classe, ou un fichier entier. Lire une feature, c’est passer de nœud en nœud, dans un
+ordre qui suit les appels, et endosser ce que tu as compris.</p>
+<h2 id="ce-qui-souvre">Ce qui s’ouvre</h2>
+<p>Clique une feature dans le module Features (<code>Espace d</code>). Trois panneaux travaillent ensemble :</p>
+<table>
+<thead>
+<tr>
+<th>Où</th>
+<th>Quoi</th>
+<th>À quoi ça sert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>à gauche</td>
+<td><strong>Fichiers › Ce ticket</strong></td>
+<td>la liste de ce qui a changé, rangée par dossier et numérotée dans l’ordre de lecture</td>
+</tr>
+<tr>
+<td>au centre</td>
+<td><strong>le Code</strong>, en <strong>Lecture</strong></td>
+<td>tous les changements à la suite, du premier nœud au dernier</td>
+</tr>
+<tr>
+<td>à droite</td>
+<td><strong>Résolution</strong></td>
+<td>ce qui reste (Todo), les étapes (Parcours), les critères, les fils, l’historique</td>
+</tr>
+</tbody>
+</table>
+<p>Le Code s’ouvre sur le premier nœud de l’ordre, que la feature ait un <a href="/atlas-site/manuel/le-glossaire#parcours">parcours</a> écrit ou non. Tu
+peux commencer à lire tout de suite, sans rien choisir. Les panneaux se cachent et s’agrandissent :
+<a href="/atlas-site/manuel/les-panneaux-et-les-modules">Les panneaux et les modules</a>.</p>
+<p>Sans feature ouverte, Ce ticket n’a rien à montrer : <a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers</a> reste sur Projet,
+l’explorateur de tous tes dépôts.</p>
+<h2 id="lordre-de-lecture">L’ordre de lecture</h2>
+<p>L’ordre des fichiers dans un dossier ne dit rien du code. Atlas en calcule un autre, à partir des appels
+qu’il a prouvés :</p>
+<ol>
+<li><strong>Les <a href="/atlas-site/manuel/le-glossaire#contrat">contrats</a> d’abord</strong> : les types, DTO, entités, migrations. D’autres en dépendent ; les lire en
+premier donne le vocabulaire du reste.</li>
+<li><strong>Puis chaque <a href="/atlas-site/manuel/le-glossaire#flux">flux</a></strong>, un chemin d’exécution qui part d’une <a href="/atlas-site/manuel/le-glossaire#entree">entrée</a> (une route HTTP, une
+tâche planifiée…). Atlas descend <strong>de l’appelant vers l’appelé</strong>, jusqu’au bout d’une branche avant de passer
+à la suivante.</li>
+<li><strong>Le reste à la fin</strong> : les nœuds qu’aucun appel prouvé ne relie aux autres.</li>
+</ol>
+<p>Un nœud n’apparaît qu’une fois, même si trois endroits l’appellent. L’ordre d’une feature entière ne contient que ce
+qui s’endosse : ni les tests, ni leur décor, ni ce qui est rangé <a href="/atlas-site/manuel/le-glossaire#de-cote">de côté</a>.</p>
+<p>Chaque nœud dit pourquoi il est là. L’appel, le cas le plus courant, ne se dit qu’au survol du numéro ; les autres mots
+s’écrivent en clair :</p>
+<table>
+<thead>
+<tr>
+<th>Mot</th>
+<th>Ce qu’il veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contrat</code></td>
+<td>une surface dont d’autres dépendent</td>
+</tr>
+<tr>
+<td><code>entrée</code></td>
+<td>un chemin commence ici : rien, dans ce que tu lis, ne l’appelle (<code>entrée de l’étape</code>, <code>entrée du critère</code>)</td>
+</tr>
+<tr>
+<td><code>appelé par …</code></td>
+<td>ce qui l’appelle, nommé, même si cet appelant n’a pas changé et n’est pas dans la liste</td>
+</tr>
+<tr>
+<td><code>départ</code></td>
+<td>une entrée ajoutée pour montrer par où l’on arrive, alors qu’elle n’est pas dans ce que tu as choisi (<code>départ · hors étape</code>, <code>départ · hors critère</code>)</td>
+</tr>
+<tr>
+<td><code>sans appel prouvé</code></td>
+<td>Atlas n’a trouvé aucun appel qui le relie aux autres</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <code>sans appel prouvé</code> ne veut pas dire « personne ne l’appelle ». Atlas ne pose un appel que s’il l’a prouvé ;
+un hook, un événement ou une injection peuvent lui échapper.</p>
+</blockquote>
+<h2 id="fichiers--ce-ticket--la-liste-numérotée">Fichiers › Ce ticket : la liste numérotée</h2>
+<p>La liste range le diff par dépôt, puis par dossier, puis par fichier. Dépôts et dossiers sont ouverts ; un fichier est
+replié sur son nom, et son chevron (ou <code>→</code>) montre ses nœuds. <strong>Un numéro</strong> devant chaque nœud donne sa place dans
+l’ordre de lecture : deux nœuds voisins dans un fichier peuvent porter 4 et 19.</p>
+<p>En tête, un repère reste collé pendant que la liste défile :</p>
+<ul>
+<li>le titre de ce que tu lis, et le compte : « 12 nœuds dans 5 fichiers » ;</li>
+<li>les numéros, entre deux boutons <code>◀</code> et <code>▶</code> ; au-delà de douze nœuds, seuls les voisins du nœud courant, le
+premier et le dernier restent, avec une jauge ;</li>
+<li>où tu en es : « 3/12 », le nom du nœud, son fichier et son mot.</li>
+</ul>
+<p>Un clic sur un numéro ou sur une ligne mène le Code à ce nœud. Dans l’autre sens, quand tu fais défiler le Code, le
+repère et la ligne sélectionnée suivent. Les comptes par dossier, les crans ① à ④ et le clic droit sont décrits dans
+<a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers et inventaire</a>.</p>
+<h3 id="ne-garder-que-les-contrats-ou-les-entrées">Ne garder que les contrats, ou les entrées</h3>
+<p>Deux boutons, <code>contrats</code> et <code>entrées</code>, réduisent la liste <strong>et</strong> la lecture : le Code ne montre plus que ces nœuds-là, et
+les numéros se refont. <code>Espace ← k</code> et <code>Espace ← e</code> font la même chose au clavier. Allumés ensemble, ils gardent l’un ou
+l’autre. Ils restent posés d’une feature à la suivante sur cette machine : si une liste te paraît courte, regarde-les d’abord.</p>
+<h2 id="la-lecture--le-code-à-la-suite">La Lecture : le Code à la suite</h2>
+<p>Au centre, les changements de tous les nœuds s’enchaînent dans une seule page. La tête dit ce que tu lis (« Toute la
+feature »), le nombre de nœuds, les lignes à relire et combien sont relus. Tout en bas, « Fin · 12 nœuds ».</p>
+<p>Chaque nœud montre ses lignes changées et trois lignes autour. Le reste est replié et se déplie d’un clic : « ⋯ 40 lignes
+inchangées · déplier », ou « ⋯ 12 lignes d’autres nœuds · déplier » quand ces lignes se lisent ailleurs dans l’ordre. Le
+code se charge quand tu approches : une longue feature s’ouvre aussi vite qu’une courte.</p>
+<h3 id="len-tête-dun-nœud">L’en-tête d’un nœud</h3>
+<p>L’en-tête reste collé en haut tant que tu es dans son nœud. C’est lui qui te dit ce que tu lis, et ce que tu endosses :</p>
+<table>
+<thead>
+<tr>
+<th>Dans l’en-tête</th>
+<th>Ce que ça dit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>le numéro</td>
+<td>la place dans l’ordre, la même que dans Fichiers</td>
+</tr>
+<tr>
+<td>le nom, puis le fichier</td>
+<td>le symbole, et où il vit</td>
+</tr>
+<tr>
+<td><code>contrat</code>, <code>entrée</code>, <code>départ</code>…</td>
+<td>pourquoi il est là ; rien pour un appel ordinaire</td>
+</tr>
+<tr>
+<td><code>+12 −3</code></td>
+<td>les lignes ajoutées et supprimées</td>
+</tr>
+<tr>
+<td><strong>Ouvrir seul</strong></td>
+<td>montre ce nœud seul, avec tous les outils du Code</td>
+</tr>
+<tr>
+<td><strong>1 2 3 4</strong></td>
+<td>endosse ce nœud avec cette note ; un clic sur la note posée la retire</td>
+</tr>
+</tbody>
+</table>
+<p>Une source qui manque se dit à sa place : « source introuvable », « pas de source liée » ou « aucun changement dans ce
+nœud ». La lecture continue au nœud suivant.</p>
+<h3 id="avancer">Avancer</h3>
+<table>
+<thead>
+<tr>
+<th>Geste</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>la molette, ou <code>Alt+↓</code> et <code>Alt+↑</code></td>
+<td>faire défiler le Code, sans quitter la liste</td>
+</tr>
+<tr>
+<td><code>n</code> et <code>Maj+n</code></td>
+<td>le changement suivant, le précédent, d’un nœud à l’autre</td>
+</tr>
+<tr>
+<td>un clic sur une ligne ou un numéro de Fichiers</td>
+<td>aller à ce nœud</td>
+</tr>
+<tr>
+<td><code>Alt+←</code> et <code>Alt+→</code></td>
+<td>revenir à la vue d’avant, ravancer</td>
+</tr>
+</tbody>
+</table>
+<p>Au bout, <code>n</code> s’arrête et le dit : « n — dernier changement de la lecture ».</p>
+<h3 id="ouvrir-un-nœud-seul">Ouvrir un nœud seul</h3>
+<p>La Lecture montre un diff simple. Pour éditer (<code>F4</code>), comparer <a href="/atlas-site/manuel/le-glossaire#cote-a-cote">côte à côte</a> ou voir qui a écrit chaque
+ligne, clique <strong>Ouvrir seul</strong>. Deux boutons de la barre du Code font le va-et-vient : <strong>Lecture</strong> (<code>Espace ↑ l</code>) et
+<strong>Fichier</strong> (<code>Espace ↑ o</code>), qui ouvre le nœud en haut de l’écran. <code>Échap</code> ramène à la Lecture.</p>
+<p>Un <a href="/atlas-site/manuel/le-glossaire#fil">fil</a>, lui, s’écrit sans quitter la Lecture : clique le numéro d’une ligne. Un fichier que l’ordre ne contient pas
+(un test, un fichier de Projet) s’ouvre seul, lui aussi. Tout ce que sait faire le Code est dans <a href="/atlas-site/manuel/le-code">Le Code</a>.</p>
+<h2 id="endosser-au-fil-du-défilement">Endosser au fil du défilement</h2>
+<p><strong>Endosser</strong>, c’est dire « j’ai relu ce code ». Tu n’as pas à sélectionner quoi que ce soit : les touches visent le nœud
+dont l’en-tête est collé en haut.</p>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>endosser, sans note</td>
+</tr>
+<tr>
+<td><code>1</code> à <code>4</code></td>
+<td>endosser avec une note de criticité</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>« je n’ai <a href="/atlas-site/manuel/le-glossaire#pas-compris">pas compris</a> »</td>
+</tr>
+</tbody>
+</table>
+<p>Son <a href="/atlas-site/manuel/le-glossaire#rond">rond</a> se remplit dans Fichiers, le compte de la tête avance, et le Code ne bouge pas : tu continues à défiler. Si
+le code change après ton passage, le nœud passe « <a href="/atlas-site/manuel/le-glossaire#a-revoir">à revoir</a> ». Les notes, ce qui périme un endossement et ce qui
+ne s’endosse pas : <a href="/atlas-site/manuel/relire-et-endosser">Relire et endosser</a>.</p>
+<p>Pour reprendre plus tard, l’onglet Todo de <a href="/atlas-site/manuel/le-suivi-d-un-ticket">Résolution</a> a un bouton <strong>Commencer la lecture</strong>, qui devient <strong>Reprendre
+la lecture</strong> : il t’amène au premier nœud pas encore relu, dans l’ordre.</p>
+<h2 id="lire-une-étape-ou-un-critère">Lire une étape ou un critère</h2>
+<p>Une grosse feature se lit mieux par morceaux. Résolution en propose deux sortes, et le geste est le même :</p>
+<ul>
+<li><strong>une étape du Parcours</strong> : un moment du voyage de la donnée, écrit par l’IA. Sans étapes écrites, Atlas
+coupe l’ordre en <a href="/atlas-site/manuel/le-glossaire#seance">séances</a> d’environ 400 lignes ;</li>
+<li><strong>un <a href="/atlas-site/manuel/le-glossaire#critere">critère</a></strong> : ce que le ticket demande, avec les symboles qui y répondent.</li>
+</ul>
+<p>Un clic <strong>réduit</strong> la lecture à ses nœuds. Ce ticket ne garde qu’eux, renumérotés à partir de 1, leurs fichiers ouverts ; le Code
+enchaîne les mêmes, dans le même ordre ; la tête porte la phrase de l’étape ou du critère. Une autre étape remplace la
+première. Pour revenir à toute la feature, reclique l’étape, ou clique la croix en tête de Ce ticket.</p>
+<p>Trois cas particuliers :</p>
+<ul>
+<li>L’entrée qui mène à l’étape n’en fait pas partie ? Atlas l’ajoute devant, marquée <code>départ · hors étape</code>, pour que tu
+saches d’où l’on vient.</li>
+<li>Les filtres <code>contrats</code> et <code>entrées</code> s’appliquent aussi à l’étape. S’ils ne laissent rien, la liste l’écrit : « Cette
+étape n’a aucun nœud dans Ce ticket avec ces filtres. »</li>
+<li>Un critère sans symbole se déplie dans Résolution, sans toucher à la lecture.</li>
+</ul>
+<p><strong>Ce qu’aucune étape ne cite</strong> a sa ligne au Parcours. Lis-la : c’est là que se cache ce que le récit a oublié. Le Parcours, les Critères
+et les comparaisons de l’historique sont détaillés dans <a href="/atlas-site/manuel/le-suivi-d-un-ticket">Le suivi d’un ticket</a>.</p>
+<h2 id="lire-la-ligne-dun-nœud">Lire la ligne d’un nœud</h2>
+<p>Dans Ce ticket, une ligne porte peu de signes, et chacun a un seul sens.</p>
+<p><strong>Le <a href="/atlas-site/manuel/le-glossaire#rond">rond</a></strong>, à gauche, dit si tu l’as relu. Un nœud qui ne s’endosse pas n’en a pas.</p>
+<p><strong>La <a href="/atlas-site/manuel/le-glossaire#pastille">pastille</a></strong>, devant le nom, dit deux choses. Sa couleur est la <strong><a href="/atlas-site/manuel/le-glossaire#couche">couche</a></strong>, le rôle du code dans l’architecture :</p>
+<table>
+<thead>
+<tr>
+<th>Couche</th>
+<th>Couleur</th>
+<th>Quoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controller</td>
+<td>rouge</td>
+<td>point d’entrée HTTP ou inter-service</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>jaune</td>
+<td>logique métier (la couche par défaut)</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td>bleu</td>
+<td>accès aux données</td>
+</tr>
+<tr>
+<td>Inter-service</td>
+<td>violet</td>
+<td>appel réseau vers un autre service</td>
+</tr>
+<tr>
+<td>Helper</td>
+<td>vert</td>
+<td>utilitaire</td>
+</tr>
+<tr>
+<td>Contrat</td>
+<td>orange</td>
+<td>surface publique : entité, DTO, type, enum, constante</td>
+</tr>
+</tbody>
+</table>
+<p>Ce sont les couleurs de départ ; ton projet peut les changer (<a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a>). La lettre dit le
+<strong><a href="/atlas-site/manuel/le-glossaire#grain">grain</a></strong> : <code>m</code> méthode, <code>ƒ</code> fonction, <code>c</code> constante ou contrat, <code>C</code> classe, <code>T</code> type, <code>f</code> fichier, <code>⇄</code> appel réseau.</p>
+<p><strong>Le nom</strong> s’écrit <code>Nom()</code> pour ce qui s’exécute, <code>Nom { }</code> pour l’en-tête d’une classe : ses décorateurs, son <code>extends</code>. Il est
+<strong>vert</strong> quand le code est né de la feature, <strong>barré</strong> quand elle l’a supprimé. Un contrat neuf garde la couleur du contrat : le mot « neuf » se lit
+au survol. Un nom gris en italique est un <a href="/atlas-site/manuel/le-glossaire#noeud-fichier">nœud-fichier</a> : un template, une feuille de style, une migration, pris en entier.</p>
+<p><strong>Les badges</strong>, enfin :</p>
+<table>
+<thead>
+<tr>
+<th>Badge</th>
+<th>Ce qu’il dit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>▶ GET</code>, <code>▶ HTTP</code></td>
+<td>une route HTTP, avec son verbe quand Atlas l’a lu</td>
+</tr>
+<tr>
+<td><code>⏱ CRON</code></td>
+<td>une tâche planifiée</td>
+</tr>
+<tr>
+<td><code>↗ &lt;service&gt;</code></td>
+<td>un appel venu d’un autre service</td>
+</tr>
+<tr>
+<td><code>⚡ (&lt;événement&gt;)</code></td>
+<td>un événement d’écran, relié à la méthode du composant</td>
+</tr>
+<tr>
+<td><code>⎇ HOOK</code></td>
+<td>un cycle de vie ou un événement interne</td>
+</tr>
+<tr>
+<td><code>⇄ PATCH</code></td>
+<td>un appel réseau vers un autre service ; bordé de tirets si Atlas n’a pas trouvé la route en face</td>
+</tr>
+<tr>
+<td><code>non atteint</code></td>
+<td>aucun appelant trouvé dans son dépôt</td>
+</tr>
+<tr>
+<td><code>⊘ supprimé</code></td>
+<td>le fichier n’existe plus ; son code se lit à la base</td>
+</tr>
+</tbody>
+</table>
+<p>Le badge d’une route ne porte que le verbe. Son chemin entier se lit dans la tête du Code, nœud ouvert seul, avec ce qu’Atlas n’en sait pas :
+<a href="/atlas-site/manuel/le-code#l%C3%A9tiquette-dun-endpoint">l’étiquette d’un endpoint</a>.</p>
+<p>À droite du nom, une petite fiole signale des tests qui appellent ce nœud. Un autre signe marque ce qui sort du fichier ; son infobulle
+dit « Exporté : visible hors du fichier ».</p>
+<h3 id="ce-que-lia-a-écrit">Ce que l’IA a écrit</h3>
+<p>Une IA branchée (<a href="/atlas-site/manuel/brancher-l-ia">Brancher l’IA</a>) peut poser une <strong><a href="/atlas-site/manuel/le-glossaire#intention">intention</a></strong> : quelques mots à la place du nom, le vrai nom passant à droite.
+Sa phrase complète est dans l’infobulle, et en tête du nœud ouvert seul. Deux marques l’accompagnent : <code>~</code>, le code a bougé
+depuis qu’elle a écrit ; <code>?</code> collé au nom, elle n’a pas pu vérifier. Ce <code>?</code> est le sien, pas celui que tu poses au clavier.</p>
+<h2 id="ce-qui-dépend-de-ce-que-tu-lis">Ce qui dépend de ce que tu lis</h2>
+<p>La Lecture ne montre que le diff. Le code intact qui utilise ce que tu as modifié se trouve au Parcours, sous <strong>Hors du
+diff</strong> : un symbole par ligne, avec le nombre d’endroits qui s’en servent ; un clic sur l’un d’eux l’ouvre dans le Code.
+Regarde-le avant de conclure : c’est là qu’un changement casse sans prévenir. Tout est dans
+<a href="/atlas-site/manuel/ce-qui-depend-de-quoi">Ce qui dépend de quoi</a>.</p>
+<h2 id="ce-quatlas-na-pas-pu-prouver">Ce qu’Atlas n’a pas pu prouver</h2>
+<p>Atlas relie deux nœuds quand il a prouvé l’appel : par le type de ce sur quoi on appelle, ou par <code>this</code>. <strong>Jamais par le nom
+seul.</strong> Quand il renonce, il le note comme <strong><a href="/atlas-site/manuel/le-glossaire#angle-mort">angle mort</a></strong> au lieu de deviner. À la lecture, tu le vois à trois signes :</p>
+<ul>
+<li>le mot <code>sans appel prouvé</code>, à la fin de l’ordre ;</li>
+<li>un appel réseau bordé de tirets ;</li>
+<li>« ⚠ N symboles sans fichier listé » en haut de Ce ticket, si un nœud ne trouve pas sa place dans la liste.</li>
+</ul>
+<p>La liste complète, avec les fichiers et les lignes, n’est pas à l’écran : elle est dans le <a href="/atlas-site/manuel/le-glossaire#brief">brief</a>, sous « CE QUE JE N’AI PAS PU
+PROUVER ».</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> brief</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span></span></code></pre>
+<p>Certaines lignes changées n’appartiennent à aucun nœud : un import, une constante, du code au niveau du module. Elles ne
+sont pas dans la Lecture, et le brief dit combien il y en a. Ouvre le fichier depuis Ce ticket pour les lire. Le sens
+de chaque angle mort : <a href="/atlas-site/manuel/quand-atlas-ne-voit-pas">Quand Atlas ne voit pas</a>.</p>
+<h2 id="raccourcis">Raccourcis</h2>
+<p><code>Espace</code> est la <a href="/atlas-site/manuel/le-glossaire#touche-maitresse">touche maîtresse</a> : elle ouvre la liste des raccourcis (<a href="/atlas-site/manuel/le-clavier">Le clavier</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Espace f</code></td>
+<td>montrer Fichiers</td>
+</tr>
+<tr>
+<td><code>Espace ← t</code> · <code>Espace ← p</code></td>
+<td>Ce ticket · Projet</td>
+</tr>
+<tr>
+<td><code>Espace ← k</code> · <code>Espace ← e</code></td>
+<td>contrats seuls ⇄ tout · entrées seules ⇄ tout</td>
+</tr>
+<tr>
+<td><code>Espace ↑ l</code> · <code>Espace ↑ o</code></td>
+<td>Lecture · Fichier</td>
+</tr>
+<tr>
+<td><code>Espace → p</code> · <code>Espace → c</code> · <code>Espace → t</code></td>
+<td>Parcours · Critères · Todo</td>
+</tr>
+<tr>
+<td><code>↑</code> <code>↓</code> · <code>→</code> <code>←</code></td>
+<td>se déplacer dans la liste · déplier, replier</td>
+</tr>
+<tr>
+<td><code>n</code> · <code>Maj+n</code></td>
+<td>changement suivant · précédent</td>
+</tr>
+<tr>
+<td><code>0</code> · <code>1</code> à <code>4</code> · <code>?</code></td>
+<td>endosser · noter · « pas compris »</td>
+</tr>
+<tr>
+<td><code>Échap</code></td>
+<td>revenir à la Lecture</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</h2>
+<ul>
+<li><strong>Il ne trie pas par risque.</strong> L’ordre suit les contrats et les appels, jamais un score.</li>
+<li><strong>Il ne pose aucun appel qu’il n’a pas prouvé.</strong> Deux méthodes du même nom ne suffisent pas ; il ne relie deux
+dépôts que par un appel réseau et sa route.</li>
+<li><strong>Il n’endosse rien à ta place.</strong> Faire défiler un nœud ne le marque pas relu.</li>
+<li><strong>Il ne lance aucun test.</strong> Il lit les phrases des cas et dit lesquels appellent ton code.</li>
+<li><strong>Il ne retient pas ta place.</strong> Rouvrir une feature repart du premier nœud ; « Reprendre la lecture » saute au premier pas relu.</li>
+</ul>
+<h2 id="limites-connues">Limites connues</h2>
+<ul>
+<li><strong>Le poids ne compte que les lignes ajoutées.</strong> Une refonte qui retire 200 lignes sans en ajouter pèse zéro ; les
+lignes retirées se lisent quand même, en rouge.</li>
+<li><strong>« Supprimé » se dit au grain du fichier</strong>, et rien n’est « neuf » dans un fichier renommé.</li>
+<li><strong>Quand un fichier change pendant ta lecture</strong>, la feature ne se recharge pas seule : l’en-tête d’Atlas signale qu’elle a
+bougé, et un clic la relit.</li>
+</ul>
+<nav class="suite" aria-label="Page suivante et précédente"><a href="/atlas-site/manuel/prise-en-main"><small>← précédent</small>Prise en main</a><a class="droite" href="/atlas-site/manuel/ce-qui-depend-de-quoi"><small>suivant →</small>Ce qui dépend de quoi</a></nav></article><nav class="cote toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ul><li><a href="#ce-qui-souvre">Ce qui s’ouvre</a></li><li><a href="#lordre-de-lecture">L’ordre de lecture</a></li><li><a href="#fichiers--ce-ticket--la-liste-numérotée">Fichiers › Ce ticket : la liste numérotée</a></li><li><a class="h3" href="#ne-garder-que-les-contrats-ou-les-entrées">Ne garder que les contrats, ou les entrées</a></li><li><a href="#la-lecture--le-code-à-la-suite">La Lecture : le Code à la suite</a></li><li><a class="h3" href="#len-tête-dun-nœud">L’en-tête d’un nœud</a></li><li><a class="h3" href="#avancer">Avancer</a></li><li><a class="h3" href="#ouvrir-un-nœud-seul">Ouvrir un nœud seul</a></li><li><a href="#endosser-au-fil-du-défilement">Endosser au fil du défilement</a></li><li><a href="#lire-une-étape-ou-un-critère">Lire une étape ou un critère</a></li><li><a href="#lire-la-ligne-dun-nœud">Lire la ligne d’un nœud</a></li><li><a class="h3" href="#ce-que-lia-a-écrit">Ce que l’IA a écrit</a></li><li><a href="#ce-qui-dépend-de-ce-que-tu-lis">Ce qui dépend de ce que tu lis</a></li><li><a href="#ce-quatlas-na-pas-pu-prouver">Ce qu’Atlas n’a pas pu prouver</a></li><li><a href="#raccourcis">Raccourcis</a></li><li><a href="#ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</a></li><li><a href="#limites-connues">Limites connues</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — relire et valider le code que ton IA écrit.</span><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main">Manuel</a><a href="/atlas-site/articles">Écrits</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

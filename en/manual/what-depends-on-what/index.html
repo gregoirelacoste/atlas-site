@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What depends on what · Atlas</title><meta name="description" content="The contracts that other code depends on, the unchanged code affected by your change, and what Atlas keeps or cuts around the diff."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/what-depends-on-what"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/what-depends-on-what"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/ce-qui-depend-de-quoi"><meta property="og:title" content="What depends on what · Atlas"><meta property="og:description" content="The contracts that other code depends on, the unchanged code affected by your change, and what Atlas keeps or cuts around the diff."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/what-depends-on-what"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/ce-qui-depend-de-quoi" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what" aria-current="page">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>What depends on what</h1><p class="chapo">The contracts that other code depends on, the unchanged code affected by your change, and what Atlas keeps or cuts around the diff.</p><p>A change doesn’t always break where you wrote it. This page answers two questions: <em>in what I changed, what
+do others use?</em> and <em>who else uses it?</em></p>
+<p>A few words come up here. The <strong><a href="/atlas-site/en/manual/the-glossary#diff">diff</a></strong> is the code the
+<a href="/atlas-site/en/manual/the-glossary#feature">feature</a> changed. A <strong><a href="/atlas-site/en/manual/the-glossary#noeud">node</a></strong> is a piece of that code:
+a method, a type, a file. A <strong><a href="/atlas-site/en/manual/the-glossary#flux">flow</a></strong> is a complete execution path, from an
+<a href="/atlas-site/en/manual/the-glossary#entree">entry point</a> (a route, a scheduled task) to the end of everything it calls. The
+order in which all this is read is described in <a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a>.</p>
+<h2 id="start-with-the-contracts">Start with the contracts</h2>
+<p>Atlas sorts each node by one question: <em>where do I start?</em> The answer is its
+<strong><a href="/atlas-site/en/manual/the-glossary#classe">class</a></strong>, and there are three.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>What it means</th>
+<th>How it shows in Files › This ticket</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="/atlas-site/en/manual/the-glossary#contrat">contract</a></strong></td>
+<td>others depend on it: a type, a DTO, an entity, a migration</td>
+<td>the name takes the contract color, the <a href="/atlas-site/en/manual/the-glossary#pastille">pill</a> is a <code>c</code> in the same color</td>
+</tr>
+<tr>
+<td><strong><a href="/atlas-site/en/manual/the-glossary#frontiere-non-comparee">boundary not compared</a></strong></td>
+<td>a touched route, network call or class header, where Atlas <strong>cannot</strong> tell whether its use changed</td>
+<td>the pill has a dashed outline</td>
+</tr>
+<tr>
+<td><strong><a href="/atlas-site/en/manual/the-glossary#implementation">implementation</a></strong></td>
+<td>code behind a surface</td>
+<td>nothing</td>
+</tr>
+</tbody>
+</table>
+<p>Implementation is by far the most common. It carries no mark, so that the other two stand out.</p>
+<p>Hover over the pill: the tooltip gives the <strong>proof</strong>, for example <code>contract — proof convention : SQL migration</code>. Open the node alone, and the second line of the <a href="/atlas-site/en/manual/the-code">Code</a> header shows it too. There
+are three kinds of proof:</p>
+<table>
+<thead>
+<tr>
+<th>Proof</th>
+<th>What Atlas observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>structure</code></td>
+<td>the code has no logic: types, a DTO, an entity</td>
+</tr>
+<tr>
+<td><code>convention</code></td>
+<td>the file is shared by nature: a SQL migration, a GraphQL schema</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>nothing. Atlas doesn’t know, and says so: this is the proof of a boundary</td>
+</tr>
+</tbody>
+</table>
+<p>Contracts come <strong>first</strong> in the reading order. A renamed field in a DTO explains ten changes further on; read
+last, it makes you start over.</p>
+<h2 id="each-touched-contract-is-a-line">Each touched contract is a line</h2>
+<p>A file declares seven types, and the feature changes two of them? This ticket shows two lines, under that
+file. The other five didn’t move, so they don’t appear. Each contract has its name, its line count and its own
+<a href="/atlas-site/en/manual/the-glossary#endossement">endorsement</a>: to endorse is to say “I read this code”
+(<a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a>).</p>
+<p>A type written <strong>next to functions</strong>, in the same file, gets its own line when a changed method uses it in its
+<a href="/atlas-site/en/manual/the-glossary#signature">signature</a>. That method must really be able to refer to it: same file, or an
+import. Two components that each declare their own <code>Props</code> each keep their own.</p>
+<p>Three cases stay at file level, and the line then carries the file name:</p>
+<ul>
+<li>a module of <strong>route constants</strong>;</li>
+<li>a file in which Atlas reads no type name, such as a <code>.graphql</code>;</li>
+<li>a file where no <strong>declaration</strong> changed: an import modified at the top, for example.</li>
+</ul>
+<blockquote>
+<p>⚠️ If you had endorsed a whole file and it is now read contract by contract, your endorsement no longer
+finds its line. Atlas doesn’t erase it: the <a href="/atlas-site/en/manual/the-glossary#brief">brief</a> counts it among the
+<code>ENDORSED symbols that no longer have a node in the map</code>. It is up to you to endorse again.</p>
+</blockquote>
+<h2 id="who-uses-this-contract">Who uses this contract</h2>
+<p>Three places answer, from the fastest to the broadest.</p>
+<p><strong>The Code header.</strong> Open a contract alone (<strong>Open alone</strong> in Reading, or <code>Space ↑ o</code>). Its header says “used
+by <code>OrderService</code>, <code>OrderController</code>”: the classes of the feature whose file imports <strong>this</strong> type. Atlas
+follows the import, not the name: two types with the same name don’t get mixed up.</p>
+<blockquote>
+<p>⚠️ No “used by”? That doesn’t mean “nobody”. Only classes present in the feature are named. A <code>.sql</code>, a
+<code>.graphql</code> or a screen that the feature doesn’t touch won’t be there.</p>
+</blockquote>
+<p><strong>The Walkthrough.</strong> Under “Outside the diff”, it counts the unchanged entry points that reach what you
+changed. That is the next section.</p>
+<p><strong><a href="/atlas-site/en/manual/the-glossary#usages">Usages</a>.</strong> <code>Space s d</code> searches for the name throughout its repo. It is a text
+search: it finds more, but it proves nothing. The same word can mean something else; you are the judge.</p>
+<p>The first two rely on proven imports and calls; the third on a name. Atlas never adds them up.</p>
+<h2 id="read-only-the-contracts-or-the-entry-points">Read only the contracts, or the entry points</h2>
+<p>At the top of Files › This ticket, two buttons narrow the reading: the
+<strong><a href="/atlas-site/en/manual/the-glossary#filtre-contrats">“contracts” filter</a></strong> and the
+<strong><a href="/atlas-site/en/manual/the-glossary#filtre-entrees">“entry points” filter</a></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Keyboard</th>
+<th>What remains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contracts</code></td>
+<td><code>Space ← k</code></td>
+<td>what others depend on</td>
+</tr>
+<tr>
+<td><code>entry points</code></td>
+<td><code>Space ← e</code></td>
+<td>what the code is called through: HTTP routes, scheduled tasks, messages, calls from another service, screen events</td>
+</tr>
+</tbody>
+</table>
+<p>Each one shows how many the feature contains. A few rules:</p>
+<ul>
+<li>The filter narrows the list <strong>and</strong> the Code: Reading strings together only those nodes, renumbered.</li>
+<li>Both together keep the contracts <strong>and</strong> the entry points.</li>
+<li>The filter adds to the chosen step or criterion: you can read just the contracts of a step.</li>
+<li>A node already read stays in the list, with its <a href="/atlas-site/en/manual/the-glossary#rond">dot</a> filled.</li>
+<li>The filter stays set from one feature to the next, on this machine. The same button or key removes it.</li>
+</ul>
+<p>A good first pass on a large feature: turn on <code>contracts</code>, read them, endorse them, turn off the filter, then
+follow the flows.</p>
+<p><strong>A filter hides, it doesn’t dim.</strong> What it rules out disappears from the list; what remains keeps its colors.
+Nothing in This ticket has to be made out through a translucent gray.</p>
+<h2 id="outside-the-diff-what-it-can-break">Outside the diff: what it can break</h2>
+<p>Picture a route that nobody changed. It calls an unchanged service, which returns a DTO in which you have just
+renamed a field. Not one line of that path is in the diff, yet the response changes. That is a
+<strong><a href="/atlas-site/en/manual/the-glossary#impact-par-ricochet">ripple impact</a></strong>: an entry point affected by the change without
+carrying a single line of it.</p>
+<p>Atlas looks for these entry points by walking proven calls upward. You read the result in Resolution ›
+<strong>Walkthrough</strong> (<code>Space → p</code>), under <strong>Outside the diff</strong> (“what it can break”).</p>
+<ul>
+<li>One bar per changed symbol, the most used first. Its length and number say how many places use it.</li>
+<li>A click on the bar lists those places, with their repo if it is a different one.</li>
+<li>Hovering over a place gives the full path, from the entry point to your change.</li>
+<li>A click on a place opens it in the Code. It is unchanged: you read it, you don’t endorse it.</li>
+<li>An amber bar says “no call path of the ticket leads there”.</li>
+</ul>
+<p>That last one deserves your attention. Nothing in what you are reviewing goes through that symbol: it only has
+an effect elsewhere. If you look at just one line of this block, look at that one.</p>
+<p>The total at the top counts each place only once, even if it appears under two symbols. When nothing outside
+the diff uses what you changed, the block isn’t shown.</p>
+<h3 id="what-counts-as-outside-the-diff">What counts as “outside the diff”</h3>
+<p>An entry point goes there in two cases only:</p>
+<ol>
+<li>everything it reaches in the diff is a contract: it consumes it, it doesn’t execute it;</li>
+<li>it reaches the diff only through code that another flow already shows in full.</li>
+</ol>
+<p>All the other flows that go through changed code are <strong><a href="/atlas-site/en/manual/the-glossary#flux-travaille">changed flows</a></strong>.
+Those you review: their changed nodes are in This ticket. So an unchanged route whose <strong>service</strong> changed is
+not “outside the diff”: its service is in your reading, with the name of the route that calls it shown when you
+hover over its number.</p>
+<h3 id="the-same-facts-elsewhere">The same facts, elsewhere</h3>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What you find there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the brief (<code>atlas brief PROJ-412</code>)</td>
+<td>“WHAT IT MAY BREAK”: for each changed symbol, the number of consumers and the four closest ones, with their <a href="/atlas-site/en/manual/the-glossary#degre">degree</a></td>
+</tr>
+<tr>
+<td>the <a href="/atlas-site/en/manual/the-acceptance-run">Acceptance run</a></td>
+<td>these entry points become regression steps to replay</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>degree</strong>, <code>(→2)</code> in the brief, is the number of calls between the entry point and your change. It is used
+for sorting, never for hiding. The brief also flags the amber case:
+“⚠ no flow being worked reaches it: THIS is the subject”.</p>
+<h2 id="what-atlas-keeps-around-the-diff">What Atlas keeps around the diff</h2>
+<p>To link two changed nodes, Atlas also reads code that didn’t move: the caller of a method, the entry point at
+the very top. That is the <strong><a href="/atlas-site/en/manual/the-glossary#contexte">context</a></strong>. It is used to compute the reading order,
+the flows in the brief and the “Outside the diff” block.</p>
+<p>It isn’t shown in This ticket, and a sentence at the top of the list reminds you: “the diff arranged by
+folder — context outside the diff is not arranged here”. You only review what changed.</p>
+<p>Atlas cuts the context that says nothing about the feature: unchanged code below which nothing leads to your
+change. That is <strong><a href="/atlas-site/en/manual/the-glossary#contexte-sterile">dead-end context</a></strong>. These are always kept:</p>
+<ul>
+<li>what leads to changed code;</li>
+<li>a proven fact close to the diff: a <a href="/atlas-site/en/manual/the-glossary#appel-reseau">network call</a>, a contract in use;</li>
+<li>a symbol on which someone opened a <a href="/atlas-site/en/manual/the-glossary#fil">thread</a>;</li>
+<li>for a changed entry point, the first call to another class.</li>
+</ul>
+<p>So a thread set on a symbol outside the diff stays reachable, from the Journal in
+<a href="/atlas-site/en/manual/tracking-a-ticket">Resolution</a>.</p>
+<h2 id="what-changed-without-belonging-to-a-flow">What changed without belonging to a flow</h2>
+<p>Not all of the diff has an entry point. A configuration file, an authentication guard, a method that nothing
+calls: Atlas shows them anyway, each under its file, with a word that says why it stands apart.</p>
+<table>
+<thead>
+<tr>
+<th>What you read</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>outside any flow</code>, on a file</td>
+<td>no method of this file appears in a flow</td>
+</tr>
+<tr>
+<td><code>not reached</code>, on a symbol</td>
+<td>no caller found in its repo</td>
+</tr>
+<tr>
+<td><code>no proven call</code>, in the reading order</td>
+<td>no proven call links it to the nodes you are reading</td>
+</tr>
+<tr>
+<td>a line without a dot</td>
+<td>nothing to endorse: a test, its fixtures, or what is <a href="/atlas-site/en/manual/the-glossary#de-cote">set aside</a></td>
+</tr>
+</tbody>
+</table>
+<p>A line with a dot counts in what is left to read, whether or not it is linked to a flow. “Set aside” is
+explained in <a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a>.</p>
+<h2 id="shortcuts">Shortcuts</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Space ← k</code></td>
+<td>contracts only ⇄ all</td>
+</tr>
+<tr>
+<td><code>Space ← e</code></td>
+<td>entry points only ⇄ all</td>
+</tr>
+<tr>
+<td><code>Space → p</code></td>
+<td>the Walkthrough, where “Outside the diff” is shown</td>
+</tr>
+<tr>
+<td><code>Space s d</code></td>
+<td>the usages of a name</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>It doesn’t say whether a signature changed.</strong> “Boundary not compared” means exactly that: look for
+yourself.</li>
+<li><strong>It doesn’t say that it breaks.</strong> “What it can break” lists who depends on your change. An added field often
+bothers nobody; a removed field does.</li>
+<li><strong>It never removes anything from the diff.</strong> What it cuts is unchanged code. What is “set aside” stays in the
+list.</li>
+<li><strong>It doesn’t mix a proven call with a found name.</strong> “Outside the diff” and usages remain two separate
+answers.</li>
+<li><strong>It never endorses for you</strong>, even when an endorsement has lost its line.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>The walk up to callers has a maximum depth.</strong> Beyond it, Atlas stops and records a
+<a href="/atlas-site/en/manual/the-glossary#angle-mort">blind spot</a> in the brief, instead of concluding “no caller”.</li>
+<li><strong>The callers of a screen component live in templates.</strong> On a front-end repo, Atlas doesn’t compute
+<code>not reached</code>, and it states that too.</li>
+<li><strong>“Outside the diff” counts only proven calls.</strong> A consumer that Atlas couldn’t link isn’t there. For a
+sensitive contract, also use <code>Space s d</code> and the brief.</li>
+<li><strong>Some lines belong to no contract</strong>: mostly the imports of a types file. They don’t count in the lines to
+read.</li>
+</ul>
+<p>What each blind spot means, and how to close it: <a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a>.</p>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/reading-a-feature"><small>← previous</small>Reading a feature</a><a class="droite" href="/atlas-site/en/manual/the-code"><small>next →</small>The Code</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#start-with-the-contracts">Start with the contracts</a></li><li><a href="#each-touched-contract-is-a-line">Each touched contract is a line</a></li><li><a href="#who-uses-this-contract">Who uses this contract</a></li><li><a href="#read-only-the-contracts-or-the-entry-points">Read only the contracts, or the entry points</a></li><li><a href="#outside-the-diff-what-it-can-break">Outside the diff: what it can break</a></li><li><a class="h3" href="#what-counts-as-outside-the-diff">What counts as “outside the diff”</a></li><li><a class="h3" href="#the-same-facts-elsewhere">The same facts, elsewhere</a></li><li><a href="#what-atlas-keeps-around-the-diff">What Atlas keeps around the diff</a></li><li><a href="#what-changed-without-belonging-to-a-flow">What changed without belonging to a flow</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

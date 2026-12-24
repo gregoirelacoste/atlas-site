@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Connecting your AI · Atlas</title><meta name="description" content="Atlas runs no AI: your coding session is what queries it. This page shows how to bring the two together: install the plugin, open the session in the right place, run a skill, or connect your own skill to Atlas."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/connecting-your-ai"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/connecting-your-ai"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/brancher-l-ia"><meta property="og:title" content="Connecting your AI · Atlas"><meta property="og:description" content="Atlas runs no AI: your coding session is what queries it. This page shows how to bring the two together: install the plugin, open the session in the right place, run a skill, or connect your own skill to Atlas."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/connecting-your-ai"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/brancher-l-ia" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai" aria-current="page">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>Connecting your AI</h1><p class="chapo">Atlas runs no AI: your coding session is what queries it. This page shows how to bring the two together: install the plugin, open the session in the right place, run a skill, or connect your own skill to Atlas.</p><h2 id="the-idea-each-side-brings-its-half">The idea: each side brings its half</h2>
+<p>Atlas ships no model, no API key, and no agent. It exposes what it knows to the session you start
+yourself, through two channels: a <strong><a href="/atlas-site/en/manual/the-glossary#plugin">plugin</a></strong> (twelve procedures, its skills) and an
+<strong><a href="/atlas-site/en/manual/the-glossary#serveur-mcp">MCP server</a></strong> (thirteen tools the model calls: six to read, seven to write).</p>
+<p>Your session brings the context and the right to write code. Atlas brings what an AI cannot get on its own:</p>
+<ul>
+<li>the <strong>exact <a href="/atlas-site/en/manual/the-glossary#diff">diff</a></strong> of a <a href="/atlas-site/en/manual/the-glossary#feature">feature</a>, even on a <a href="/atlas-site/en/manual/the-glossary#branche">branch</a> that is not checked out or already merged;</li>
+<li>the <strong><a href="/atlas-site/en/manual/the-glossary#carte">map</a></strong>: the chain of calls, proven by the types, one <strong><a href="/atlas-site/en/manual/the-glossary#flux">flow</a></strong> per entry point;</li>
+<li>what reviewers have <strong>endorsed</strong>, their <strong><a href="/atlas-site/en/manual/the-glossary#note-de-criticite">criticality rating</a></strong> (1 to 4), and what they <strong><a href="/atlas-site/en/manual/the-glossary#pas-compris">did not understand</a></strong>;</li>
+<li>the <strong>threads</strong> already <strong>anchored</strong> on a line or a symbol, often its own, from a forgotten session;</li>
+<li>the <strong>Guard</strong> and the <strong>business decisions</strong>: what protects each touched <a href="/atlas-site/en/manual/the-glossary#noeud">node</a>, and the project rules set on its contracts (<code>atlas prologue</code>).</li>
+</ul>
+<p>For each tool, what it returns, what the AI writes and what it can never reach, see <a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>.</p>
+<h2 id="install">Install</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> plugin</span><span style="color:#6A737D;--shiki-dark:#6A737D">           # prints the install steps for the four clients, runs nothing</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> plugin</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # Claude Code: runs them</span></span></code></pre>
+<p><code>atlas plugin install</code> registers the <code>atlas</code> marketplace, then installs the <code>atlas@atlas</code> plugin. It
+sets up the <strong>twelve skills</strong> described below, the declaration of the <strong>MCP server</strong>, which starts with
+<code>atlas mcp</code>, and the <strong><a href="/atlas-site/en/manual/the-glossary#hook">hook</a></strong> that enforces the gate for the moments and the one for <code>.atlas-workspace/</code>.</p>
+<p><strong>The same command updates the plugin</strong> (Claude Code <strong>copies</strong> it), as <code>atlas update</code> does
+(<a href="/atlas-site/en/manual/getting-started">Getting started</a>).</p>
+<p><strong>The scope is your user configuration</strong>, not a <a href="/atlas-site/en/manual/the-glossary#repo">repo</a>: the plugin serves all your projects.</p>
+<blockquote>
+<p>⚠️ <strong>Restart your coding session after installing and after updating.</strong> Plugins load at startup: a
+session that is already open sees neither the new skills nor the tools.</p>
+</blockquote>
+<p><strong>The requirement that trips people up</strong>: the plugin knows how to reach Atlas but does not contain it.
+<code>atlas</code> must be <strong>in your session’s <code>PATH</code></strong>, otherwise no Atlas <a href="/atlas-site/en/manual/the-glossary#outil">tool</a> appears.
+The install requires <code>claude</code> (or the binary in <code>ATLAS_CLAUDE_BIN</code>). Without it, it fails and names the missing command.</p>
+<h2 id="gemini-cli-and-codex">Gemini CLI and Codex</h2>
+<p>The skills work with <strong>any client</strong> that reads <code>SKILL.md</code> files and an MCP server, with <strong>your session’s
+model</strong>: none of them imposes one, except <code>my-precious</code> for the agents it starts. The <code>plugin/</code> folder is also a Gemini CLI extension.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> plugin</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> gemini</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # gemini extensions link &lt;atlas&gt;/plugin — read in place, asks for your consent</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> plugin</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> codex</span><span style="color:#6A737D;--shiki-dark:#6A737D">    # (or cursor) prints the steps, for you to run (not tested)</span></span></code></pre>
+<p>Outside Claude Code, ask for a <a href="/atlas-site/en/manual/the-glossary#skill">skill</a> by name (“atlas:review PROJ-412”).
+Claude Code removes some tools when a skill starts, then the gate holds the moments that only read.
+Elsewhere, only the text of the skill holds (see <em>Known limits</em>). Atlas tools never touch your
+<a href="/atlas-site/en/manual/the-glossary#spec">spec</a>, your validation, your code, or publishing.</p>
+<h2 id="where-to-open-your-session">Where to open your session</h2>
+<p>The MCP server finds the <a href="/atlas-site/en/manual/the-glossary#projet">project</a> by <strong>walking up from the session’s current folder</strong>, exactly
+as git walks up to <code>.git/</code>. From the <a href="/atlas-site/en/manual/the-glossary#chapeau">umbrella</a>, a repo, or a subfolder, it finds the same
+<code>.atlas-workspace/</code> and talks to the <a href="/atlas-site/en/manual/the-glossary#instance">instance</a> of <strong>that</strong> project.</p>
+<p>These are the refusals you may see, and what they mean:</p>
+<table>
+<thead>
+<tr>
+<th>what you read</th>
+<th>what happens</th>
+<th>what you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no .atlas-workspace/ above this session's folder</code></td>
+<td>the session is open outside the project</td>
+<td>reopen it under the umbrella or in one of its repos, or set <code>ATLAS_WORKSPACE</code> to the project path</td>
+</tr>
+<tr>
+<td><code>the daemon serves ANOTHER project than this session</code> or <code>answer rejected: it comes from project “…”</code> (both paths named)</td>
+<td>the address answers for another project</td>
+<td>restart the session; <code>atlas status</code> tells you what runs where</td>
+</tr>
+<tr>
+<td><code>does not say which project it serves</code></td>
+<td>an instance from an earlier version is running</td>
+<td><code>atlas restart --all</code></td>
+</tr>
+<tr>
+<td><code>this project's Atlas instance does not answer</code></td>
+<td>it did not start</td>
+<td><code>atlas logs &lt;project&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>At the umbrella, your session has all the repos. The server writes its address at startup:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[atlas mcp] ready — workspace /…/.atlas-workspace · daemon http://127.0.0.1:3030</span></span></code></pre>
+<h2 id="the-twelve-skills">The twelve skills</h2>
+<p>A skill follows a <strong>procedure</strong>, at your request or at the request of an agent you started. Two also start
+on their own: <code>ticket</code>, before coding without a spec, and <code>fin-de-run</code>, at the end of a run. Four write files:
+<code>conception</code>, <code>ticket</code>, <code>resolve</code>, <code>resolve-review</code>. Six can hand over to your project’s skill, named
+in the command or declared on the <strong>AI page</strong> (<code>Space h i</code>): <code>ticket</code>, <code>resolve</code>, <code>review</code>, <code>hygiene</code>,
+<code>resolve-review</code>, <code>recette</code>.</p>
+<table>
+<thead>
+<tr>
+<th>skill</th>
+<th>when to run it</th>
+<th>what it writes</th>
+<th>what it never touches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/atlas:conception</code></td>
+<td>optional first moment, before the ticket</td>
+<td>asks questions, draws <a href="/atlas-site/en/manual/configuring-a-project">the screens</a>, keeps decisions and versions; rewrites the <a href="/atlas-site/en/manual/ticket-threads-and-journal">Design</a></td>
+<td>the product code, the spec, your endorsement</td>
+</tr>
+<tr>
+<td><code>/atlas:ticket</code></td>
+<td>before coding</td>
+<td><strong>your spec and its criteria</strong>, at your request, plus the feature declaration, anchored hypothesis threads, the pseudocode, and the <a href="/atlas-site/en/manual/the-glossary#fil-de-feature">feature thread</a></td>
+<td>code, branches, your <a href="/atlas-site/en/manual/the-glossary#endossement">endorsement</a>, the checkbox of a <a href="/atlas-site/en/manual/the-glossary#critere">criterion</a>, the <a href="/atlas-site/en/manual/the-glossary#parcours">walkthrough</a></td>
+</tr>
+<tr>
+<td><code>/atlas:resolve</code></td>
+<td>to code the feature</td>
+<td><strong>the code of the repos</strong> and <strong>the feature branch</strong> (a <a href="/atlas-site/en/manual/the-glossary#worktree">worktree</a> if you choose one), plus the intents, the walkthrough, and the epilogue threads</td>
+<td>your endorsement, the spec, the <a href="/atlas-site/en/manual/the-glossary#merge-request">merge request</a>, the declaration of a feature</td>
+</tr>
+<tr>
+<td><code>/atlas:review</code></td>
+<td>after the code, before fixing</td>
+<td>finding threads anchored line by line, the conclusion in the feature thread, and the business decisions it cites</td>
+<td>the code, your endorsement, the spec, other files</td>
+</tr>
+<tr>
+<td><code>/atlas:hygiene</code></td>
+<td>after the review</td>
+<td>one thread per finding about what the diff adds for nothing (eight at most), its conclusion in the feature thread</td>
+<td>the code, your endorsement, the spec</td>
+</tr>
+<tr>
+<td><code>/atlas:resolve-review</code></td>
+<td>after a review or your feedback</td>
+<td><strong>the code of the repos</strong>, and a reply in each thread that is waiting, from the AI or from you: fixed, or why not</td>
+<td>your endorsement, the spec, resolving a <a href="/atlas-site/en/manual/the-glossary#fil">thread</a></td>
+</tr>
+<tr>
+<td><code>/atlas:as-coded</code></td>
+<td>after the fixes, at read-through</td>
+<td><code>did</code>/<code>does</code> per node, the <a href="/atlas-site/en/manual/the-glossary#parcours">walkthrough</a> and one verdict per criterion, the report of its gaps, plus the doubts</td>
+<td>the code, your endorsement, the spec</td>
+</tr>
+<tr>
+<td><code>/atlas:recette</code></td>
+<td>to test</td>
+<td>the <a href="/atlas-site/en/manual/the-acceptance-run">acceptance run</a>, through <code>atlas recette</code></td>
+<td>the code, your endorsement</td>
+</tr>
+<tr>
+<td><code>/atlas:answer</code></td>
+<td>when threads or <code>?</code> marks are waiting</td>
+<td>replies in existing threads, and new threads where it is asked to explain</td>
+<td>the code, resolving a <a href="/atlas-site/en/manual/the-glossary#fil">thread</a></td>
+</tr>
+<tr>
+<td><code>/atlas:my-precious</code></td>
+<td>a ticket written elsewhere, to carry through in one go</td>
+<td>a line in the feature thread with the ticket size; it starts a fresh agent for each moment, from <code>ticket</code> to <code>as-coded</code> (skipped if the ticket is small or medium), then the tests; it merges only if you agree before the final tests</td>
+<td>the acceptance run, push, the host</td>
+</tr>
+<tr>
+<td><code>/atlas:fin-de-run</code></td>
+<td>it starts on its own at the end of a run; or to take stock</td>
+<td>nothing: it reports, and names the next moment</td>
+<td>any file, the map, the threads, the gate</td>
+</tr>
+<tr>
+<td><code>/atlas:analyse &lt;moment&gt;</code></td>
+<td>from the AI page, when a moment’s score drops</td>
+<td>nothing: it reads what is missing from the counts (<code>atlas bulletin &lt;moment&gt;</code>), looks for what keeps coming back, and proposes 3 to 5 edits to the skill, applied only after your YES</td>
+<td>any file, the map, the threads, the gate</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>/atlas:as-coded</code></strong> never rewrites an <a href="/atlas-site/en/manual/the-glossary#intention">intent</a> set while coding: a gap stays visible, and you decide. Its walkthrough
+tells the journey of the data in 3 to 8 clickable steps, written by a fresh agent when your session wrote the code.
+It judges each criterion, without writing them.</p>
+<p>The first eight are <a href="/atlas-site/en/manual/the-glossary#moment">moments</a>: each one signs its pass in the feature thread.
+The signature of <code>conception</code> appears in the history, never in “to do”. The four other skills sign nothing.</p>
+<p><strong><code>/atlas:answer</code></strong> replies to threads whose last message is yours, explains the nodes
+marked <code>?</code>, opens a thread on nodes rated 4 that have none, and never resolves anything.</p>
+<h3 id="atlasticket-open-the-feature-and-write-its-spec"><code>/atlas:ticket</code>: open the feature and write its spec</h3>
+<p>This is the <strong>spec moment</strong>, after an optional design: it declares the feature if needed,
+with your id or the id of an existing branch, then reads the <strong>ground</strong>, from the real entry to the outputs.</p>
+<p>It anchors its hypotheses on the symbols to change, and draws in dashed lines the ones to write. Anchoring
+makes the nodes <strong>exist</strong>. The <strong>prologue</strong> (<code>atlas prologue</code>: the Guard and the business decisions) is
+requested afterwards, because a <a href="/atlas-site/en/manual/the-glossary#noeud-prevu">planned node</a> never receives a decision. Before writing
+the spec, it posts a line with <strong>three states</strong> (<em>yes · no · I could not
+check</em>) on the spec, the ground, the decisions, the Guard, and what Atlas could not prove.</p>
+<p><strong>It is the only skill that writes your spec</strong> (no Atlas tool writes <code>ticket.md</code>), in your
+session and with your tools, on three conditions:</p>
+<ul>
+<li><strong>running it counts as consent</strong>: it writes <code>ticket.md</code> without asking, then <strong>shows you the whole text</strong>;</li>
+<li>on a spec that is <strong>already filled</strong>, it shows what changed: added, removed, reworded, and never a
+checked criterion;</li>
+<li>in non-interactive mode (<code>claude -p</code> or an agent, where nobody can answer), the rule gets <strong>stricter</strong>: it
+writes only on a spec that is <strong>missing or blank</strong>. On a filled spec, it returns the proposed text and stops,
+unless the command says in so many words <code>réécrire la spec</code> (shown in French).</li>
+</ul>
+<p>On a missing or blank spec linked to your tracker, it <strong>imports it once</strong> with
+your session’s tool. If the tracker is unreachable, it carries on without it and says so. It writes the criteria unchecked: the check is your validation
+(<a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>).</p>
+<p>It also lays down the planned nodes and the <strong>feature thread</strong>: the suspected cause, the decisions, what stays
+open. It ends with the branch commands for you to run <strong>yourself</strong>, updating the base first.</p>
+<h3 id="atlasresolve-code-the-feature"><code>/atlas:resolve</code>: code the feature</h3>
+<p>Atlas <strong>tools</strong> never write in your repos. This skill does, from your session, as
+<code>resolve-review</code> does after it.</p>
+<p><strong>The workbench comes first.</strong> For each touched repo, it <strong>proposes</strong> a <strong>worktree</strong> (a
+second folder on the same repository, which leaves your main folder untouched), and recommends it when
+the repo has uncommitted changes or carries another feature. It creates it under
+<code>.worktrees/&lt;feature&gt;/&lt;repo&gt;</code> at the project root (next to the repos, Atlas would take it for
+one more repo), without installed dependencies or an ignored <code>.env</code>. Then it updates the <strong>base line</strong>
+by fast-forward only and creates the feature branch on it, or takes up the existing one.
+A refused update stops it, with no merge and no rebase.</p>
+<p><strong>The prologue, before the first line.</strong> It reads the map (never a <code>grep</code> to start with), the refs
+that are authoritative (which base you code against, whether the feature is already merged), the <strong>Guard</strong> and the
+<strong>business decisions</strong> served by <code>atlas prologue</code>, the <strong>feature thread</strong> (the root cause, the decisions already made), the
+tests that reach each node it is about to touch, your spec, and what reviewers have already said:
+unanswered <code>?</code> marks and criticality ratings. It ends with the <strong>blind spots</strong>: what Atlas could
+not prove, said before coding rather than assumed.</p>
+<p>Then it writes a line with <strong>three states</strong> (<em>yes · no · I could not check</em>) in the chat
+before writing anything, for example:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>1 decision · 0 ? · understood: 1 thread · tests: could not check · guard: 12 nodes · 2 blind spots</span></span></code></pre>
+<p><strong>The first line, then the middle: the code.</strong> <code>resolve</code> first runs <code>atlas moment resolve</code> and says on the
+<strong>first line</strong> who codes: the skill you name (<code>/atlas:resolve PROJ-412 avec /my-resolve</code>, which wins), otherwise the one your
+project declares on the AI page, otherwise its generic method. <code>sans skill</code> (shown in French) uses that method for this run only. The name
+is <strong>read, never guessed</strong>. If the skill does not load, <code>resolve</code> says so in one line and follows its generic method
+(one step and one commit at a time, from the deepest node toward the entry, a node’s tests read before touching it, the conventions of the
+neighboring code), never another skill.</p>
+<p><strong>The epilogue is never skipped</strong>: the <strong>intents</strong> node by node
+(<code>intent</code>, <code>goal</code>, and <code>unsure</code> for any doubt that survived), the walkthrough, a thread on what was <strong>decided</strong> (the
+trade-off a reviewer will not find in the diff, with the key of each business decision that guided it), and the feature thread.</p>
+<p>It never does two things. It does <strong>not</strong> write <code>did</code>/<code>does</code> or the criteria verdicts: those are
+observed at read-through, by <code>/atlas:as-coded</code>. And it does not <strong>declare</strong> a feature. On a feature that does not exist, it stops and sends you to <code>/atlas:ticket</code>.</p>
+<h3 id="atlasreview-and-business-decisions"><code>/atlas:review</code> and business decisions</h3>
+<p>It judges correctness, robustness, security, consistency between services, and excess. Its <strong>findings</strong>,
+one per thread, arrive anchored to the line, never as a separate report. Its conclusion goes
+into the <strong>feature thread</strong>, the only conversation set on the whole feature
+(<a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>). With <code>depuis &lt;point&gt;</code>, it judges only the nodes
+changed since that point (<a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a>).</p>
+<p><strong>If your project has its own review skill</strong> (declared, or named after <code>avec</code>), <code>review</code> says so on the
+first line and hands over to it with the map (each repo against <strong>its</strong> base), forbidding it to write. Then it
+copies <strong>each finding into a thread on its node</strong>. The step where that skill publishes runs only after your YES. The
+Atlas gate refuses to let it write code from one turn to the next (see <em>Known limits</em>). What the gate cannot judge shows in the <code>git status</code> before and after, reported at the top.</p>
+<p><strong>It reads the prologue after the checks, never before</strong>: it judges blind first, then compares. A
+business decision that supports a finding is <strong>cited</strong> in the finding. The Guard tells it where to
+look: a node rated 3 or 4 with no test, a dependent outside the diff. For the prologue and citations, see
+<a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>.</p>
+<h3 id="between-skills-a-moment-without-a-skill">Between skills, a moment without a skill</h3>
+<p>While you code together, the AI calls the tools as it goes: <code>intent</code> (the business title of a
+node), <code>goal</code> (the why), <code>unsure</code> (the doubt), a thread on a trap it spotted. The read-through
+checks them later.</p>
+<h2 id="the-mcp-server">The MCP server</h2>
+<p><code>atlas mcp</code> is a <strong>stdio</strong> server: it listens on no port. Your client starts it when the session
+starts and talks to it through its standard input. You never type it by hand.</p>
+<p>It computes nothing: it passes the questions to the daemon, the only one that reads git and the code. It
+starts the daemon <strong>if</strong> the session is under an Atlas project. Opened elsewhere, it starts nothing on your
+machine. A tool error comes back as readable text, so the model can fix its call.</p>
+<p><strong>A tool has two names</strong>, depending on how Atlas is connected:
+<code>mcp__plugin_atlas_atlas__digest</code> when it comes from the plugin, <code>mcp__atlas__digest</code> when you declared the MCP server yourself. If you
+write a skill that pre-approves tools, list <strong>both forms</strong>: a single name only works for half
+of the installs, and nothing tells you.</p>
+<blockquote>
+<p>⚠️ In a Claude Code skill, the <code>allowed-tools</code> list <strong>pre-approves</strong>, it removes nothing: every
+tool can still be called. What removes tools, only for the turn that runs the skill, is <code>disallowed-tools</code>: <code>/atlas:resolve</code>
+uses it to bar itself from declaring a feature.</p>
+</blockquote>
+<h2 id="connect-your-own-skill-to-atlas">Connect your own skill to Atlas</h2>
+<p>You do not have to replace your in-house review skill with <code>/atlas:review</code>: you want it to <strong>write in
+Atlas</strong> (the map before the code, one thread per finding) while keeping its own checks. There are two ways: declare it
+(AI page, see <code>/atlas:review</code>), or make this link. The link is <strong>an action of yours</strong>, in one of two forms:</p>
+<ul>
+<li><strong>a few words in the prompt</strong>: <code>/my-review PROJ-412 and post your comments in Atlas</code>. What
+you write after the command reaches your skill as an argument. Those words, and nothing else,
+decide that it goes into Atlas;</li>
+<li><strong>a line written by hand in your skill</strong>, in its process section: start with the map,
+then one thread per finding, anchored to the line. You write it once and it applies to all your runs.</li>
+</ul>
+<p>The MCP server announces the rest to <strong>every session</strong>. First <strong>the spaces</strong>: who writes what and with which tool, what has <strong>no</strong> tool (your
+endorsement, your spec, resolving a thread, the vocabulary), and the rule that each write says which
+skill it comes from. Then, if your project declares any, <strong>its words</strong>: the first twelve and their definition
+(<a href="/atlas-site/en/manual/the-glossary#vocabulaire-du-projet">project vocabulary</a>). Finally
+<strong>the moments</strong>: four lines, one per situation where an AI enters Atlas even while following
+another skill: a review, replies to threads, the start of a feature, a read-through of the diff.</p>
+<p>These announcements are not enough to make an in-house skill write in Atlas: the link remains your action.</p>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>It runs no AI and calls none.</strong> No API key, no outgoing call to a model: your session does the talking.</li>
+<li><strong>It publishes nothing on its own.</strong> No tool publishes: publishing is your click, in the <a href="/atlas-site/en/manual/the-glossary#panneau-code">Code panel</a>,
+or your AI session, which asks for your YES before each publication. A published note cannot be deleted.</li>
+<li><strong>It does not write your code or your spec for you unless you ask.</strong> <code>/atlas:resolve</code> and
+<code>/atlas:resolve-review</code> are the only skills that touch your code, <code>/atlas:ticket</code> the only one that
+writes <code>ticket.md</code>. Started on its own, it fills only a missing or blank spec.</li>
+<li><strong>No AI tool merges or deletes</strong>: neither a branch nor a worktree. Merging a review or deleting a branch
+stays a click of yours, confirmed, in Review or in Git (<a href="/atlas-site/en/manual/the-git-tab">The Git tab</a>).</li>
+<li><strong>It does not answer for a project other than yours.</strong> If the daemon serves a <a href="/atlas-site/en/manual/the-glossary#workspace">workspace</a> other than your
+session’s, every tool refuses and names both paths instead of answering about the wrong one.</li>
+<li><strong>It installs nothing behind your back</strong>: <code>atlas init</code> installs the plugin only if you pick your AI, and nothing updates your
+coding session until you restart it.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>A skill removes nothing beyond its own turn.</strong> Gemini CLI and Codex read the procedures, not the fields that
+remove tools. Claude Code applies them only for the skill’s turn and leaves the terminal open. After that, for <code>review</code>, <code>hygiene</code>, <code>as-coded</code>, <code>answer</code>, and <code>recette</code>, the Atlas gate holds the rule. Without the hook, only the text holds.</li>
+<li><strong>The plugin is copied, not read in place</strong>: without <code>atlas plugin install</code> (or <code>atlas update</code>) <strong>and</strong>
+a session restart, you work with the previous version of the skills, with no warning.</li>
+<li><strong>The session must be open under the project</strong>: the walk up starts from the current folder. Opened elsewhere, it
+reaches Atlas only if the <code>ATLAS_WORKSPACE</code> variable names the project.</li>
+<li><strong>A branch with no commit reads as merged</strong>: it points at the base, so the Board can
+show it as merged until the first commit.</li>
+<li><strong>Handing a moment to your project skill can fail</strong>, a limit of your client, not of Atlas: a skill
+that its client reserves for the keyboard (in Claude Code, <code>disable-model-invocation</code>) cannot be invoked from another one. The moment says so and
+follows its generic method. Type the skill yourself if you care about its conventions: the prologue stays in the conversation.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/stacks-and-project-json"><small>← previous</small>Stacks and project.json</a><a class="droite" href="/atlas-site/en/manual/what-the-ai-reads-and-writes"><small>next →</small>What the AI reads and writes</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-idea-each-side-brings-its-half">The idea: each side brings its half</a></li><li><a href="#install">Install</a></li><li><a href="#gemini-cli-and-codex">Gemini CLI and Codex</a></li><li><a href="#where-to-open-your-session">Where to open your session</a></li><li><a href="#the-twelve-skills">The twelve skills</a></li><li><a class="h3" href="#atlasticket-open-the-feature-and-write-its-spec">/atlas:ticket: open the feature and write its spec</a></li><li><a class="h3" href="#atlasresolve-code-the-feature">/atlas:resolve: code the feature</a></li><li><a class="h3" href="#atlasreview-and-business-decisions">/atlas:review and business decisions</a></li><li><a class="h3" href="#between-skills-a-moment-without-a-skill">Between skills, a moment without a skill</a></li><li><a href="#the-mcp-server">The MCP server</a></li><li><a href="#connect-your-own-skill-to-atlas">Connect your own skill to Atlas</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

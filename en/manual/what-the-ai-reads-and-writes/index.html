@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What the AI reads and writes · Atlas</title><meta name="description" content="The thirteen tools of the MCP server: what Atlas returns to your coding session, what it is allowed to write into the map, and the six things no tool can reach."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/what-the-ai-reads-and-writes"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/what-the-ai-reads-and-writes"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/ce-que-l-ia-lit-et-ecrit"><meta property="og:title" content="What the AI reads and writes · Atlas"><meta property="og:description" content="The thirteen tools of the MCP server: what Atlas returns to your coding session, what it is allowed to write into the map, and the six things no tool can reach."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/what-the-ai-reads-and-writes"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/ce-que-l-ia-lit-et-ecrit" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes" aria-current="page">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>What the AI reads and writes</h1><p class="chapo">The thirteen tools of the MCP server: what Atlas returns to your coding session, what it is allowed to write into the map, and the six things no tool can reach.</p><p>First connect the <a href="/atlas-site/en/manual/the-glossary#plugin">plugin</a> and the <a href="/atlas-site/en/manual/the-glossary#serveur-mcp">MCP server</a> (<a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a>). A <strong><a href="/atlas-site/en/manual/the-glossary#feature">feature</a></strong> brings together a ticket and code; a <strong><a href="/atlas-site/en/manual/the-glossary#noeud">node</a></strong> is one line of the <a href="/atlas-site/en/manual/the-glossary#carte">map</a>; a <strong><a href="/atlas-site/en/manual/the-glossary#fil">thread</a></strong> is an anchored conversation. To <strong>endorse</strong> is to read and validate (<a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a>).</p>
+<h2 id="what-the-ai-can-read">What the AI can read</h2>
+<p>Six tools and one shared key: a <strong>ref</strong>, the exact identity of a symbol, written
+<code>repo::file::symbol</code>. All but <code>features</code> take the feature id (the ticket, or the name carried by the
+<a href="/atlas-site/en/manual/the-glossary#branche">branch</a>) and, except <code>recette</code>, accept a <code>base</code> to force the comparison branch of one call.</p>
+<table>
+<thead>
+<tr>
+<th><a href="/atlas-site/en/manual/the-glossary#outil">tool</a></th>
+<th>arguments</th>
+<th>what it returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>features</code></td>
+<td><code>merged</code> (optional)</td>
+<td>the features Atlas knows here: id, number, folder, repos, branches; with <code>merged</code>, the archive</td>
+</tr>
+<tr>
+<td><code>brief</code></td>
+<td><code>feature</code>, <code>base</code></td>
+<td>the feature on one page, the same content as <code>atlas brief</code></td>
+</tr>
+<tr>
+<td><code>digest</code></td>
+<td><code>feature</code>, <code>base</code></td>
+<td>the <strong>flattened</strong> map: one node per line, repos resolved, counters</td>
+</tr>
+<tr>
+<td><code>sources</code></td>
+<td><code>feature</code>, <code>refs</code>, <code>mode</code>, <code>base</code></td>
+<td>the code of N symbols in one call, as a <a href="/atlas-site/en/manual/the-glossary#diff">diff</a> (100 refs at most, refused beyond that)</td>
+</tr>
+<tr>
+<td><code>refs</code></td>
+<td><code>feature</code>, <code>base</code></td>
+<td>the authoritative git refs per <a href="/atlas-site/en/manual/the-glossary#repo">repo</a>: branch, base, the commit the diff starts from, whether the feature is merged</td>
+</tr>
+<tr>
+<td><code>recette</code></td>
+<td><code>feature</code>, <code>recette</code> (optional)</td>
+<td>the <strong>summary</strong> of the latest <a href="/atlas-site/en/manual/the-acceptance-run">acceptance run</a>: what is not covered, never the bodies; exchanges off the map, boundaries off the map, disagreements between location and route, nodes reached by refused requests, repos captured at network level, and “could not read the map” when the map could not be read. <strong>Read only</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What each node of the <code>digest</code> carries</strong>, beyond its name, layer, and status:</p>
+<ul>
+<li><code>trig</code> and <code>endpoint</code>, the <strong>entry</strong> side: what triggers the node (an HTTP route, a scheduled
+task, a call from another service, a screen event…) and, for an entry that has a
+route, that route;</li>
+<li><code>sortie</code> and <code>service</code>, the <strong><a href="/atlas-site/en/manual/the-glossary#appel-reseau">network call</a></strong> side: <code>sortie</code> is the call this node <strong>sends</strong>, its
+verb and route (<code>PATCH …/todos/:id/done</code>), with <code>sink: 'm2m'</code>; <code>service</code> is where it <strong>lands</strong>.
+A <strong>missing</strong> <code>service</code> does not mean “internal call”: Atlas could not match the call to a
+single route in the feature’s repos (none, several, or the search did not go to the end), and a
+<strong><a href="/atlas-site/en/manual/the-glossary#angle-mort">blind spot</a></strong> (a limit the tool states instead of guessing) says so (<a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a>);</li>
+<li><code>fils: N</code>: N conversations already talk about this symbol, <a href="#imported-threads">imported ones</a> included.
+Their content comes from <code>sources</code>;</li>
+<li><code>annotated</code>, <code>announced</code> (an <a href="/atlas-site/en/manual/the-glossary#intention">intent</a> stated while coding, never checked against the diff), <code>stale</code>
+(the file has moved since), <code>aside</code> (<a href="/atlas-site/en/manual/the-glossary#de-cote">set aside</a>), <code>dead</code> (not reached);</li>
+<li><code>crit: [{ who, crit }]</code>: the <strong><a href="/atlas-site/en/manual/the-glossary#note-de-criticite">criticality rating</a></strong> each reviewer gave when endorsing, from 1 to
+4, <strong>named by person</strong>, never merged; <code>aRepondre: true</code> = a 4 with no thread at all;</li>
+<li><code>critPropose: { crit, raisons }</code>: the <strong><a href="/atlas-site/en/manual/the-glossary#criticite-proposee">criticality proposed</a></strong> by the map (3 or 4, never
+1 or 2) and its reasons in words, <strong>kept apart</strong> from <code>crit</code>: nobody judged it. The AI reads it like a
+reviewer’s level, but it creates no <code>aRepondre</code>; at the root, <code>critDomaine</code> says which signals
+qualify the whole feature, and <code>counts.proposes</code> counts the proposed nodes;</li>
+<li><code>neuf</code>: no line of this symbol existed at the base (<code>false</code>: modified; absent: could not check).
+It is a fact, never a priority;</li>
+<li><code>unsureBy: [{ who, at }]</code>: who put a <code>?</code> on this node, named, never counted; <code>aExpliquer: true</code>
+when no AI message is more recent than that <code>?</code>;</li>
+<li><code>tests</code>: the tests that reach this node, in <strong>three states</strong>: the case titles · <code>[]</code> = the
+test convention is active and nothing reaches this node, a fact · <strong>absent</strong> = no test
+<a href="/atlas-site/en/manual/the-glossary#stack">stack</a>, we could not check. Alongside, <code>testsClass</code> (cases exercise the class through a method
+<a href="/atlas-site/en/manual/the-glossary#hors-du-diff">outside the diff</a>), <code>atteint: { via, n }</code> (no test calls it, but <code>n</code> tests call an entry
+of the same file that goes down to it), and <code>quatreSansTest</code> (rated 4 by a reviewer, neither called nor reached);</li>
+<li><code>compris</code>, at the root: the whole <strong><a href="/atlas-site/en/manual/the-glossary#fil-de-feature">feature thread</a></strong>, one per feature, which you add to instead of
+rewriting (<a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>);</li>
+<li><code>ticket</code>, at the root: the goal, the numbered criteria with your checkbox and the read-through verdict,
+the “Out of scope” section; or else “no spec”, or “could not read”. <code>conception</code> returns the design document the same way;</li>
+<li><code>vocabulaire</code>, at the root: the <strong>project words</strong> the map carries (a declared code name,
+carried by a node), with their definition,
+twelve at most; absent when no vocabulary is declared (<a href="/atlas-site/en/manual/the-glossary#vocabulaire-du-projet">project vocabulary</a>);</li>
+<li><code>parcours</code> and <code>etapes</code>, at the root: the steps as read now (<code>{ n, phrase }</code>), and each
+<a href="/atlas-site/en/manual/the-glossary#fil-detape">step thread</a> with its step: its number today, <code>disparue</code>, or <code>pas-pu-regarder</code>;</li>
+<li><code>counts</code>: the same figures, <strong>by identity</strong>, never by occurrence.</li>
+</ul>
+<p>Entry and network call are <strong>independent</strong>: a handler that calls another service has its
+<code>endpoint</code> <strong>and</strong> its <code>sortie</code>.</p>
+<p><strong><code>sources</code></strong> returns the code in <code>hunks</code> mode (the default: the signature and the windows around the
+changes) or <code>full</code> mode (the whole symbol), as a diff, and <strong>resolved <a href="/atlas-site/en/manual/the-glossary#sur-refs">on remote refs</a></strong> when the
+branch is not checked out locally. With the code
+come the threads anchored on these symbols, the <code>crit</code> rating, and the <code>unsureBy</code> of each ref. Each
+thread says whether it has aged: <code>stale: true</code> (the file has moved since), <code>false</code>, <code>null</code> (undecidable,
+message written before fingerprints existed), <code>hypothese: true</code> (set before this code existed,
+so read it as an intent). <code>attend</code> says whether the thread is waiting for a reply.</p>
+<h3 id="imported-threads">Imported threads</h3>
+<p>An <strong>imported</strong> thread is a finding taken from a past ticket and set on a node afterwards. Its <a href="/atlas-site/en/manual/the-glossary#ancre">anchor</a>
+and commit are proven, but nobody has replied to it. On screen, it carries the mark <strong>“importé du ticket”</strong> (shown in French)
+(<a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>). In what the AI receives, <code>sources</code> returns it
+among the other threads with <code>origin: 'ticket'</code>.</p>
+<p>It says <strong>“there is something to read here”</strong>, never <strong>“you have been answered”</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>what the AI receives</th>
+<th>an <a href="/atlas-site/en/manual/the-glossary#fil-importe">imported thread</a>…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fils: N</code> on the node</td>
+<td><strong>counts</strong>: it does talk about this symbol</td>
+</tr>
+<tr>
+<td><code>aExpliquer</code> (a <code>?</code> with no more recent explanation)</td>
+<td><strong>does not count</strong>: a copied finding, dated from a past commit, does not explain a <code>?</code> set since</td>
+</tr>
+<tr>
+<td><code>aRepondre</code> (a 4 with no thread at all)</td>
+<td><strong>does not count</strong> until someone has replied: a 4 whose only thread is an unanswered import still needs an answer</td>
+</tr>
+</tbody>
+</table>
+<p>A reply added afterwards counts like any other.</p>
+<h2 id="what-the-ai-can-write">What the AI can write</h2>
+<p>Seven tools write in the places below. Every statement requires its origin <code>skill</code>, or <code>aucun</code>;
+design requires <code>conception</code>. Without it, the write is refused.</p>
+<table>
+<thead>
+<tr>
+<th>tool</th>
+<th>what it writes</th>
+<th>where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>declare</code></td>
+<td>opens the feature: id, <code>title</code>, planned <code>repos</code> (omitted: none, a carrier of the ticket is read anyway), <code>base</code>, its level (epic, story, or task), its <code>epic</code> or <code>parent</code>, its labels</td>
+<td><code>feature.json</code></td>
+</tr>
+<tr>
+<td><code>conception</code></td>
+<td>reads without <code>parties</code>, or rewrites the whole document with <code>skill: 'conception'</code>; states per part, dated and quoted confirmation, two-voice disagreement; diagrams in <code>images</code>; rereads an old <code>version</code> returned by <code>versions</code></td>
+<td><code>conception.md</code>, diagrams and versions kept in <code>conception/</code></td>
+</tr>
+<tr>
+<td><code>annotate</code></td>
+<td>the <strong>words</strong>: <code>intent</code>, <code>goal</code>, <code>unsure</code> while coding, <code>did</code>/<code>does</code> at read-through; and, separately, the <strong>structure</strong>: <code>drop</code>, <code>layer</code>, <code>group</code></td>
+<td><code>overlay/&lt;you&gt;.json</code></td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td>opens a thread, replies, files away its own, cites business decisions when opening a thread (<code>precedents</code> field); sets a <strong><a href="/atlas-site/en/manual/the-glossary#decision-metier">business decision</a></strong> on a <a href="/atlas-site/en/manual/the-glossary#contrat">contract</a> (<code>decision: true</code>), marks its session’s decision superseded (<code>remplacee</code> + <code>remplaceePar</code>; a human can mark any)</td>
+<td><code>comments/&lt;you&gt;.json</code></td>
+</tr>
+<tr>
+<td><code>parcours</code></td>
+<td>the <code>steps</code> (no two share the same opening sentence) and, per step, its <code>service</code>, the services it <code>traverses</code>, its <code>chapitre</code>, <code>liens</code> and <code>critique</code> (checked against the map: a missing node is refused), and the verdict of each <a href="/atlas-site/en/manual/the-glossary#critere">criterion</a> in <code>criteres</code>: <code>fait</code>, <code>partiel</code>, <code>non-fait</code>, or <code>pas-pu-regarder</code>, what is done, what is missing, the proof (refs, tests)</td>
+<td><code>parcours/&lt;you&gt;.json</code></td>
+</tr>
+<tr>
+<td><code>rapport</code></td>
+<td>what the AI did <strong>in place of Atlas</strong> (a missing node, another gap in the engine), never a thread; Atlas records unmatched links itself (<a href="/atlas-site/en/manual/the-command-line"><code>atlas manques</code></a>)</td>
+<td><code>rapport/&lt;you&gt;.json</code></td>
+</tr>
+<tr>
+<td><code>plan</code></td>
+<td>the <code>planned</code> nodes, the pseudocode that goes away when the real symbol arrives</td>
+<td><code>plan/&lt;you&gt;.json</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>declare</code></strong> never invents an id: it comes from you, from a branch that carries the feature (the
+ticket as a token, otherwise the last segment of the name), or from the project numbering (the highest
+number in the workspace + 1, never on a tracker’s numbering). If the feature is already declared, the tool says so. It creates <strong>no
+git branch</strong>. With no known repo, it can lay down an <strong>empty template</strong> <code>ticket.md</code>, never
+over an existing file. Atlas cannot undo a declaration: an extra id leaves
+a folder only you can remove.</p>
+<p><strong><code>annotate</code></strong> keeps <strong>two moments</strong> apart. While coding, the AI states
+the intent (<code>intent</code>, the short title that becomes the node’s label; <code>goal</code>, the why; <code>unsure</code>,
+what it could not check). At the read-through of the diff, it records what it observes (<code>did</code> and <code>does</code>). Written
+from a single reading, the two would always agree: it is the <strong>gap</strong> between them that tells you something.</p>
+<p><strong><code>comment</code></strong> anchors in four ways: on a <strong>line</strong> (<code>file</code> + <code>side</code> + <code>line</code> + <code>witness</code>, all
+four together), on the whole <strong>symbol</strong> (<code>ref</code> alone, which is what you need when there is no line to
+point at, or when the code is not written yet), on the <strong>feature</strong> (<code>ticket: true</code>, the feature
+thread), or on a walkthrough <strong>step</strong> (<code>etape: { n, phrase }</code>, refused if the sentence is not that
+of step <code>n</code>; a step that already has a thread receives the message in it). There are four actions: open, reply (<code>thread</code>), file away its own (<code>archive</code> + <code>why</code>),
+and attach a <code>suggestion</code>, a replacement code block, which is data and never an edit. At the end of a run, a skill <strong>signs its <a href="/atlas-site/en/manual/the-glossary#moment">moment</a></strong> there (<code>ticket: true</code> + <code>moment</code>):
+Atlas records the commits and the author, and the moment turns “done” in the Todo.</p>
+<p><strong><code>parcours</code></strong> carries 3 to 8 steps. If it gives verdicts, it needs one for <strong>each</strong> criterion of the spec:
+<code>fait</code> and <code>partiel</code> require proof, and any verdict other than <code>fait</code> says what is missing.</p>
+<p>The tools enforce four rules themselves:</p>
+<ul>
+<li><strong>message format</strong>: a first line on its own, ≤ 90 characters (that is what the <a href="/atlas-site/en/manual/the-glossary#journal">Journal</a>
+shows), a whole message ≤ 350 characters and ≤ 4 lines, <code>did</code> and <code>does</code> ≤ 300 each. Beyond that,
+the write is refused and the refusal says how much to remove. Messages are never split;</li>
+<li><strong>no duplicates</strong>: a second thread on the same anchor is refused, a thread you resolved does not
+reopen, the feature has only one feature thread and a step only one thread, and a thread <strong>you</strong> replied to cannot be
+filed away: that is where your corrections live;</li>
+<li><strong>the line anchor is checked at write time</strong>: the <a href="/atlas-site/en/manual/the-glossary#temoin">witness</a> (the exact content of the targeted line)
+must be found in what <strong>Atlas</strong> reads, not in what your AI has in front of it. Otherwise the thread
+is refused, and the refusal says what Atlas reads and gives both ways out: push, or anchor by <code>ref</code>;</li>
+<li><strong>the date</strong>: Atlas dates what the AI writes against the current commit.</li>
+</ul>
+<p>Filing away is not deleting: the thread stays readable, can be restored in one action, and does not touch the merge request.</p>
+<h2 id="one-file-per-person">One file per person</h2>
+<p>Everything a session writes in a feature lives in <strong>its own</strong> file, named after your git address:
+your threads and replies in <code>comments/&lt;you&gt;.json</code>, your AI’s annotations in
+<code>overlay/&lt;you&gt;.json</code>, its plan in <code>plan/&lt;you&gt;.json</code>, its walkthrough in <code>parcours/&lt;you&gt;.json</code>, its report in <code>rapport/&lt;you&gt;.json</code>. The AI
+writes in the name of the person whose session it runs in. Two people never touch the same
+file: the <a href="/atlas-site/en/manual/the-glossary#workspace-partage">shared workspace</a> has nothing to merge.</p>
+<p>When reading, Atlas rereads all the files and returns <strong>a single view</strong>:</p>
+<ul>
+<li><strong>Threads</strong> are stitched back together: when you and a colleague reply in the same thread, both replies
+follow each other there in the order they were written, never in two threads.</li>
+<li><strong>The last action wins</strong>, field by field: a thread resolved by one person and then reopened by another is
+open; of two intents set on the same node, the newest is kept, and the date and author are
+visible. Setting an identical value again does not make it newer.</li>
+<li><strong>The plan</strong> is the union of the sessions: your plan replaces yours, never a colleague’s.</li>
+<li><strong>The walkthrough</strong> is that of the most recent session.</li>
+</ul>
+<p>Without a git identity, everything goes into shared files (<code>comments.json</code>, <code>overlay.json</code>, <code>plan.json</code>,
+<code>parcours.json</code>), which Atlas reads too.</p>
+<h2 id="the-boundary">The boundary</h2>
+<p>Six things have <strong>no tool</strong>, and that is the guarantee:</p>
+<table>
+<thead>
+<tr>
+<th>what is yours</th>
+<th>and nobody else’s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>your endorsement and your criticality rating</strong></td>
+<td>no setting gives the AI access to them (<a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a>)</td>
+</tr>
+<tr>
+<td><strong>your <a href="/atlas-site/en/manual/the-glossary#spec">spec</a></strong>, <code>ticket.md</code></td>
+<td><code>declare</code> can lay down an empty template there, never over an existing file</td>
+</tr>
+<tr>
+<td><strong>resolving a thread</strong>, and <strong>deleting it</strong></td>
+<td>the AI only files away what the AI of your session opened, with a reason</td>
+</tr>
+<tr>
+<td><strong>the code of the analyzed repos</strong></td>
+<td>no AI tool writes a line of code; you can <a href="/atlas-site/en/manual/panels-and-modules">edit a file</a></td>
+</tr>
+<tr>
+<td><strong><a href="/atlas-site/en/manual/the-glossary#publier">publishing</a> a thread on the <a href="/atlas-site/en/manual/the-glossary#merge-request">merge request</a></strong></td>
+<td>your click: <strong>“↗ Publish…”</strong> in the <a href="/atlas-site/en/manual/the-glossary#panneau-code">Code panel</a>, “Publish my threads…” in the Todo</td>
+</tr>
+<tr>
+<td><strong>the project vocabulary</strong>, in <code>project.json</code></td>
+<td>your hand, in <code>project.json</code>; the AI <strong>proposes</strong> a word in the feature thread</td>
+</tr>
+</tbody>
+</table>
+<p>Two of these six do get written, never by an Atlas tool: a <strong><a href="/atlas-site/en/manual/the-glossary#skill">skill</a></strong> runs in your session,
+with your own tools. <code>ticket</code> writes the spec and its criteria as soon as you run
+it, then shows you the text. <code>resolve</code> and <code>resolve-review</code>, which code, write in the repos.
+The others write neither the spec nor the code; <code>conception</code> stores its screens in the feature folder
+(<a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a>). This is not a
+sandbox: <code>Bash</code> stays allowed (git, cross-repo searches), but a manual write into
+what Atlas keeps under <code>.atlas-workspace/</code> is refused by the plugin.</p>
+<p><strong>One thing no skill ever does is check a criterion</strong>: it writes <code>1.</code>, never <code>- [x]</code>. The
+checkbox is your validation, and it outranks what Atlas says about coverage
+(<a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>).</p>
+<p><strong>No Atlas tool publishes, but your AI can, with your consent</strong>: it then writes on
+your <a href="/atlas-site/en/manual/the-glossary#hebergeur">host</a> with your credentials (<code>gh</code>, <code>glab</code>) and under your name. Its skills
+require it to show first what goes out, where, and under which name, then wait for your yes, for <strong>every</strong> publication.
+The other way is your click: the window queries the host, then shows each message and its author. An imported thread is never published (<a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>).</p>
+<blockquote>
+<p>⚠️ Atlas does not filter the AI’s messages: a thread it wrote goes out <strong>in full</strong> when you
+click, under <strong>your</strong> name and with no mention of the tool; a colleague’s thread carries their name at the top
+(<a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a>).</p>
+</blockquote>
+<h2 id="what-triggers-what">What triggers what</h2>
+<p>Your rating and your <code>?</code> guide the skills (<a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a>).</p>
+<p><strong>A 4 with no thread at all</strong> is left to do: the review opens one, even if it finds nothing.
+<strong>A 4 that nothing tests</strong> moves to the top of the findings; a node with no test is otherwise reported only on a boundary. A <strong><code>?</code></strong> calls for an explanation in a
+thread on the node, in product language. The AI never removes a <code>?</code>: you are the one who says
+“understood”, by endorsing.</p>
+<h2 id="the-brief-the-feature-on-one-page">The brief: the feature on one page</h2>
+<p><code>atlas brief PROJ-412</code> (optional <code>--base &lt;branch&gt;</code>) prints <code>brief</code>, to share:
+spec, signed understanding, project words, composition, flows, risks, limits of Atlas and of the AI,
+unreviewed announcements, endorsement. “You” refers only to your own messages; otherwise, the author
+is named, or “someone”.</p>
+<h2 id="the-prologue-the-guard-and-business-decisions">The prologue: the Guard and business decisions</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> prologue</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#6A737D;--shiki-dark:#6A737D">          # what to know before the first line</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> prologue</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --json</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # the same, raw</span></span></code></pre>
+<p>The <code>ticket</code>, <code>resolve</code>, <code>review</code>, <code>resolve-review</code>, and <code>answer</code> skills run it. It serves two things, read on each
+call, and writes nothing.</p>
+<p><strong><a href="/atlas-site/en/manual/the-glossary#decision-metier">Business decisions</a></strong>: the rules set on a contract, in
+any feature of the project. A decision is served to the node that <strong>is</strong> that contract or that
+<strong>imports</strong> it, never by resemblance. It says its date, its author, and whether the contract has changed since; a
+superseded decision is never served. An AI that relies on it cites its key (<code>&lt;feature&gt;::&lt;thread&gt;</code>) in the
+<code>precedents</code> field of the thread it <strong>opens</strong>. The citation is refused if the decision concerns no node of
+the feature. For details, see <a href="/atlas-site/en/manual/business-decisions">Business decisions</a>.</p>
+<p><strong>The Guard</strong>: what already protects the code, per touched node and per symbol named in the ticket.</p>
+<ul>
+<li>the <strong>tests</strong> that call it, or reach it through an entry;</li>
+<li><strong>what depends on it</strong>: the callers proven by the map. “No resolved caller” means none
+is proven, not that there are none;</li>
+<li>the <a href="/atlas-site/en/manual/the-acceptance-run">baseline</a> scenarios of its service.</li>
+</ul>
+<p>Atlas runs no test. Without a test stack or a readable map, the Guard says “could not check”; a planned
+node says it is not written yet. The last line estimates the weight of the whole, in tokens.</p>
+<h2 id="hygiene-signals">Hygiene signals</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> hygiene</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#6A737D;--shiki-dark:#6A737D">          # what the diff adds for nothing, counted</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> hygiene</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --json</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # the same, raw</span></span></code></pre>
+<p>The <code>hygiene</code> skill runs it before reading the diff. For each repository of the feature, at the version the map reads, it gives the size of the
+diff (lines added and removed outside tests, in tests, new files), then one line per signal. <strong>Dead</strong>: a
+declaration born in the diff that nobody writes anywhere else (the same judge as “never used” in the Code). <strong>Orphan</strong>:
+a name whose other occurrences the diff removed. <strong>Copy</strong>: a new declaration with the same name and the same shape as
+another one elsewhere. <strong>Tests only</strong>: written outside its declaration in tests alone, a question rather than a
+finding. These are leads, never a verdict. A declaration that predates the diff is not counted, a generated file
+is not judged, and an unreadable repository says “could not check”.</p>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>No AI tool writes in the code of the analyzed repos</strong>, creates a branch, or commits.</li>
+<li><strong>No tool touches your validation or your spec</strong>, and no skill checks a criterion.</li>
+<li><strong>It does not tell the AI what you did not rate</strong>: an <a href="/atlas-site/en/manual/the-glossary#endossement">endorsement</a> without a rating, open threads, and the rank
+you clicked on a branch are not passed on. Giving a number is talking to the AI; reading is not.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>A published note cannot be withdrawn</strong>, by any route in Atlas. The last screen reminds you.</li>
+<li><strong>Publishing has only been used for real with GitLab</strong>; never with GitHub, nor has reading its
+conversation (<a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a>).</li>
+<li><strong>Today’s plugin can run on yesterday’s <a href="/atlas-site/en/manual/the-glossary#instance">instance</a>.</strong> Until your instances are
+up to date, it still serves old tools that the skills no longer name: <code>atlas update</code> then a
+restart of your session bring the two back in line
+(<a href="/atlas-site/en/manual/the-command-line">The command line</a>).</li>
+<li><strong>What the AI writes can end up public</strong>: read a thread before publishing it.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/connecting-your-ai"><small>← previous</small>Connecting your AI</a><a class="droite" href="/atlas-site/en/manual/when-atlas-cannot-see"><small>next →</small>When Atlas cannot see</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-the-ai-can-read">What the AI can read</a></li><li><a class="h3" href="#imported-threads">Imported threads</a></li><li><a href="#what-the-ai-can-write">What the AI can write</a></li><li><a href="#one-file-per-person">One file per person</a></li><li><a href="#the-boundary">The boundary</a></li><li><a href="#what-triggers-what">What triggers what</a></li><li><a href="#the-brief-the-feature-on-one-page">The brief: the feature on one page</a></li><li><a href="#the-prologue-the-guard-and-business-decisions">The prologue: the Guard and business decisions</a></li><li><a href="#hygiene-signals">Hygiene signals</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

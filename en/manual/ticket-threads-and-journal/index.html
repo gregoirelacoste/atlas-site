@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ticket, threads and Journal · Atlas</title><meta name="description" content="Read what was understood and what is expected of a feature, then find its conversations again and publish the ones that concern a review."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/ticket-threads-and-journal"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/ticket-threads-and-journal"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/ticket-fils-et-journal"><meta property="og:title" content="Ticket, threads and Journal · Atlas"><meta property="og:description" content="Read what was understood and what is expected of a feature, then find its conversations again and publish the ones that concern a review."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/ticket-threads-and-journal"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/ticket-fils-et-journal" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal" aria-current="page">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>Ticket, threads and Journal</h1><p class="chapo">Read what was understood and what is expected of a feature, then find its conversations again and publish the ones that concern a review.</p><p>A <strong><a href="/atlas-site/en/manual/the-glossary#feature">feature</a></strong> brings together a ticket and the code that carries it, under an
+identifier such as <code>PROJ-412</code>. Its <strong><a href="/atlas-site/en/manual/the-glossary#spec">spec</a></strong> says what is expected; its
+<strong><a href="/atlas-site/en/manual/the-glossary#fil">threads</a></strong> are dated conversations, attached to a precise place. The understanding
+discussed, the spec and the messages remain three distinct things.</p>
+<h2 id="the-ticket-sheet-on-the-board">The ticket sheet, on the Board</h2>
+<p>A ticket’s <strong>sheet</strong> opens on the <a href="/atlas-site/en/manual/the-board">Board</a>, with a click on its card. Type, labels, parent
+and children are set there. It has two tabs, and opens on <strong>Ticket</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What you read there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ticket</code></td>
+<td>the facts of the ticket, its <strong>Description</strong> (the text of the spec), then the <strong>Feature thread</strong></td>
+</tr>
+<tr>
+<td><code>Design</code></td>
+<td>an understanding document, rewritten as the discussion goes</td>
+</tr>
+</tbody>
+</table>
+<p>Under Description, <strong>Edit</strong> opens the whole spec file; <strong>Save</strong>, or <code>Ctrl+Enter</code>, writes it. If the file has
+changed since you opened it, Atlas refuses to overwrite it and offers <strong>Reload its version</strong>. Under Feature
+thread, you can write a message.</p>
+<p>A ticket is the <strong>child</strong> of another as soon as one of its branches starts from a branch of the other, or
+leads into it through its PR; otherwise, its declared parent places it. The parent’s sheet shows its
+children, each under its own parent, with their branches and progress (<a href="/atlas-site/en/manual/the-board">The Board</a>).</p>
+<p>The <strong><a href="/atlas-site/en/manual/the-glossary#journal">Journal</a></strong>, the list of conversations, is a tab of Resolution, like Todo,
+Walkthrough, Criteria and History: see <a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a>.</p>
+<h2 id="design-keep-what-you-understand">Design: keep what you understand</h2>
+<p>The design document is the <strong>first, optional moment, before the ticket</strong>. It keeps the words, the problem
+and the mechanism discussed with your AI, not the order of the messages. You can also start directly with
+the ticket.</p>
+<p>To open one, ask your AI for <code>/atlas:conception PROJ-412</code>. A <strong><a href="/atlas-site/en/manual/the-glossary#skill">skill</a></strong>, a
+procedure the AI follows, leads the discussion without coding the product or writing the spec. The AI starts
+from a real case, with an example or a diagram, then looks for a counterexample. You rephrase before it
+rewrites; a general “yes” does not confirm everything. See <a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a>.</p>
+<p>The document begins with a <strong>vocabulary</strong> section, then keeps the problem, the mechanism and the ideas that
+were dropped, with the reason. Acceptance criteria, implementation and progress belong to the ticket or its
+tracking, not to this understanding.</p>
+<h3 id="reading-the-three-states">Reading the three states</h3>
+<p>Each part has its own state. One part being understood does not automatically confirm the others: you may
+agree on the vocabulary and still be discussing the mechanism.</p>
+<p>The document writes these states in French:</p>
+<table>
+<thead>
+<tr>
+<th>Label in the document</th>
+<th>What it says</th>
+<th>What comes with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proposée par l’IA</code> (proposed by the AI)</td>
+<td>an explanation is submitted for discussion</td>
+<td>its text, with no implied confirmation</td>
+</tr>
+<tr>
+<td><code>confirmée par l’humain</code> (confirmed by the human)</td>
+<td>the session declares that you confirmed this part</td>
+<td>your quoted words and a date</td>
+</tr>
+<tr>
+<td><code>en désaccord</code> (in disagreement)</td>
+<td>the discussion has not settled it</td>
+<td>a human position and an AI position</td>
+</tr>
+</tbody>
+</table>
+<p>The date of a confirmation is written <code>YYYY-MM-DD</code>. Writing requires a non-empty quote and a valid date;
+without them, a part cannot be saved as confirmed.</p>
+<blockquote>
+<p>⚠️ A confirmation is <strong>declared by the session</strong>, not attested by the server. Atlas checks that the words
+and the date are there, not that you actually said them. Read the quote again: it proves neither your
+identity, nor that the explanation is right, nor the quality of the code.</p>
+</blockquote>
+<p>If a part does not reflect what you think, ask for it to be redone. A disagreement stays displayed until
+the discussion settles it.</p>
+<h3 id="a-rewritten-document-not-a-pile-of-messages">A rewritten document, not a pile of messages</h3>
+<p>The design document lives at <code>.atlas-workspace/features/PROJ-412/conception.md</code>. The AI’s tool replaces
+<strong>the whole text</strong> on each write: you read a current understanding, while the Journal messages keep their
+dates and authors.</p>
+<p>One write holds 1 to 24 parts, with distinct titles, for at most 24,000 characters. Beyond that, the skill
+must condense.</p>
+<p>When the AI writes through this tool, or when the document arrives through workspace synchronization, the
+open tab refreshes without reloading the page and without losing your position.</p>
+<h3 id="missing-unreadable-or-taken-from-the-epic">Missing, unreadable or taken from the epic</h3>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>No design</code></td>
+<td>no design document was found</td>
+<td>carry on without it, or run the skill shown</td>
+</tr>
+<tr>
+<td><code>Could not read the design</code></td>
+<td>a read failed; the reason is displayed</td>
+<td>look at that reason, and do not conclude the document does not exist</td>
+</tr>
+<tr>
+<td><code>Design of the epic PROJ-380</code></td>
+<td>the document shown belongs to the epic this ticket is a member of</td>
+<td>read it as shared context, not as the ticket’s own design</td>
+</tr>
+</tbody>
+</table>
+<p>The epic is the <strong>parent</strong> of the ticket, chosen in the ticket sheet and declared at epic level; the <code>epic:</code>
+label of the spec does not count. Atlas shows the epic’s design only if the ticket’s own is <strong>missing</strong>. An
+empty or unreadable design of the ticket’s own is never hidden by the epic’s. The two documents are neither
+merged nor copied.</p>
+<h2 id="the-design-panel-the-drawn-screens">The Design panel: the drawn screens</h2>
+<p>Do not confuse the Design tab of the sheet, a text, with the <strong>Design panel</strong>, on the right of the screen.
+This panel is optional: it shows the <strong>screens drawn</strong> for the ticket. Open it with its icon in the right
+bar. It is unavailable without an open feature.</p>
+<p>It reads a <code>conception.json</code> file, placed in a repo of the ticket and carrying its number. Your AI or you
+write it, along with the screens. Without this file, the panel says <code>Nothing is designed for this ticket.</code></p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>What it lists</th>
+<th>A click</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Screen states</strong></td>
+<td>each screen, in each of its states</td>
+<td>shows the screen in the center; <strong>View</strong> and <strong>Code</strong> switch between the rendering and the file that draws it</td>
+</tr>
+<tr>
+<td><strong>Decisions</strong></td>
+<td>the choices recorded in the <code>decisions</code> folder, next to the file</td>
+<td>circles the element concerned in the screen, if the screen marks it; <strong>read</strong> opens the text</td>
+</tr>
+<tr>
+<td><strong>Previous versions</strong></td>
+<td>the versions kept</td>
+<td>puts the old one next to today’s</td>
+</tr>
+</tbody>
+</table>
+<p>A screen is an HTML page, an SVG diagram, an image, or a view of the project’s <strong>Storybook</strong>, the workshop
+where a team displays its components. If Storybook does not answer, Atlas shows the last version kept and
+offers <strong>Start Storybook</strong>, in a terminal. The files to write and the settings are in
+<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>.</p>
+<p>The panel shows, it does not draw: you change no screen there, and it does not compare images for you. Those
+decisions explain a drawing; they are not <a href="/atlas-site/en/manual/business-decisions">business decisions</a>.</p>
+<h2 id="the-spec-read-all-of-ticketmd">The spec: read all of <code>ticket.md</code></h2>
+<p>The spec is <strong>yours</strong>. It lives in the analyzed project, at <code>.atlas-workspace/features/PROJ-412/ticket.md</code>.
+You read it in the sheet, or in the <strong>Criteria</strong> tab of <a href="/atlas-site/en/manual/tracking-a-ticket">Resolution</a>, by unfolding
+<strong>The whole spec</strong>: all of its text is there, in file order. The frontmatter, the metadata between two <code>---</code>
+at the top, feeds the header; HTML comments are not displayed.</p>
+<table>
+<thead>
+<tr>
+<th>In the header</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>number and external link</td>
+<td><code>id:</code> and <code>jira:</code>; a link only for HTTP or HTTPS</td>
+</tr>
+<tr>
+<td>title</td>
+<td><code>title:</code></td>
+</tr>
+<tr>
+<td>type, status, priority</td>
+<td><code>type:</code>, <code>status:</code>, <code>priority:</code>, only if filled in</td>
+</tr>
+<tr>
+<td>parent</td>
+<td><code>epic:</code>; a link only if its key can be inferred from the ticket URL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="write-a-readable-file-and-recognized-criteria">Write a readable file and recognized criteria</h3>
+<p>The frontmatter is flat: one key and one value per line, nothing nested. Here is an example:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">---</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">id: PROJ-412</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">title: Send reminders for unpaid invoices</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">jira: https://example.com/browse/PROJ-412</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">epic: PROJ-380 — Payments</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">type: Story</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">status: In progress</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">priority: Major</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">---</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## Objective</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">The need, in product language.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## Acceptance criteria</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">1.</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> a reminder goes out on day 7</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">2.</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">x</span><span style="color:#24292E;--shiki-dark:#E1E4E8">] the user can cancel it</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## Out of scope</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> SMS reminders</span></span></code></pre>
+<p>The recognized keys are those of this example; their case does not matter. The epic accepts the key alone or
+<code>KEY — title</code>, with <code>—</code>, <code>–</code>, <code>·</code>, <code>:</code> or <code>-</code> as a separator.</p>
+<p>You can add other sections: they stay visible. The <strong><a href="/atlas-site/en/manual/the-glossary#brief">brief</a></strong>, the summary of the
+goal served to the AI, comes from a section whose title begins with <code>Objective</code>, <code>Goal</code> or <code>Objectif</code>. Case
+and accents do not matter.</p>
+<p>A <strong><a href="/atlas-site/en/manual/the-glossary#critere">criterion</a></strong> is a verifiable expectation, written as an item under a section
+whose title begins with <code>acceptance</code>, <code>crit</code> or <code>definition of done</code>. Keep a single criteria section: Atlas reads only one. An item
+begins with <code>-</code>, <code>*</code>, <code>1.</code> or <code>1)</code>, followed by a space, with at most three spaces of indentation. A list
+placed elsewhere stays a plain list.</p>
+<p>Without a spec, the Criteria tab says <code>No spec</code> and gives the <code>/atlas:ticket PROJ-412</code> command, with a
+<strong>Copy</strong> button. A spec with no recognized criterion says <code>No criterion</code>. An unreadable <code>ticket.md</code> says
+<code>ticket.md could not be read</code> with its reason, never <code>No spec</code>.</p>
+<p>The ticket skill can write the spec with you or import it. The AI’s rights are detailed in
+<a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>.</p>
+<h2 id="criteria-the-verdict-and-the-proof">Criteria: the verdict and the proof</h2>
+<p>The Criteria tab of Resolution lists the ticket’s criteria in a table. The <strong>verdict</strong> is the AI’s judgment
+when it rereads the code (<code>/atlas:as-coded</code>). It stays separate from your spec.</p>
+<table>
+<thead>
+<tr>
+<th>What the line says</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>✓ ticked</code></td>
+<td>you ticked <code>[x]</code> in the spec: your tick wins, the AI’s verdict stays readable underneath</td>
+</tr>
+<tr>
+<td><code>done</code> · <code>partial</code> · <code>not done</code></td>
+<td>the AI’s judgment; <code>reservation</code> flags a gap written next to it</td>
+</tr>
+<tr>
+<td><code>could not look</code></td>
+<td>the AI could not decide</td>
+</tr>
+<tr>
+<td>nothing</td>
+<td>no verdict: hovering says <code>not read yet</code></td>
+</tr>
+<tr>
+<td><code>previous version</code></td>
+<td>the verdict was about an earlier wording of the criterion, readable on hover</td>
+</tr>
+</tbody>
+</table>
+<p>A click unfolds the criterion: what is done, what is missing, then the <strong>proofs</strong>. A proof that cites code is
+clickable and takes you to it in Files › This ticket; a cited test can be read, Atlas does not run it.</p>
+<p>The result of the last closed <a href="/atlas-site/en/manual/the-acceptance-run">acceptance run</a> shows below (<code>acceptance run ok</code>,
+<code>acceptance run ko</code>…). “Done by the code” and “tested successfully” do not say the same thing.</p>
+<h2 id="images-and-crossed-versions">Images and crossed versions</h2>
+<p>The design document and the spec accept headings, lists, tables, quotes and code blocks. Raw HTML stays
+text. HTTP, HTTPS and <code>mailto:</code> links open; links to files stay inert.</p>
+<p>For an image, use a path relative to <strong>the feature folder</strong>: for example
+<code>![The mechanism](conception/schema.svg)</code>. The image must stay in that folder. Atlas serves SVG, PNG,
+JPG/JPEG, WebP and GIF, up to 10 MiB per image. A remote image is not loaded: its alt text is shown, and
+reading a ticket contacts no image host.</p>
+<p>The design tool can add SVG diagrams along with its rewrite: at most twelve, of 128,000 characters each,
+with no script or external resource. Old texts and their drawings are kept; the AI can reread them.</p>
+<p>If two people write at the same time, Atlas displays <code>Two versions of the design crossed</code> or
+<code>Two versions of the spec crossed</code>. The newest one is shown, the other is kept next to it. Read both before
+choosing: Atlas does not merge them.</p>
+<h2 id="the-feature-thread">The feature thread</h2>
+<p>The <strong><a href="/atlas-site/en/manual/the-glossary#fil-de-feature">feature thread</a></strong> is about the whole ticket rather than a line of
+code. It keeps investigation findings, decisions, questions and the signatures of the
+<strong><a href="/atlas-site/en/manual/the-glossary#moment">moments</a></strong>, the dated passes of the skills. It grows by messages, while the
+design document is rewritten.</p>
+<p>You read it in two places: in the ticket sheet, and in the Journal, on the <code>the ticket</code> line. In the Journal,
+<code>What we understood</code> gives the whole thread, with its buttons. The <code>status</code> line repeats the beginning of the
+last message that is not a signature. If nothing is written yet, <strong>✎ write</strong> starts the thread.</p>
+<p>Only one feature thread that is not filed away exists at a time; later messages are added to it. It is not
+published at the host: it has no <strong><a href="/atlas-site/en/manual/the-glossary#ancre">anchor</a></strong>, the place in the code where a
+conversation is attached.</p>
+<h2 id="threads-placed-on-code">Threads placed on code</h2>
+<p>A thread can target a line or a whole symbol. In the <a href="/atlas-site/en/manual/the-code">Code</a>, click a line number, write, then
+<strong>Comment</strong>. It works the same way when the Code shows several symbols <strong>in sequence</strong>, after a click on a
+step, a session or a criterion: you place, read and handle threads there without opening them one by one.</p>
+<table>
+<thead>
+<tr>
+<th>Where the thread appears in the sequential Code</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>under its line</td>
+<td>the line is visible</td>
+</tr>
+<tr>
+<td>at the top of its symbol</td>
+<td>it targets the whole symbol, or its line is in a folded passage; unfolding puts it back in place</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong><a href="/atlas-site/en/manual/the-glossary#temoin">witness</a></strong>, the exact content of the commented line, shows that the line is
+gone: the thread then carries <code>⚠ to re-read</code>. A thread whose symbol no longer exists stays readable, on its
+file or alone in the Code.</p>
+<h2 id="reply-resolve-file-away">Reply, resolve, file away</h2>
+<p>Every thread has the same buttons; what sets them apart is <strong>what they judge</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>what it judges</th>
+<th>who can</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Reply</code></td>
+<td>nothing: it adds a message</td>
+<td>you and the AI</td>
+</tr>
+<tr>
+<td><code>Edit</code></td>
+<td>nothing: it corrects your last message, as long as it is not published</td>
+<td>you only</td>
+</tr>
+<tr>
+<td><code>Resolve</code> / <code>Reopen</code></td>
+<td>the <strong>content</strong>: the question has an answer</td>
+<td><strong>you only</strong></td>
+</tr>
+<tr>
+<td><code>File away</code> / <code>↩ Restore</code></td>
+<td>the <strong>relevance</strong>: it no longer applies</td>
+<td>you, and the AI under conditions</td>
+</tr>
+<tr>
+<td><code>Delete</code></td>
+<td>existence: it erases</td>
+<td><strong>you only</strong></td>
+</tr>
+<tr>
+<td><code>Copy link</code></td>
+<td>nothing: the link reopens the feature on this thread</td>
+<td>you</td>
+</tr>
+</tbody>
+</table>
+<p>A <a href="/atlas-site/en/manual/the-glossary#resolu">resolved</a> thread opens <strong>folded</strong> to its first line, unless it has moved since
+you last opened it. The AI does not reply to it.</p>
+<p><strong><a href="/atlas-site/en/manual/the-glossary#ranger">Filing away</a></strong> is for when the question no longer matters, for example a
+hypothesis the code has bypassed. Filing is dated, signed and reversible. Atlas asks you why: the answer is
+optional, and canceling the dialog cancels the filing. A filed-away thread is no longer served to the AI among
+the live threads and <strong>frees its anchor</strong>; nothing is erased.</p>
+<p>The AI’s own filing restrictions are described in
+<a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>.</p>
+<h2 id="publish-a-thread-at-the-host">Publish a thread at the host</h2>
+<p><strong><a href="/atlas-site/en/manual/the-glossary#publier">Publishing</a></strong> sends a local conversation to the
+<strong><a href="/atlas-site/en/manual/the-glossary#hebergeur">host</a></strong>, the service where the review lives. GitLab and GitHub are
+supported. The <code>↗ Publish…</code> button opens a confirmation; opening the dialog sends nothing. Check the target
+review and repo, the token’s rights, the messages that will go out and those already published. The repo comes
+from the thread’s anchor, not from a free choice.</p>
+<p>Rights stay in three states: writing allowed, read only, or unable to decide. That last one is not a proven
+refusal. The confirmation also details the author of each message and how it goes out under your token; see
+<a href="/atlas-site/en/manual/gitlab-and-github#who-wrote-what-goes-out">GitLab and GitHub</a>.</p>
+<blockquote>
+<p>⚠️ The thread goes out <strong>whole</strong>, under your token. There is no way back: Atlas cannot delete a published
+note, and the dialog says so again before the button.</p>
+</blockquote>
+<p>A message already published is not sent again the second time. Publishing looks for a position in the
+review’s diff; if it cannot place the thread there, nothing goes out in that form. The dialog offers a general
+discussion, with the context of the anchor. A thread on the whole symbol also goes out as a general
+discussion. The host’s replies come back when Review is read.</p>
+<p>Your unpublished threads can also go out together, in one confirmation: <code>Publish my threads…</code>
+(<a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a>).</p>
+<p>The feature thread and the <a href="/atlas-site/en/manual/the-glossary#fil-detape">step thread</a>, which discusses a step of the
+Walkthrough, are not published: they have no anchor at the host. An empty thread, or one already fully
+published, has nothing to send.</p>
+<h2 id="imported-threads">Imported threads</h2>
+<p>An <strong><a href="/atlas-site/en/manual/the-glossary#fil-importe">imported thread</a></strong> brings over a finding from a past ticket onto the code
+it designates. The <code>importé du ticket</code> mark (shown in French) tells this carry-over apart from a new
+conversation. You can reply to it, resolve it or file it away, but it is never published, even after a reply.
+If the finding still holds for the current code, open a new thread: that one can go to the review. The effect
+of importing on your reading is described in <a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a>.</p>
+<h2 id="find-conversations-in-the-journal">Find conversations in the Journal</h2>
+<p>The <strong><a href="/atlas-site/en/manual/the-glossary#journal">Journal</a></strong> gathers threads by date of their last message, newest first. The
+head keeps the first message; replies unfold. An <strong><a href="/atlas-site/en/manual/the-glossary#non-lu">unread</a></strong> message arrived after
+you last opened the thread: the marker belongs to your reading, not to anyone else’s.</p>
+<p><a id="qui-a-ecrit"></a>Each message names its author: a person’s AI is told apart from their human reply. An
+unknown author stays unknown. A follow-up that stayed private after publishing is flagged separately; it has
+not been sent just because it appears in the same thread.</p>
+<p>For counts, unread messages, the reminder of filed-away threads, click destinations and bulk publishing, go on
+to <a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a>. The Journal replaces neither the design document nor the
+spec: it keeps what was said around them, with dates.</p>
+<h2 id="shortcuts">Shortcuts</h2>
+<p><code>Space</code> is the <a href="/atlas-site/en/manual/the-glossary#touche-maitresse">leader key</a>. It then waits for an arrow, then a key:</p>
+<table>
+<thead>
+<tr>
+<th>Chord</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Space → 1</code></td>
+<td>show <strong>Resolution</strong></td>
+</tr>
+<tr>
+<td><code>Space → j</code></td>
+<td>display the <strong>Journal</strong>, when Resolution is shown</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="/atlas-site/en/manual/the-keyboard">The keyboard</a>.</p>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>It does not make the design document mandatory</strong> and does not turn a confirmed understanding into a
+validation of the code.</li>
+<li><strong>It does not attest the human words</strong> quoted in the design document: their date and presence are checked,
+not their authenticity.</li>
+<li><strong>It does not merge the design document, the spec and the feature thread.</strong> No thread message is added under
+the two documents.</li>
+<li><strong>It does not write your spec</strong> for you; it can only set down an empty template. You edit it in the sheet or
+in your editor, and your AI writes it into the file when you ask.</li>
+<li><strong>It never queries Jira</strong>: importing is something your AI does.</li>
+<li><strong>It does not create a review</strong> and does not close it. Merging it is up to you, in
+<a href="/atlas-site/en/manual/the-git-tab#review-the-review-conversation">Review</a>.</li>
+<li><strong>It does not delete or modify a published note.</strong> Filing away, resolving or deleting a thread on your side
+changes nothing at the host.</li>
+<li><strong>It publishes nothing on its own</strong> (no tool): your click on <code>↗ Publish…</code>, or on <code>Publish my threads…</code> in the
+Todo, sends a thread; your AI session can publish too, after your YES each time.</li>
+<li><strong>It does not resolve or delete a thread for you</strong>, nor let the AI do it.</li>
+<li><strong>It does not infer “read”</strong>: without an action from you, no thread is read, and there is no implicit “all
+read” marker.</li>
+<li><strong>“Resolved” is not an <a href="/atlas-site/en/manual/the-glossary#endossement">endorsement</a></strong>, neither here nor at the host:
+validating the code is a different axis, described in <a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a>.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li>The refresh of the design document follows the writes announced by Atlas and workspace synchronization. It is
+not a general watch of changes made by hand on disk.</li>
+<li>The text on screen is not interactive: no active HTML, no checkboxes, no navigation to linked files.</li>
+<li>If you change the text of a published thread locally, it is not updated at the host: only <strong>new</strong> messages
+are sent.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/the-board"><small>← previous</small>The Board</a><a class="droite" href="/atlas-site/en/manual/configuring-a-project"><small>next →</small>Configuring a project</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-ticket-sheet-on-the-board">The ticket sheet, on the Board</a></li><li><a href="#design-keep-what-you-understand">Design: keep what you understand</a></li><li><a class="h3" href="#reading-the-three-states">Reading the three states</a></li><li><a class="h3" href="#a-rewritten-document-not-a-pile-of-messages">A rewritten document, not a pile of messages</a></li><li><a class="h3" href="#missing-unreadable-or-taken-from-the-epic">Missing, unreadable or taken from the epic</a></li><li><a href="#the-design-panel-the-drawn-screens">The Design panel: the drawn screens</a></li><li><a href="#the-spec-read-all-of-ticketmd">The spec: read all of ticket.md</a></li><li><a class="h3" href="#write-a-readable-file-and-recognized-criteria">Write a readable file and recognized criteria</a></li><li><a href="#criteria-the-verdict-and-the-proof">Criteria: the verdict and the proof</a></li><li><a href="#images-and-crossed-versions">Images and crossed versions</a></li><li><a href="#the-feature-thread">The feature thread</a></li><li><a href="#threads-placed-on-code">Threads placed on code</a></li><li><a href="#reply-resolve-file-away">Reply, resolve, file away</a></li><li><a href="#publish-a-thread-at-the-host">Publish a thread at the host</a></li><li><a href="#imported-threads">Imported threads</a></li><li><a href="#find-conversations-in-the-journal">Find conversations in the Journal</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

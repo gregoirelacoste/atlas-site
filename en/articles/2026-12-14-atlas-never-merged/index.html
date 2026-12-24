@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atlas never merged. Now it merges, but it shows you the command · Atlas</title><meta name="description" content="For three months, Atlas's rule fit in one line: read, never act. Why we loosened it for the Git tab, and where we put the boundary instead."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-12-14-atlas-never-merged"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-12-14-atlas-never-merged"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/articles/2026-12-14-atlas-ne-mergeait-jamais"><meta property="og:title" content="Atlas never merged. Now it merges, but it shows you the command · Atlas"><meta property="og:description" content="For three months, Atlas's rule fit in one line: read, never act. Why we loosened it for the Git tab, and where we put the boundary instead."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-12-14-atlas-never-merged"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles" aria-current="page" class="large">Writing</a><a class="langue" href="/atlas-site/articles/2026-12-14-atlas-ne-mergeait-jamais" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class><article class="corps corps-seul"><div style="color: var(--encre-2); font-size: .85rem;">December 14, 2026</div><h1 id="atlas-never-merged-now-it-merges-but-it-shows-you-the-command">Atlas never merged. Now it merges, but it shows you the command</h1>
+<p>Until December 11, the page where Atlas describes itself said, in its list of what it does not do: “It
+merges nothing (<code>pull --ff-only</code>, and git’s refusal passed on as is) and never deletes a branch or a
+worktree: it shows the command, it does not run it.”</p>
+<p>It was a good rule. Atlas reads repos that are not its own, often while someone else is working in
+them, and its value lies in what it shows being exact. A tool that only reads cannot damage what it
+reads. The rule could be checked at a glance: no <code>merge</code> in the code, and we could sleep at night. It did have a
+cost, though.</p>
+<h2 id="what-it-shows-the-command-cost">What “it shows the command” cost</h2>
+<p>You are reviewing <code>alice</code>’s feature on <code>projet-api</code>. Her branch is behind <code>master</code>, and it has to
+be brought up to date before you judge anything. Atlas sees it and tells you so: “diverged”. Then you
+copy, you switch windows, you find the right folder (the worktree’s, not the one next door), you
+paste, you come back. Ten times a day, on three repos.</p>
+<p>It is not the command that is dangerous, it is the folder you run it in. Atlas knows which one is the
+main one, which one is a worktree, what is committed and what is not. By refusing to act, it left to
+the human the part of the action where the human gets it wrong, and kept for itself the part where it
+does not.</p>
+<h2 id="a-log-like-in-an-ide">A log, like in an IDE</h2>
+<p>On December 11, the tab was rebuilt on the model of an IDE’s log: one repo at a time, one chip per repo
+(beyond six, a selector that puts the ones needing an action first), the history in the center with
+one color per branch, and on the left the tree: <code>master</code> and its kind in lane zero, the worktrees, the
+branches grouped by prefix, the remotes, the tags. And this log has a right-click: switch, create a
+branch or a worktree, merge, rebase, cherry-pick, reset, revert, push, prune vanished worktrees,
+remove a worktree.</p>
+<h2 id="where-to-put-the-boundary">Where to put the boundary</h2>
+<p>We had to decide what replaces “Atlas never writes”. The new rule is longer, and that is the price of
+precision: <strong>Atlas only acts on a human action, and nothing runs before it has been shown.</strong></p>
+<p>Each action goes through a confirmation that says four things: the exact command, written as you would
+type it (<code>git -C /home/moi/dev/acme/projet-api merge --no-edit feature/paiement</code>), the folder where it
+runs, the consequence in one sentence, and the number of uncommitted changes. As long as you have not
+confirmed, the server only returns this preview. Two consequences, as they are displayed:</p>
+<blockquote>
+<p>Rewrites the history of <code>feature/paiement</code>. Already on a remote, it will take a push
+–force-with-lease.</p>
+</blockquote>
+<blockquote>
+<p><code>feature/paiement</code> goes back to this commit and so do the files of the main folder: uncommitted
+changes are LOST.</p>
+</blockquote>
+<p>They are written for someone in a hurry.</p>
+<h2 id="what-is-refused-in-advance">What is refused in advance</h2>
+<p>Confirmation is not enough, and several things are refused before you are even shown it:</p>
+<ul>
+<li><strong>a folder that is not clean</strong> when the action requires it to be: “2 uncommitted changes in the main
+folder: commit or stash first”;</li>
+<li><strong>a folder Atlas could not read</strong>: not knowing does not count as “clean” (three answers: yes, no, I could not look; never
+just two);</li>
+<li><strong>an operation already in progress</strong>: a merge left hanging must be completed or aborted first.</li>
+</ul>
+<p>And two things are never done. A push is <strong>never forced</strong>: if the remote has commits your branch does
+not have, git is the one that refuses, and its refusal is passed on as is. And no action deletes a
+branch. Removing a worktree, yes: git refuses if it carries changes.</p>
+<p>On a conflict, the action stays “in progress” and the screen offers to abort: the equivalent of
+<code>git merge --abort</code>, or of the same verb for a rebase, a cherry-pick, a revert. You do not resolve a
+conflict in Atlas: you abort it, or you finish it in your editor.</p>
+<h2 id="what-has-not-changed">What has not changed</h2>
+<p><strong>Atlas still does not write to the index of a repo it reads</strong>: its reads go through a private copy, so
+that a review never locks the <code>git status</code> you run alongside.
+<strong>It still does neither <code>add</code>, nor <code>commit</code>, nor <code>stash</code>.</strong> And <strong>your AI has no access to these
+actions</strong>: they start from a click, not from a tool an agent could call. That was the real fear behind
+the old rule: not that a human clicks “merge”, but that a coding session, in a loop, ends up doing it
+without anyone having read the command. On that point, nothing has changed.</p>
+<h2 id="what-we-do-not-know-yet">What we do not know yet</h2>
+<p>We do not know whether these four pieces of information are enough. The consequence is written by hand,
+action by action, and each new action will need one just as clear. Nor do we know
+whether the confirmation, over time, gets read: a dialog approved a hundred times a week becomes a
+reflex. The only defense, for now, is to refuse early and to say nothing when there is nothing to say.</p>
+<p>And the rule that could be read at a glance no longer exists: you now have to read the list of actions
+to know what Atlas can do to your repos. It is a real step back, accepted knowingly: a simple rule that
+forces you to leave the screen ten times a day ends up bypassed, and a bypassed rule no longer
+protects anything.</p>
+</article></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Submitting an acceptance run · Atlas</title><meta name="description" content="What the test gives back to Atlas, and in what form: the submission, code locations, attaching a request by its route, boundaries off the map, filtered secrets, environment gaps. For whoever writes the test or script: a human, an integration tool, or the AI of your session."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/submitting-an-acceptance-run"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/submitting-an-acceptance-run"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/deposer-une-recette"><meta property="og:title" content="Submitting an acceptance run · Atlas"><meta property="og:description" content="What the test gives back to Atlas, and in what form: the submission, code locations, attaching a request by its route, boundaries off the map, filtered secrets, environment gaps. For whoever writes the test or script: a human, an integration tool, or the AI of your session."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/submitting-an-acceptance-run"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/deposer-une-recette" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run" aria-current="page">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>Submitting an acceptance run</h1><p class="chapo">What the test gives back to Atlas, and in what form: the submission, code locations, attaching a request by its route, boundaries off the map, filtered secrets, environment gaps. For whoever writes the test or script: a human, an integration tool, or the AI of your session.</p><p>The vocabulary, once. An <strong><a href="/atlas-site/en/manual/the-glossary#recette">acceptance run</a></strong> is a test pass on a
+<strong><a href="/atlas-site/en/manual/the-glossary#feature">feature</a></strong> (the ticket Atlas follows), opened, submitted to, then closed with
+<code>atlas recette</code> (<a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a> covers the request, opening, and rereading). Its
+<strong><a href="/atlas-site/en/manual/the-glossary#carte">map</a></strong> is the chain of calls Atlas rebuilds, made of
+<strong><a href="/atlas-site/en/manual/the-glossary#noeud">nodes</a></strong>, one line per symbol, identified by its
+<a href="/atlas-site/en/manual/the-glossary#repo">repo</a>, file, and name. The <strong><a href="/atlas-site/en/manual/the-glossary#chapeau">umbrella</a></strong> is
+the folder that holds all the project’s repos; a feature often carries only part of them.</p>
+<p>A submission only <strong>reports</strong>. Atlas reads it, checks it item by item, removes the secrets,
+and stores it in the open run. What it refuses, it says, line by line, and the rest goes through.
+Nothing you submit endorses a node or changes the code.</p>
+<h2 id="the-format">The format</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> depose</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> resultat.json</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">my-e2e-script</span><span style="color:#D73A49;--shiki-dark:#F97583"> |</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> depose</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> -</span></span></code></pre>
+<p>A submission is a JSON object. <strong>All fields are optional</strong>, and you submit as many times as you
+want during the run: each submission adds to the previous ones. Submitting with no open run is refused.</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>shape</th>
+<th>what it carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contexte</code></td>
+<td><code>{ ou, donnees, par, forme }</code></td>
+<td>the environment, in words: declared, filtered, never verified</td>
+</tr>
+<tr>
+<td><code>observe</code></td>
+<td><code>["projet-api", …]</code></td>
+<td>the repos where the test <strong>really recorded</strong> the passes through the code</td>
+</tr>
+<tr>
+<td><code>observeReseau</code></td>
+<td><code>["projet-web", …]</code></td>
+<td>the repos whose <strong>entire network traffic</strong> was captured (a proxy, a complete HTTP log)</td>
+</tr>
+<tr>
+<td><code>etapes</code></td>
+<td><code>[{ n, titre, verdict, note?, preuve?, contreEpreuve?, fait?, regarder? }]</code></td>
+<td>the verdict of a step, by its number <strong>and</strong> its title</td>
+</tr>
+<tr>
+<td><code>passages</code></td>
+<td><code>[{ lieu, etape?, recu?, rendu?, dureeMs?, quand? }]</code></td>
+<td>what a spot in the code received and returned</td>
+</tr>
+<tr>
+<td><code>requetes</code></td>
+<td><code>[{ etape?, methode, url, statut?, dureeMs?, enTetes?, envoye?, recu?, de?, quand?, lieux?, moment?, montrer? }]</code></td>
+<td>a request seen by the test; <code>de</code> = the repo that sent it</td>
+</tr>
+<tr>
+<td><code>captures</code></td>
+<td><code>[{ fichier, etape?, legende?, lieux?, quand?, moment?, montrer? }]</code></td>
+<td>a screenshot, on the machine that tests</td>
+</tr>
+</tbody>
+</table>
+<p><code>quand</code> is the time of <strong>execution</strong>, in ISO 8601 (<code>2026-10-15T07:12:42.636Z</code>): it orders the requests on
+screen, which otherwise keep the order of submission. An unreadable time is refused, and the item goes in without it.</p>
+<p>A complete example:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  "observe"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"projet-api"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  "etapes"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"n"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"titre"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"The customer sees their credits"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"verdict"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"ok"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"preuve"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"balance 3 → 2"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"contreEpreuve"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"vue"</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"n"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">3</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"titre"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Payment declined"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"verdict"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"pas-lance"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"note"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"test payment disabled"</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  "passages"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"lieu"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"projet-api/src/clients/clients.service.ts:48"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"etape"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"recu"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"id"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">7</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"dureeMs"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">12</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  "requetes"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"etape"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"methode"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"get"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"url"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"/clients/7/credits"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"statut"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">200</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"de"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"projet-web"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">      "lieux"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"projet-api/src/clients/clients.controller.ts:31"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">] }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  "captures"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"fichier"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"captures/credits.png"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"etape"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"legende"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"the balance after reloading"</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  ]</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>The response says what was taken, one <code>✗</code> line per refused item, and the filtered secrets.</p>
+<h3 id="a-location-repopathline">A location: <code>repo/path:line</code></h3>
+<p>This is <strong>the only way</strong> to point at code in an acceptance run. The path starts with the <strong>repo
+name</strong>, as the feature knows it; a column after the line (<code>:48:5</code>) is tolerated. Atlas works out
+the node in two stages:</p>
+<ol>
+<li>it looks for the symbol that encloses this line <strong>in the tested code</strong>: at the commit recorded at
+opening, or in the working copy if it was modified;</li>
+<li>if that symbol is a node of the map, the location attaches to it; otherwise it attaches to the
+<strong><a href="/atlas-site/en/manual/the-glossary#noeud-fichier">file node</a></strong> if there is one; otherwise it is refused.</li>
+</ol>
+<p>A location is never put on <strong>another</strong> symbol of the same file just because it is nearby. The
+refusals name the cause:</p>
+<table>
+<thead>
+<tr>
+<th>what you wrote</th>
+<th>why it is refused</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/clients/clients.service.ts:48</code></td>
+<td>the path does not start with a repo of the feature; the reason lists the ones it knows</td>
+</tr>
+<tr>
+<td><code>other-repo/src/x.ts:12</code></td>
+<td>this repo is not in the feature, <strong>unless</strong> it belongs to the umbrella and the location is that of a request: it becomes a boundary off the map (below); on a pass or a screenshot, refused, and the reason says why. A repo unknown to the umbrella is refused, the reason names both lists</td>
+</tr>
+<tr>
+<td><code>projet-api/src/x.ts</code></td>
+<td><code>:line</code> is missing</td>
+</tr>
+<tr>
+<td><code>projet-api/src/x.ts:0</code></td>
+<td>lines start at 1</td>
+</tr>
+<tr>
+<td>a path containing <code>..</code> or starting with <code>/</code> after the repo</td>
+<td>invalid path</td>
+</tr>
+<tr>
+<td>a line in a file the map does not know</td>
+<td>“… is not a node of this feature’s map”</td>
+</tr>
+<tr>
+<td>a line of a file that is not code (a template, a JSON)</td>
+<td>it targets the file node; refused if that node is not on the map</td>
+</tr>
+<tr>
+<td>an unknown <code>etape</code>, a <code>statut</code> or <code>dureeMs</code> that is not a number</td>
+<td>the field is ignored and the refusal says so; the item is kept</td>
+</tr>
+</tbody>
+</table>
+<p>A refused location takes neither the rest of the submission nor the request with it. If the map is unreadable at submission, <strong>no</strong> location is attached, one refusal says so, and the verdicts remain.</p>
+<h3 id="a-request-can-also-be-placed-by-its-route">A request can also be placed by its route</h3>
+<p>A request needs no location to reach the map: Atlas knows the route of each HTTP
+entry (<code>▶</code>) and each network call (<code>⇄</code>) of the map, and compares it with the reported method and URL.
+This is computed <strong>when reading</strong>, never at submission: a run already submitted benefits
+with nothing to redo, and a submission of requests without locations does not recompute the map.</p>
+<ul>
+<li><strong>The entry</strong> that receives it: same verb, and the route is the <strong>exact end</strong> of the URL path (a
+<code>:id</code> in the route accepts any value). A resemblance at the end of the path is not enough.</li>
+<li><strong>The version</strong>: an entry declared in <code>v5</code> requires a <code>/v5/</code> segment in the URL; <code>/v3/…</code> is never placed
+on it. An entry with no version reached by a URL that carries one, before its route, is placed as
+<strong>version not confronted</strong>; a <code>v2</code> written in the route itself is compared through it.</li>
+<li><strong>The call</strong> that sends it: only if the request says <strong><code>de</code></strong>, the repo that sent it. The route alone does not
+say who sent it: a test harness and the app can call the same one. Without <code>de</code>, no call
+is placed by the route.</li>
+<li><strong>Two candidates, none</strong>: two entries (or two calls of the same repo) that fit place nothing;
+the request says <strong>ambiguous between …</strong> and names them.</li>
+<li><strong>A status of 400 or above</strong>: the request shows on the entry, with its status, but the entry does not
+count as <strong>traversed</strong>: it answered without doing its job. With no other pass, it reads
+<strong>reached, N refused requests</strong>, never just “not traversed”.</li>
+<li><strong>The strongest proof wins</strong>: an entry whose version is compared beats one that declares
+no version on the same route; ambiguity is reported only between candidates of equal strength.</li>
+</ul>
+<p>Each attachment says its <strong>witness</strong>: <strong>test location</strong>, <strong>by the route</strong>, or both. A location of
+an entry (or call) other than the one the route designates <strong>contradicts</strong> it: it places nothing, and
+the disagreement is counted. A location on another node (a service) never contradicts anything.</p>
+<p>A request no node carries is not thrown away: it stays an <strong>exchange off the map</strong>, grouped by
+method and path, counted, and <code>show</code> names the most frequent ones. On screen,
+the <strong>Requests</strong> tab says why a request is not linked to the code
+(<a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a>).</p>
+<h3 id="boundaries-off-the-map">Boundaries off the map</h3>
+<p>The location of a request toward a repo that is a <strong>member of the umbrella</strong> but does not carry the ticket (the API your
+app calls, for example) is kept as is as a <strong>boundary off the map</strong>, with no node
+or dot, <strong>never verified</strong> (the map does not read that repo), named with its request, and counted.</p>
+<h3 id="verdicts-in-three-states">Verdicts, in three states</h3>
+<p>A verdict is <code>ok</code>, <code>ko</code>, or <code>pas-lance</code>. Every criterion testable in the context gets tested; <code>pas-lance</code>
+says <strong>why</strong> in <code>note</code>, or it is refused. A passed step says its <code>preuve</code> and whether it was <strong>seen
+failing</strong> (<code>vue</code> · <code>pas-vue</code> · <code>impossible</code>): the Result tab shows it. The most recent verdict is authoritative.</p>
+<p>Refused: a number missing from the request, <strong>a title that no longer matches</strong> (the ticket changed
+since the test was written: a number alone shifts), a verdict outside the three values, and <strong>any
+manual step</strong>, which is ticked in the Result tab, by a human click.</p>
+<h3 id="observe-nothing-reported-is-not-not-traversed"><code>observe</code>: “nothing reported” is not “not traversed”</h3>
+<p>A node with no pass does not mean the same thing depending on whether anyone was looking. <code>observe</code>
+names the repos where your test <strong>really</strong> recorded the passes: a probe, traces, a log.
+For a node in those repos, a missing pass reads <strong>not traversed</strong>; elsewhere, <strong>nothing reported</strong>.
+Put a repo in <code>observe</code> only if it is true: otherwise, every node your test did not instrument
+would read as code the run did not reach. A repo that is not in the feature is
+refused.</p>
+<h3 id="observereseau-the-whole-network-seen"><code>observeReseau</code>: the whole network seen</h3>
+<p><code>observeReseau</code> names the repos whose <strong>entire</strong> network traffic your test captured. For those repos, an
+<code>▶</code> entry or an <code>⇄</code> call of the map with no request at all reads <strong>not traversed (network)</strong>. The other
+nodes of the same repo (an internal service) stay <strong>nothing reported</strong>: the network says nothing about what
+does not go through it. Without this field, nothing is inferred.</p>
+<h3 id="what-the-result-tab-shows">What the Result tab shows</h3>
+<p>Four fields, all optional, make the run readable to someone who has not opened the code:</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>on</th>
+<th>what it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fait</code></td>
+<td>a step</td>
+<td>what the ticket changed, in one sentence (300 characters at most)</td>
+</tr>
+<tr>
+<td><code>regarder</code></td>
+<td>a step</td>
+<td>what a reviewer must look at even if the step passes</td>
+</tr>
+<tr>
+<td><code>moment</code></td>
+<td>a request, a screenshot</td>
+<td><code>avant</code> (the state before the ticket) or <code>apres</code>; without it, after</td>
+</tr>
+<tr>
+<td><code>montrer</code></td>
+<td>a request, a screenshot</td>
+<td><code>true</code>: it illustrates the step, three at most on each side</td>
+</tr>
+</tbody>
+</table>
+<p>A malformed field is refused and reported; the step, request, or screenshot goes in without it.</p>
+<h3 id="screenshots">Screenshots</h3>
+<p><code>fichier</code>: an image on <strong>the machine that tests</strong>: png · jpg · jpeg · webp · gif. Atlas <strong>copies</strong> it
+into the run, and it goes in <strong>light</strong>: the workspace is shared by git, and what goes in never
+comes out. A PNG or JPEG is re-encoded to <strong>WebP</strong>, with the same pixel dimensions, when that is
+lighter. The rest goes in <strong>as is</strong>, and the
+submission says why:</p>
+<table>
+<thead>
+<tr>
+<th>goes in as is</th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a GIF</td>
+<td>it may be animated</td>
+</tr>
+<tr>
+<td>a WebP</td>
+<td>it already is one</td>
+</tr>
+<tr>
+<td>a photo rotated by its metadata</td>
+<td>re-encoded, it would display sideways</td>
+</tr>
+<tr>
+<td>an image over 20 million pixels</td>
+<td>re-encoding would need too much memory</td>
+</tr>
+<tr>
+<td>an image over 16,383 pixels on a side</td>
+<td>WebP does not support it</td>
+</tr>
+<tr>
+<td>an image re-encoding would not make lighter</td>
+<td>it never goes in heavier than it arrived</td>
+</tr>
+<tr>
+<td>an unreadable image, or a failed re-encoding</td>
+<td>never a refusal for that</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The 5 MB limit judges what goes in</strong>: an image received heavier, that re-encoding brings below
+it, passes; above it once in, it is refused, with its name, its weight, and, if it was
+not re-encoded, why. The submission
+line says what the screenshots weighed and what they weigh (<code>12 captures (25.5 MB → 6.4 MB)</code>),
+then one line per screenshot that went in as is. A screenshot already submitted never changes.</p>
+<p>A submission goes in one piece, <strong>64 MB at most</strong>, images included; an image travels a third heavier
+than it is. Beyond that, the command does not send it and says so: split screenshots into a
+second submission, which adds to the open run.</p>
+<h2 id="secrets">Secrets</h2>
+<p>Everything that goes in passes through the filter before being written, refusals included.</p>
+<table>
+<thead>
+<tr>
+<th>what Atlas filters</th>
+<th>how</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a field whose name <strong>contains</strong> <code>password</code>, <code>passwd</code>, <code>pwd</code>, <code>secret</code>, <code>token</code>, <code>authorization</code>, <code>cookie</code>, <code>apikey</code>, <code>privatekey</code>, or <code>credential</code></td>
+<td>its <strong>text</strong> value becomes <code>‹filtré›</code> (shown in French); case, hyphens, dots, and underscores are ignored: <code>X-API-Key</code> and <code>client_secret</code> are caught. A <strong>boolean</strong> and a <strong>number</strong> stay (<code>tokens: 271</code>, <code>csrfTokenRequired: true</code>), except a number under a password name or a name from <code>sensibles</code></td>
+</tr>
+<tr>
+<td>a JWT-format token, or <code>Bearer …</code>, wherever it is written</td>
+<td>replaced with <code>‹filtré›</code>, even in the middle of a note</td>
+</tr>
+<tr>
+<td><code>key=value</code> with a sensitive name, in a URL, a form body, or a note</td>
+<td>the value becomes <code>‹filtré›</code></td>
+</tr>
+<tr>
+<td>a body recorded <strong>as text</strong> that contains JSON</td>
+<td>read as JSON, filtered field by field, and kept readable</td>
+</tr>
+</tbody>
+</table>
+<p><code>recette.sensibles</code> in <code>project.json</code> <strong>adds</strong> names (<code>iban</code>, <code>numeroSecu</code>), never replaces the list.</p>
+<p>Atlas says what it removed: <code>secrets filtered: Authorization ×1 · password ×2</code>. The field name and the
+count, <strong>never the value</strong>, neither in the response nor in the run.</p>
+<blockquote>
+<p>⚠️ The filter judges a <strong>name</strong>: <code>tokenLabel</code> will be filtered, a card number under <code>valeur</code> will not.
+Declare it in <code>sensibles</code>.</p>
+</blockquote>
+<h2 id="environment-gaps">Environment gaps</h2>
+<p>Testing often forces you to fix something that is not the feature’s code: a variable set
+by hand, a role added to an account, a migration replayed. That is a <strong>gap</strong>, and it gets recorded:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ecart</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "PAIEMENT_URL variable set by hand"</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --peut-masquer</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> oui</span></span></code></pre>
+<p><code>--peut-masquer oui</code>: this change may have <strong>made something pass that would have failed</strong> for real. Those gaps
+are named, preceded by <code>⚠</code>, on every reread. The text goes through the secrets filter.</p>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>It does not guess a location</strong>: a path with no repo, a line off the map, a neighboring symbol are refused,
+with their reason.</li>
+<li><strong>It never infers a sender, a version, or an observation</strong>: <code>de</code>, <code>observe</code>, and
+<code>observeReseau</code> are declared; what is neither declared nor proven by the map is said, never guessed.</li>
+<li><strong>It does not verify a boundary off the map</strong>: the map does not read that repo, the location is kept as
+the test wrote it.</li>
+<li><strong>It does not store attachment by route</strong>: it recomputes it on every reread, against the
+current map.</li>
+<li><strong>It never copies back a removed secret</strong>, neither into the run, nor into its refusals, nor into what it says
+it filtered.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>A location attaches to today’s map</strong>: a symbol renamed or removed since opening
+gets the location refused.</li>
+<li><strong>Only the entries the map labels can be found by route</strong>: an entry the feature does not
+touch rarely carries its route on the map, and a request targeting it stays an exchange off the map.</li>
+<li><strong>Exchanges off the map are grouped by path, an identifier counting as <code>*</code></strong>: <code>/orders/12</code>
+and <code>/orders/13</code> make one ×2 line, a grouping for reading that attaches nothing.</li>
+<li><strong>A screenshot is accepted on its name’s extension</strong>; what becomes of it is decided on its first
+bytes.</li>
+<li><strong>A color profile does not survive re-encoding</strong>: a screenshot taken on a wide-gamut screen
+goes into WebP with standard colors, a little less saturated.</li>
+<li><strong>The filter judges names and two token shapes</strong>: a sensitive value under an ordinary name goes through
+until you declare that name in <code>sensibles</code>.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/the-acceptance-run"><small>← previous</small>The acceptance run</a><a class="droite" href="/atlas-site/en/manual/panels-and-modules"><small>next →</small>Panels and modules</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-format">The format</a></li><li><a class="h3" href="#a-location-repopathline">A location: repo/path:line</a></li><li><a class="h3" href="#a-request-can-also-be-placed-by-its-route">A request can also be placed by its route</a></li><li><a class="h3" href="#boundaries-off-the-map">Boundaries off the map</a></li><li><a class="h3" href="#verdicts-in-three-states">Verdicts, in three states</a></li><li><a class="h3" href="#observe-nothing-reported-is-not-not-traversed">observe: “nothing reported” is not “not traversed”</a></li><li><a class="h3" href="#observereseau-the-whole-network-seen">observeReseau: the whole network seen</a></li><li><a class="h3" href="#what-the-result-tab-shows">What the Result tab shows</a></li><li><a class="h3" href="#screenshots">Screenshots</a></li><li><a href="#secrets">Secrets</a></li><li><a href="#environment-gaps">Environment gaps</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

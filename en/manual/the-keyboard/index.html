@@ -1,0 +1,767 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The keyboard · Atlas</title><meta name="description" content="One key to remember, Space: it opens the shortcut box, which tells you what comes next. Here are all the commands, the direct keys, and the reasons for a refusal."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-keyboard"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-keyboard"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/le-clavier"><meta property="og:title" content="The keyboard · Atlas"><meta property="og:description" content="One key to remember, Space: it opens the shortcut box, which tells you what comes next. Here are all the commands, the direct keys, and the reasons for a refusal."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/the-keyboard"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/le-clavier" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard" aria-current="page">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>The keyboard</h1><p class="chapo">One key to remember, Space: it opens the shortcut box, which tells you what comes next. Here are all the commands, the direct keys, and the reasons for a refusal.</p><h2 id="the-leader-key">The leader key</h2>
+<p><code>Space</code> opens a box at the bottom right: it is the <a href="/atlas-site/en/manual/the-glossary#touche-maitresse">leader key</a>.
+The box lists what you can type. One or two more keys, and the command runs. There is no time limit between
+keystrokes: take your time.</p>
+<table>
+<thead>
+<tr>
+<th>After <code>Space</code></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>←</code> <code>↑</code> <code>→</code> <code>↓</code></td>
+<td>choose the left, center, right or bottom panel: maximize it, hide it, show a module in it, drive it</td>
+</tr>
+<tr>
+<td><code>f</code> · <code>d</code> · <code>t</code></td>
+<td>show Files · Features · Terminal directly</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>search</td>
+</tr>
+<tr>
+<td><code>h</code></td>
+<td>open a page</td>
+</tr>
+</tbody>
+</table>
+<p>The screen is a fixed frame: each module has its place, and a key refers to it <strong>where it is</strong>. The frame is
+described in <a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a>.</p>
+<h2 id="driving-a-panel-space-then-an-arrow">Driving a panel: <code>Space</code> then an arrow</h2>
+<h3 id="actions-common-to-all-four-panels">Actions common to all four panels</h3>
+<table>
+<thead>
+<tr>
+<th>After <code>Space</code> + an arrow</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the same arrow</td>
+<td>full screen ⇄ restore</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>hide ⇄ show this panel</td>
+</tr>
+<tr>
+<td><code>1</code>, <code>2</code>, <code>3</code>…</td>
+<td>show a module of this panel</td>
+</tr>
+<tr>
+<td>a letter</td>
+<td>drive the module shown</td>
+</tr>
+</tbody>
+</table>
+<p>The digits follow the order of the icon bar:</p>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th><code>1</code></th>
+<th><code>2</code></th>
+<th><code>3</code></th>
+<th><code>4</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Space ←</code></td>
+<td>Features</td>
+<td>Files</td>
+<td>Local</td>
+<td>Review</td>
+</tr>
+<tr>
+<td><code>Space ↑</code></td>
+<td>Code</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Space →</code></td>
+<td><a href="/atlas-site/en/manual/tracking-a-ticket">Resolution</a></td>
+<td><a href="/atlas-site/en/manual/the-acceptance-run">Acceptance run</a></td>
+<td>Database</td>
+<td>Design</td>
+</tr>
+<tr>
+<td><code>Space ↓</code></td>
+<td>Git</td>
+<td>Terminal</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Full screen removes the other panels without losing anything: their content comes back at its size.
+Maximizing the Code switches it to side by side and unfolds the whole file; restoring gives you back the view you had.</p>
+<p><strong>Letters belong to the module shown.</strong> <code>Space → r</code> opens the Result when the Acceptance run is on the right, and
+does nothing when Resolution is. A hidden panel has no letters. Features, Local, Review, Database and
+Design have none either: you drive them with the mouse.</p>
+<h3 id="files-space-">Files (<code>Space ←</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p</code></td>
+<td>Project: all files</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>This ticket: what the <a href="/atlas-site/en/manual/the-glossary#feature">feature</a> touches</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>reload the list</td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td><a href="/atlas-site/en/manual/the-glossary#filtre-contrats">contracts</a> only ⇄ all</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td><a href="/atlas-site/en/manual/the-glossary#filtre-entrees">entry points</a> only ⇄ all</td>
+</tr>
+</tbody>
+</table>
+<p><code>k</code> and <code>e</code> filter the reading order of This ticket. Both together show the contracts <strong>and</strong> the
+entry points. See <a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a>.</p>
+<h3 id="code-space-">Code (<code>Space ↑</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>l</code></td>
+<td>Reading: all the changes of the feature in sequence</td>
+</tr>
+<tr>
+<td><code>o</code></td>
+<td>File: the current <a href="/atlas-site/en/manual/the-glossary#noeud">node</a>, alone</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>fold all ⇄ unfold all</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>unified ⇄ side by side</td>
+</tr>
+<tr>
+<td><code>h</code></td>
+<td>whole diff ⇄ new only (deleted lines hidden)</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>Diff ⇄ Code (no diff colors)</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>who wrote each line: show ⇄ hide</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>edit the file (= <code>F4</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>What each view shows is in <a href="/atlas-site/en/manual/the-code">The Code</a>.</p>
+<h3 id="resolution-and-acceptance-run-space-">Resolution and Acceptance run (<code>Space →</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Module shown</th>
+<th>Letters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resolution</td>
+<td><code>t</code> Todo · <code>p</code> Walkthrough · <code>c</code> Criteria · <code>j</code> <a href="/atlas-site/en/manual/the-glossary#journal">Journal</a> · <code>h</code> History</td>
+</tr>
+<tr>
+<td>Acceptance run</td>
+<td><code>r</code> Result · <code>q</code> Requests</td>
+</tr>
+</tbody>
+</table>
+<h3 id="git-and-terminal-space-">Git and Terminal (<code>Space ↓</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Module shown</th>
+<th>Letters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git</td>
+<td><code>l</code> Local · <code>b</code> Branches &amp; repos · <code>r</code> Review</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td><code>n</code> new terminal</td>
+</tr>
+</tbody>
+</table>
+<p>Local and Review live on the left: <code>l</code> and <code>r</code> show them there.</p>
+<h2 id="searching-space-s">Searching: <code>Space s</code></h2>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>f</code></td>
+<td>a file by its name</td>
+</tr>
+<tr>
+<td><code>g</code></td>
+<td>some text in the content of files</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>the <a href="/atlas-site/en/manual/the-glossary#usages">usages</a> of a name, its definition first</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>a symbol by its name</td>
+</tr>
+</tbody>
+</table>
+<p>All four open the same window, each on its own tab. They search all the repos of the
+<a href="/atlas-site/en/manual/the-glossary#chapeau">umbrella</a>, not just those of the feature. Text that is selected when you
+press <code>Space</code> becomes the query. Closing the window forgets the search. What each one finds is
+in <a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a>.</p>
+<h2 id="opening-a-page-space-h">Opening a page: <code>Space h</code></h2>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t</code></td>
+<td><a href="/atlas-site/en/manual/the-board">Board</a></td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td><a href="/atlas-site/en/manual/configuring-a-project">Config</a></td>
+</tr>
+<tr>
+<td><code>i</code></td>
+<td>IA (shown in French)</td>
+</tr>
+</tbody>
+</table>
+<p>The same keystroke closes the page; <code>Esc</code> does too.</p>
+<h2 id="direct-keys">Direct keys</h2>
+<p>What you repeat thirty times per <a href="/atlas-site/en/manual/the-glossary#seance">session</a> doesn’t need the box. These keys work
+<strong>without a prefix</strong>.</p>
+<h3 id="reviewing">Reviewing</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>endorse: read, not rated</td>
+</tr>
+<tr>
+<td><code>1</code>–<code>4</code></td>
+<td>endorse and rate the <a href="/atlas-site/en/manual/the-glossary#note-de-criticite">criticality</a>; the same digit again removes it</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>I <a href="/atlas-site/en/manual/the-glossary#pas-compris">did not understand</a></td>
+</tr>
+<tr>
+<td><code>n</code> / <code>Shift+n</code></td>
+<td>next / previous change</td>
+</tr>
+</tbody>
+</table>
+<p>To endorse is to sign that you have read. These keys act on the <strong>selected</strong> node, and only if the Code is on
+screen. In Reading, that is the node whose header is pinned at the top. You can’t endorse a folder or a repo
+in one action. <code>0</code> on a node already endorsed removes the signature; on a node to review again, it renews it. The exact
+meaning of each rating is in <a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a>.</p>
+<p>In Reading, <code>n</code> moves from one change to the next, from node to node, and tells you when you’ve reached the end. In a
+file opened alone, it goes through its changes, then opens the neighboring touched node.</p>
+<h3 id="moving-around">Moving around</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>↑</code> <code>↓</code></td>
+<td>previous / next line of the list</td>
+</tr>
+<tr>
+<td><code>→</code> <code>←</code></td>
+<td>unfold, then go down / fold, then go up</td>
+</tr>
+<tr>
+<td><code>Alt+↑</code> / <code>Alt+↓</code></td>
+<td>scroll the Code without leaving the list</td>
+</tr>
+<tr>
+<td><code>Alt+←</code> / <code>Alt+→</code></td>
+<td>previous / next view in the history</td>
+</tr>
+<tr>
+<td><code>Ctrl+Tab</code> / <code>Ctrl+Shift+Tab</code></td>
+<td>the Code tab visited just before</td>
+</tr>
+</tbody>
+</table>
+<p><code>Ctrl+Tab</code> works as in an IDE. A short press goes back to the last tab. Hold <code>Ctrl</code>: the list
+appears, each <code>Tab</code> moves down one step, and releasing <code>Ctrl</code> opens the selected tab; <code>Esc</code> cancels. It needs
+Atlas’s app window: in an ordinary browser tab, the browser keeps these keys.</p>
+<h3 id="searching-folding-editing-zooming">Searching, folding, editing, zooming</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+F</code></td>
+<td>search in the file open in the Code (<code>Enter</code> next, <code>Shift+Enter</code> previous, <code>Esc</code> closes)</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+F</code></td>
+<td>search inside files (= <code>Space s g</code>)</td>
+</tr>
+<tr>
+<td><code>F4</code></td>
+<td>edit the open file</td>
+</tr>
+<tr>
+<td><code>Ctrl+Alt+P</code></td>
+<td>fold all ⇄ unfold all in <strong>the view you’re in</strong></td>
+</tr>
+<tr>
+<td><code>Ctrl</code> + wheel · <code>Ctrl</code> + <code>=</code> <code>-</code> <code>0</code></td>
+<td>enlarge, shrink, reset the size of the <strong>targeted module only</strong></td>
+</tr>
+<tr>
+<td><code>Alt+F12</code></td>
+<td>go to the terminal ⇄ fold it</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+T</code> · <code>Ctrl+Shift+Enter</code></td>
+<td>new terminal</td>
+</tr>
+</tbody>
+</table>
+<p>On a Mac, <code>⌘</code> works as <code>Ctrl</code> for searching, folding and zooming.</p>
+<p><code>Ctrl+Alt+P</code> acts on the panel you clicked last: the folders in Files, the collapsible sections of the tab shown
+in Resolution, the worktrees in Git, the collapsible sections of the Acceptance run. Elsewhere, it folds the Code. If anything is still
+unfolded, it closes everything; otherwise it opens everything. <code>Ctrl+Shift+P</code> does the same, except in Firefox, which keeps it.</p>
+<h2 id="esc-undoes-the-last-action"><code>Esc</code> undoes the last action</h2>
+<p>One press, one effect: the first one in this list that applies.</p>
+<ol>
+<li>The shortcut box closes.</li>
+<li>The open page closes. On the Board, the ticket sheet closes first.</li>
+<li>The occurrences lit up in the Code turn off.</li>
+<li>A choice in progress in a thread closes, without posting anything.</li>
+<li>The maximized panel returns to its size.</li>
+<li>Side by side goes back to unified.</li>
+<li>With a feature, <strong>Reading</strong> comes back to the Code. If it is already there, it stays.</li>
+<li>Without a feature, the open file closes.</li>
+</ol>
+<p>A window, a menu, a search field or a file being edited keep <code>Esc</code> for themselves as long as they
+are open. <code>Esc</code> doesn’t clear a Walkthrough step: click it again, or use the <code>✕</code> above the
+list.</p>
+<h2 id="what-the-box-says-about-itself">What the box says about itself</h2>
+<table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>●</code> at the end of a line</td>
+<td>it is <strong>already on screen</strong></td>
+</tr>
+<tr>
+<td>a dimmed letter, with a reason below</td>
+<td>it <strong>can’t do anything here</strong>, and this is why</td>
+</tr>
+<tr>
+<td>a red line below the list</td>
+<td>your last keystroke led nowhere; the box waits for the next one</td>
+</tr>
+</tbody>
+</table>
+<p>At the first level, it also lists the direct keys.</p>
+<h3 id="the-reasons-for-a-gray-letter">The reasons for a gray letter</h3>
+<table>
+<thead>
+<tr>
+<th>Reason shown</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>not on a page</code></td>
+<td>a page fills the screen: only the <code>h</code> family works</td>
+</tr>
+<tr>
+<td><code>no feature</code></td>
+<td>no feature is open, and this action needs one</td>
+</tr>
+<tr>
+<td><code>no map</code></td>
+<td>the <a href="/atlas-site/en/manual/the-glossary#carte">map</a> isn’t loaded: the filters and the Acceptance run wait</td>
+</tr>
+<tr>
+<td><code>Code hidden — show its panel</code></td>
+<td>folding the Code while it is hidden</td>
+</tr>
+<tr>
+<td><code>nothing open on the right</code></td>
+<td>folding, or going side by side, with nothing open in the Code</td>
+</tr>
+<tr>
+<td><code>no text file read on the right — open a node</code></td>
+<td>Diff ⇄ Code with no text file open</td>
+</tr>
+<tr>
+<td><code>nothing to read: this feature has no change</code></td>
+<td>Reading or File on an empty feature</td>
+</tr>
+<tr>
+<td><code>no name to search for: …</code></td>
+<td>usages, with no name selected, hovered or open</td>
+</tr>
+</tbody>
+</table>
+<p><code>new only is on</code> and <code>Code view is on</code> tell you that one view prevents another: go back to the whole diff
+(<code>Space ↑ h</code>) or to Diff (<code>Space ↑ d</code>).</p>
+<p>Typing a gray letter doesn’t close the box: it repeats the reason, and you can type another one.</p>
+<h3 id="mistakes-closing-letting-keys-through">Mistakes, closing, letting keys through</h3>
+<table>
+<thead>
+<tr>
+<th>What you type</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>an unknown letter</td>
+<td>the box says so, <code>nothing under “Space ↑”: x</code>, and waits</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> or <code>⌘</code> with a key</td>
+<td>the key goes to the browser, the box stays open</td>
+</tr>
+<tr>
+<td><code>Space</code> or <code>Esc</code></td>
+<td>the box closes</td>
+</tr>
+<tr>
+<td>a click anywhere</td>
+<td>the box closes, like a menu</td>
+</tr>
+</tbody>
+</table>
+<h2 id="when-no-feature-is-open">When no feature is open</h2>
+<p>Atlas is then in <a href="/atlas-site/en/manual/the-glossary#mode-local">local mode</a>: it shows your project as it is on
+disk (<a href="/atlas-site/en/manual/getting-started">Getting started</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Works</th>
+<th>Waits for a feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Features, Files › Project, Local</td>
+<td>Files › This ticket and its filters</td>
+</tr>
+<tr>
+<td>the Code and its views, editing</td>
+<td>Reading</td>
+</tr>
+<tr>
+<td>the four searches</td>
+<td>Resolution, Acceptance run, Design</td>
+</tr>
+<tr>
+<td>Git, Terminal, Database</td>
+<td>Review</td>
+</tr>
+<tr>
+<td>pages</td>
+<td><code>0</code>, <code>1</code>–<code>4</code>, <code>?</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="where-the-keyboard-doesnt-respond">Where the keyboard doesn’t respond</h2>
+<ul>
+<li><strong>In an input field</strong>, no shortcut fires: <code>Space</code> types a space there, <code>0</code> a zero.</li>
+<li><strong>In the editor and in the terminal</strong>, the keys are theirs. <code>Ctrl+Space</code> leaves the terminal and opens the
+box.</li>
+<li><strong>Behind a window</strong>, nothing fires: neither the box nor a direct key.</li>
+<li><strong>While a page fills the screen</strong>, the box still opens, so you can switch pages. The direct keys
+don’t act: <code>0</code> would sign a node you no longer see.</li>
+</ul>
+<p>A button or link that has focus doesn’t get in the way: <code>Space</code> still opens the box there.</p>
+<h2 id="azerty-and-non-latin-keyboards">AZERTY and non-Latin keyboards</h2>
+<ul>
+<li><strong>Letters</strong> are read from what is printed on the key. <code>f</code> is the key marked F, on AZERTY as on
+QWERTY.</li>
+<li><strong>Digits</strong> are read from their position. On AZERTY, the <code>à</code> key endorses like <code>0</code>, and <code>&amp;</code> <code>é</code> <code>"</code> <code>'</code>
+rate from 1 to 4, with or without <code>Shift</code>. The numeric keypad works too.</li>
+<li><strong><code>?</code></strong> is read from the character: type a question mark, whatever the key combination on your keyboard.</li>
+<li>On a <strong>Cyrillic or Greek</strong> keyboard, letters are read from their position, as on QWERTY.</li>
+</ul>
+<h2 id="local-keys">Local keys</h2>
+<h3 id="the-search-window">The search window</h3>
+<p>You do everything without leaving the field:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>↑</code> <code>↓</code></td>
+<td>change line; the preview follows</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>open the selected line and close the window</td>
+</tr>
+<tr>
+<td><code>PageUp</code> / <code>PageDown</code></td>
+<td>scroll the preview</td>
+</tr>
+<tr>
+<td><code>Tab</code> / <code>Shift+Tab</code></td>
+<td>next / previous tab, keeping the query</td>
+</tr>
+<tr>
+<td><code>Alt+C</code> · <code>Alt+W</code></td>
+<td>in Contenu (shown in French): match case · whole word</td>
+</tr>
+<tr>
+<td><code>Alt+B</code></td>
+<td>in Fichier (shown in French), with a feature: change the <a href="/atlas-site/en/manual/the-glossary#base-de-comparaison">comparison base</a></td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>close; a click outside does too</td>
+</tr>
+</tbody>
+</table>
+<h3 id="files">Files</h3>
+<p>In <strong>Project</strong>, the arrows move a cursor. A file opens when you stop on it, or right away
+with <code>Enter</code>. This cursor can’t be used to endorse. In <strong>This ticket</strong>, the arrows select, and the Code
+follows.</p>
+<h3 id="code-tabs">Code tabs</h3>
+<p>When a tab has focus: <code>←</code> <code>→</code> <code>Home</code> <code>End</code> move around, <code>Enter</code> opens, <code>Delete</code> closes. In the code,
+<code>Tab</code> reaches the chevron of a block and <code>Enter</code> folds it.</p>
+<h3 id="the-git-tab">The Git tab</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+K</code> (<code>⌘+K</code>)</td>
+<td>search for a repo, branch, worktree or commit; typing a letter does the same</td>
+</tr>
+<tr>
+<td><code>↑</code> <code>↓</code></td>
+<td>move from commit to commit</td>
+</tr>
+<tr>
+<td><code>→</code></td>
+<td>go to the parent commit</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>close the search or the picker</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="/atlas-site/en/manual/the-git-tab">The Git tab</a>. In <strong>Local</strong>, <code>Ctrl+Enter</code> commits from the message; in the
+<strong>Database</strong> console, it runs the query.</p>
+<h3 id="the-terminal">The terminal</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Alt+←</code> / <code>Alt+→</code></td>
+<td>previous / next tab</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+C</code> / <code>Ctrl+Shift+V</code></td>
+<td>copy the selection / paste</td>
+</tr>
+<tr>
+<td><code>Ctrl+F4</code></td>
+<td>close the tab</td>
+</tr>
+<tr>
+<td><code>Shift+Esc</code></td>
+<td>fold the terminal</td>
+</tr>
+<tr>
+<td><code>Ctrl+Space</code></td>
+<td>back to Atlas, with the box open</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-editor">The editor</h3>
+<p><code>Ctrl+S</code> saves, <code>Esc</code> leaves. The rest is in
+<a href="/atlas-site/en/manual/panels-and-modules#editing-a-file">Editing a file</a>.</p>
+<h3 id="the-board">The Board</h3>
+<p><code>Tab</code> moves from one card to the next, <code>Enter</code> opens the ticket sheet. In the search field, <code>Esc</code> clears the query,
+then leaves the field.</p>
+<h2 id="shortcuts">Shortcuts</h2>
+<p>The essentials, on one sheet:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Space</code></td>
+<td>the shortcut box</td>
+</tr>
+<tr>
+<td><code>Space f</code> · <code>Space d</code> · <code>Space t</code></td>
+<td>Files · Features · Terminal</td>
+</tr>
+<tr>
+<td><code>Space → t</code> · <code>→ p</code> · <code>→ c</code></td>
+<td>Todo · Walkthrough · Criteria (Resolution shown)</td>
+</tr>
+<tr>
+<td><code>Space ↑ l</code> · <code>↑ o</code></td>
+<td>Reading · File</td>
+</tr>
+<tr>
+<td><code>Space</code> + the same arrow twice</td>
+<td>full screen ⇄ restore</td>
+</tr>
+<tr>
+<td><code>Space</code> + arrow + <code>0</code></td>
+<td>hide ⇄ show</td>
+</tr>
+<tr>
+<td><code>Space s f</code> · <code>s g</code> · <code>s d</code> · <code>s s</code></td>
+<td>file · content · usages · symbol</td>
+</tr>
+<tr>
+<td><code>Space h t</code> · <code>h c</code> · <code>h i</code></td>
+<td>Board · Config · IA</td>
+</tr>
+<tr>
+<td><code>0</code> · <code>1</code>–<code>4</code> · <code>?</code></td>
+<td>endorse · and rate · not understood</td>
+</tr>
+<tr>
+<td><code>n</code> / <code>Shift+n</code></td>
+<td>next / previous change</td>
+</tr>
+<tr>
+<td><code>Alt+←</code> / <code>Alt+→</code></td>
+<td>back / forward in the history</td>
+</tr>
+<tr>
+<td><code>Ctrl+Tab</code></td>
+<td>the Code tab visited just before</td>
+</tr>
+<tr>
+<td><code>F4</code> · <code>Alt+F12</code></td>
+<td>edit · terminal</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>undo the last action</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>It doesn’t let you remap a key</strong>: there is no keyboard setting, neither in Config nor in a file.</li>
+<li><strong>It never waits on a keystroke</strong>: there is no timeout, and nothing is lost depending on your speed.</li>
+<li><strong>It doesn’t act on what you can’t see</strong>: no endorsing behind a page, a window or a hidden Code.</li>
+<li><strong>It takes few keys from your browser</strong>: only those on this page. Your other <code>Ctrl</code> and
+<code>⌘</code> shortcuts stay with the browser.</li>
+<li><strong>It doesn’t record your keystrokes</strong>: it remembers the state of the screen, never the keys that led there.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>You can’t search the box</strong>: no filter, no word search. You open it and read.</li>
+<li><strong>Direct keys are only listed at the first level</strong> of the box.</li>
+<li><strong><code>Ctrl+Tab</code> depends on the window</strong>: in an ordinary browser tab, it switches browser tabs.</li>
+<li><strong><code>⌘</code> doesn’t replace <code>Ctrl</code> everywhere</strong>: the terminal and <code>Ctrl+Tab</code> use <code>Ctrl</code>.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/gitlab-and-github"><small>← previous</small>GitLab and GitHub</a><a class="droite" href="/atlas-site/en/manual/business-decisions"><small>next →</small>Business decisions</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-leader-key">The leader key</a></li><li><a href="#driving-a-panel-space-then-an-arrow">Driving a panel: Space then an arrow</a></li><li><a class="h3" href="#actions-common-to-all-four-panels">Actions common to all four panels</a></li><li><a class="h3" href="#files-space-">Files (Space ←)</a></li><li><a class="h3" href="#code-space-">Code (Space ↑)</a></li><li><a class="h3" href="#resolution-and-acceptance-run-space-">Resolution and Acceptance run (Space →)</a></li><li><a class="h3" href="#git-and-terminal-space-">Git and Terminal (Space ↓)</a></li><li><a href="#searching-space-s">Searching: Space s</a></li><li><a href="#opening-a-page-space-h">Opening a page: Space h</a></li><li><a href="#direct-keys">Direct keys</a></li><li><a class="h3" href="#reviewing">Reviewing</a></li><li><a class="h3" href="#moving-around">Moving around</a></li><li><a class="h3" href="#searching-folding-editing-zooming">Searching, folding, editing, zooming</a></li><li><a href="#esc-undoes-the-last-action">Esc undoes the last action</a></li><li><a href="#what-the-box-says-about-itself">What the box says about itself</a></li><li><a class="h3" href="#the-reasons-for-a-gray-letter">The reasons for a gray letter</a></li><li><a class="h3" href="#mistakes-closing-letting-keys-through">Mistakes, closing, letting keys through</a></li><li><a href="#when-no-feature-is-open">When no feature is open</a></li><li><a href="#where-the-keyboard-doesnt-respond">Where the keyboard doesn’t respond</a></li><li><a href="#azerty-and-non-latin-keyboards">AZERTY and non-Latin keyboards</a></li><li><a href="#local-keys">Local keys</a></li><li><a class="h3" href="#the-search-window">The search window</a></li><li><a class="h3" href="#files">Files</a></li><li><a class="h3" href="#code-tabs">Code tabs</a></li><li><a class="h3" href="#the-git-tab">The Git tab</a></li><li><a class="h3" href="#the-terminal">The terminal</a></li><li><a class="h3" href="#the-editor">The editor</a></li><li><a class="h3" href="#the-board">The Board</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reviewing and endorsing · Atlas</title><meta name="description" content="The action you repeat all day: saying, symbol by symbol, &quot;I read this&quot; and, when it matters, how badly it breaks if it is wrong."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/reviewing-and-endorsing"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/reviewing-and-endorsing"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/relire-et-endosser"><meta property="og:title" content="Reviewing and endorsing · Atlas"><meta property="og:description" content="The action you repeat all day: saying, symbol by symbol, &quot;I read this&quot; and, when it matters, how badly it breaks if it is wrong."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/reviewing-and-endorsing"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/relire-et-endosser" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing" aria-current="page">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>Reviewing and endorsing</h1><p class="chapo">The action you repeat all day: saying, symbol by symbol, &quot;I read this&quot; and, when it matters, how badly it breaks if it is wrong.</p><p>You don’t approve a <a href="/atlas-site/en/manual/the-glossary#feature">feature</a> (a ticket and its branches) all at once. You move
+<strong>symbol by symbol</strong>: a method, a type, a <a href="/atlas-site/en/manual/the-glossary#contrat">contract</a> file, meaning code that other
+code depends on. Atlas calls each of these a <a href="/atlas-site/en/manual/the-glossary#noeud">node</a>.</p>
+<p>Saying “I read this” records an <strong><a href="/atlas-site/en/manual/the-glossary#endossement">endorsement</a></strong>: your signature on this code,
+at this moment. It is yours, you can withdraw it, and it turns “to review again” if the code changes later.</p>
+<h2 id="how-it-goes">How it goes</h2>
+<ol>
+<li>Open the feature. The <a href="/atlas-site/en/manual/the-code">Code</a> shows its changes in sequence, and Files › This ticket lists
+them.</li>
+<li>Read a node. The one you are targeting is the one whose header is stuck at the top of the Code; its line is
+selected in the list.</li>
+<li>Press <code>0</code>, or a digit from <code>1</code> to <code>4</code>. The dot on the line fills in.</li>
+<li>Move to the next one: <code>↓</code> in the list, or keep scrolling in the Code.</li>
+</ol>
+<p>After <code>0</code> or a digit, <strong>keyboard focus goes back to the Files list</strong>, even if you had clicked in the Code. So <code>↓</code>
+takes you straight to the next node. <code>?</code> doesn’t move the focus.</p>
+<p>These keys work directly, without a prefix. They require the Code to be visible: you don’t endorse what you
+can’t see. In Reading, the <code>1</code> to <code>4</code> buttons in each header do the same with the mouse.</p>
+<h2 id="the-dot-two-separate-facts">The dot: two separate facts</h2>
+<p>The <strong><a href="/atlas-site/en/manual/the-glossary#rond">dot</a></strong> is the mark to the left of a line. Its <strong>color</strong> is about git; its
+<strong>fill</strong> is about you. Committed doesn’t mean read.</p>
+<table>
+<thead>
+<tr>
+<th>Dot</th>
+<th>Git side</th>
+<th>Your side</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>solid green</td>
+<td>committed</td>
+<td>endorsed</td>
+</tr>
+<tr>
+<td>hollow green</td>
+<td>committed</td>
+<td>not read yet</td>
+</tr>
+<tr>
+<td>solid gray</td>
+<td>written, not committed yet</td>
+<td>endorsed</td>
+</tr>
+<tr>
+<td>hollow gray</td>
+<td>written, not committed yet</td>
+<td>not read yet</td>
+</tr>
+<tr>
+<td>hollow with an amber ring</td>
+<td>committed or written</td>
+<td>endorsed, <strong>then</strong> the code changed: “<a href="/atlas-site/en/manual/the-glossary#a-revoir">to review again</a>”</td>
+</tr>
+<tr>
+<td>no dot</td>
+<td>—</td>
+<td>nothing to endorse here</td>
+</tr>
+</tbody>
+</table>
+<p>The dot isn’t clickable: a click selects the line, a key endorses.</p>
+<h3 id="where-you-see-dots">Where you see dots</h3>
+<table>
+<thead>
+<tr>
+<th>Place</th>
+<th>What the dot says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Files › This ticket</strong></td>
+<td>the state of each symbol; on a file, folder or repo, solid when <strong>everything</strong> below is endorsed</td>
+</tr>
+<tr>
+<td><strong>Files › Project</strong></td>
+<td>hollow, partly filled with a percentage, or solid; with an amber ring if something needs another review. No dot on what the feature doesn’t touch</td>
+</tr>
+<tr>
+<td><strong><a href="/atlas-site/en/manual/the-glossary#parcours">Walkthrough</a></strong> (the reading order)</td>
+<td>where each step stands, with its count</td>
+</tr>
+<tr>
+<td><strong>Design</strong></td>
+<td>where the code review of each decision stands</td>
+</tr>
+<tr>
+<td><strong>Features</strong></td>
+<td>hollow: not started; half: in progress; solid: everything is endorsed and nothing has moved; dashed: could not be read</td>
+</tr>
+</tbody>
+</table>
+<p>Reading in the Code has no dot: a node’s header keeps the digit you set lit, and says “to review again”.</p>
+<p>A folder that contains nothing to endorse has no dot, rather than a solid dot that would suggest you had read
+it.</p>
+<h2 id="endorse-0">Endorse: <code>0</code></h2>
+<p><code>0</code> endorses the selected node without rating it. The dot fills in, the name fades slightly, and its
+lines leave the count of what remains. Its tooltip says “read, not rated — 1 to 4 to rate the criticality”.</p>
+<p><code>0</code> again withdraws the endorsement. On a “to review again” node, it endorses the new version instead of
+withdrawing the old one.</p>
+<p>The endorsement is attached to the <strong>identity</strong> of the symbol: its repo, its file and its name. Wherever that
+symbol appears, it is read. So you never read the same thing twice.</p>
+<p>Atlas adds two facts:</p>
+<ul>
+<li><strong>when</strong>: the date of the action;</li>
+<li><strong>against what</strong>: the last commit of the <a href="/atlas-site/en/manual/the-glossary#branche">branch</a> at that moment. If the file
+isn’t fully committed, Atlas keeps no commit, rather than a false reference point.</li>
+</ul>
+<h2 id="rate-the-criticality-1-to-4">Rate the criticality: <code>1</code> to <code>4</code></h2>
+<p>A digit endorses <strong>and</strong> rates the <a href="/atlas-site/en/manual/the-glossary#note-de-criticite">criticality</a>. The question is always
+the same: <em>if this is wrong, what does it break?</em></p>
+<p>Each rating tells the AI how much attention to pay when it reads:</p>
+<table>
+<thead>
+<tr>
+<th>Rating</th>
+<th>What it triggers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>nothing to fear: the AI reads as usual, and objects if it disagrees</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>ordinary: the AI reads as usual</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>dig deeper: the AI looks for how this code can fail, and what protects it</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td>critical: the AI traces the flow back to the entry point, and always answers</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>1</code> doesn’t mean “skip me”: the AI still reads it. There is no middle rating; if you hesitate because you
+didn’t understand, use <code>?</code>.</p>
+<p><code>1</code> and <code>2</code> don’t change the dot: the rating shows in its tooltip. <code>3</code> draws a thin ring around it, <code>4</code> a
+thick ring. A file or folder carries the ring if one of <strong>your</strong> ratings below is a 3 or a 4.</p>
+<table>
+<thead>
+<tr>
+<th>You press</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the same digit</td>
+<td>removes the endorsement and the rating</td>
+</tr>
+<tr>
+<td>another digit</td>
+<td>changes the rating</td>
+</tr>
+<tr>
+<td><code>0</code> on a rated node</td>
+<td>removes everything</td>
+</tr>
+<tr>
+<td>a digit on a “to review again” node</td>
+<td>endorses the new version with that rating; the tooltip recalls the old one (“you had put 3 — rate again: 1 to 4”)</td>
+</tr>
+</tbody>
+</table>
+<p>Digits are read by their <strong>position</strong> on the keyboard: no need for Shift on an AZERTY layout, and the numeric
+keypad works too.</p>
+<p><strong>A digit speaks to the AI, <code>0</code> doesn’t.</strong> Only rated endorsements are passed on to it, with their author’s
+name (<a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>).</p>
+<h2 id="the-criticality-the-map-proposes">The criticality the map proposes</h2>
+<p>Before you review, Atlas may propose a 3 or a 4: the
+<strong><a href="/atlas-site/en/manual/the-glossary#criticite-proposee">proposed criticality</a></strong>. The line gets a red background in
+Files › This ticket, light for 3, stronger for 4. The tooltip and the Code header give the reason: “Atlas
+proposes 4 — migrates the database”.</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Proposed rating</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 lines changed in a symbol, or 10 in a new symbol</td>
+<td>3</td>
+</tr>
+<tr>
+<td>twice those sizes</td>
+<td>4</td>
+</tr>
+<tr>
+<td>a domain that your project declares sensitive (<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>a database migration</td>
+<td>4</td>
+</tr>
+<tr>
+<td>two signals at once</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>Atlas never proposes 1 or 2. <strong>Your rating wins</strong>: when you endorse, the background goes away, and the gap is
+stated (“Atlas proposed 3, you 1”). If the node turns “to review again”, the proposal comes back. On a feature
+with at least ten nodes, a signal present on more than a third of them no longer colors anything: it would no
+longer distinguish anything.</p>
+<h2 id="-i-didnt-understand-what-this-does"><code>?</code>: “I didn’t understand what this does”</h2>
+<p><code>?</code> says that you read the code and didn’t understand it: that is “<a href="/atlas-site/en/manual/the-glossary#pas-compris">not understood</a>”.
+Type the <code>?</code> character as usual; the same key removes it.</p>
+<p><code>?</code> and endorsement exclude each other. Setting <code>?</code> removes the endorsement and its rating; endorsing removes
+your <code>?</code>.</p>
+<p>The <code>?</code> mark shows at the right of the line, and the Code header names who set it
+(“not understood · you · carol”). Yours shows at full strength, other people’s are fainter. If two people set it,
+that code probably deserves a rewrite.</p>
+<p>For the AI, <code>?</code> is a request for an explanation. It answers in a <strong><a href="/atlas-site/en/manual/the-glossary#fil">thread</a></strong>, a
+conversation anchored to the code. It never removes your <code>?</code>: you are the one who says “understood”, by
+endorsing.</p>
+<blockquote>
+<p>⚠️ A <code>?</code> stuck to a node’s <strong>name</strong> comes from the AI: it could not verify what it says about it. Yours is a
+mark at the right of the line.</p>
+</blockquote>
+<h2 id="to-review-again-when-the-code-changes-after-your-review">“To review again”: when the code changes after your review</h2>
+<p>When you endorse, Atlas keeps the <strong><a href="/atlas-site/en/manual/the-glossary#empreinte">fingerprint</a></strong> of what you read, a signature
+of its content:</p>
+<table>
+<thead>
+<tr>
+<th>You endorsed</th>
+<th>Atlas compares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a method, a function</td>
+<td>its text, from the first line to the last</td>
+</tr>
+<tr>
+<td>a file or a contract (type, DTO, entity)</td>
+<td>the whole file</td>
+</tr>
+<tr>
+<td>a UI component</td>
+<td>its code file and its templates</td>
+</tr>
+</tbody>
+</table>
+<p>If the content has changed when Atlas reads the feature again, the dot turns hollow with an amber ring and the
+node returns to what is left to read. The tooltip says “validated, but the code changed since your review — to
+review again”. If someone makes a change and then reverts it, the content is the same again and the alert
+disappears.</p>
+<p>When Atlas knows the commit you had read, the Code shows <strong>what changed since</strong> above the
+<a href="/atlas-site/en/manual/the-glossary#diff">diff</a>, the gap between your branch and its base. That is all you have to read
+(<a href="/atlas-site/en/manual/the-code">The Code</a>).</p>
+<p>A deleted file, or an endorsement without a fingerprint, never turns “to review again”: Atlas has nothing to
+compare.</p>
+<h2 id="endorse-a-file-in-one-press">Endorse a file in one press</h2>
+<p>In Files › This ticket, select a file line. If the file is itself a node (a template, a stylesheet), the
+action applies to it. Otherwise, <code>0</code>, <code>1</code>-<code>4</code> or <code>?</code> apply to <strong>all its endorsable symbols</strong>. Those that were
+already up to date keep their date and rating. If everything was already endorsed, the action removes
+everything.</p>
+<p>A folder or a repo can’t be endorsed: Atlas answers “a folder or a repository is not endorsed in one gesture:
+its files are”.</p>
+<p>An AI thread that you haven’t opened blocks nothing. The first press endorses, and the thread stays marked as
+unread.</p>
+<h2 id="what-cant-be-endorsed">What can’t be endorsed</h2>
+<p>These lines have no dot, and the keys do nothing on them:</p>
+<ul>
+<li><strong>“<a href="/atlas-site/en/manual/the-glossary#de-cote">set aside</a>”</strong> code, which the <a href="/atlas-site/en/manual/the-glossary#projet">project</a>
+configuration, the AI or git has excluded from review;</li>
+<li><strong>tests</strong>, which you read without endorsing, and
+<a href="/atlas-site/en/manual/the-glossary#decor-de-test">test fixtures</a>, files that only tests use;</li>
+<li><strong><a href="/atlas-site/en/manual/the-glossary#contexte">context</a></strong>, code that the feature doesn’t change;</li>
+<li><strong>planned</strong> code, not written yet.</li>
+</ul>
+<p>These categories are described in <a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a>.</p>
+<h2 id="who-else-has-read-it">Who else has read it</h2>
+<p>At the right of a line, a person icon says that <strong>someone else</strong> endorsed it, with the number if there are
+several. The tooltip gives each name, rating and date, and “before a change to the code” if the code has moved
+since. The dot, however, is only about you.</p>
+<table>
+<thead>
+<tr>
+<th>What it is</th>
+<th>Where it is kept</th>
+<th>Who sees it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>your endorsements, ratings and <code>?</code></td>
+<td><code>curation/&lt;you&gt;.json</code>, in the feature folder</td>
+<td>everyone, if the <a href="/atlas-site/en/manual/the-glossary#workspace">workspace</a> (the ticket folder) is shared</td>
+</tr>
+<tr>
+<td>the threads you have opened</td>
+<td><code>curation/local/</code>, ignored by git</td>
+<td>you only, on this machine</td>
+</tr>
+</tbody>
+</table>
+<p>Your name comes from <code>git config user.email</code>. Without it, you don’t see other people’s reviews, and the AI
+receives your ratings under the name <code>moi</code>. Sharing is set up in
+<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>.</p>
+<h2 id="what-is-left-the-todo-tab">What is left: the Todo tab</h2>
+<p><code>Space → t</code> shows the <strong>Todo</strong> tab of Resolution: the <a href="/atlas-site/en/manual/the-glossary#touche-maitresse">leader key</a>, the
+right panel’s arrow, then <code>t</code>.</p>
+<p>In large type, the <strong><a href="/atlas-site/en/manual/the-glossary#lignes-a-relire">lines to read</a></strong>: those of the symbols you haven’t
+endorsed. Below, the total, then a <a href="/atlas-site/en/manual/the-glossary#jauge">gauge</a> that separates what is read from the rest,
+repo by repo. A tick marks the end of each <a href="/atlas-site/en/manual/the-glossary#seance">session</a>, a chunk of about 400
+lines: beyond that, you spot far fewer defects. At the end, the number gives way to “Everything is read”.</p>
+<p><strong>“Start reading”</strong>, then <strong>“Resume reading”</strong>, opens the first unread symbol, in reading order.</p>
+<p>“What is left” then counts the code to read or review again, the threads, the criteria, the merge requests and
+what isn’t pushed. This <a href="/atlas-site/en/manual/the-glossary#restes">list of what is left</a> and the rest of the tab are covered
+in <a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a>.</p>
+<h2 id="when-an-endorsement-loses-its-code">When an endorsement loses its code</h2>
+<p>Sometimes an endorsed symbol is no longer in the <a href="/atlas-site/en/manual/the-glossary#carte">map</a>, the view of your feature that
+Atlas computes. Atlas doesn’t erase the endorsement silently. It files it under
+<a href="/atlas-site/en/manual/the-glossary#angle-mort">blind spots</a>, what it could not see or link, with the name
+<strong>“<a href="/atlas-site/en/manual/the-glossary#endosse-sans-noeud">endorsed without a node</a>”</strong> and the cause it observed:</p>
+<table>
+<thead>
+<tr>
+<th>What it observes</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no node of this repo</td>
+<td>no branch for this feature in this repo (never created, or deleted since), or an empty diff</td>
+</tr>
+<tr>
+<td>no node of this file</td>
+<td>the file has left the diff: change reverted, or already merged into the base</td>
+</tr>
+<tr>
+<td>file present, symbol absent</td>
+<td>change reverted, symbol renamed or deleted</td>
+</tr>
+<tr>
+<td>several classes in the file carry this name</td>
+<td>Atlas doesn’t know which one you had read: endorse each one again</td>
+</tr>
+</tbody>
+</table>
+<p>You read the details in the <a href="/atlas-site/en/manual/the-glossary#brief">brief</a>, the text summary of the feature:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> brief</span><span style="color:#D73A49;--shiki-dark:#F97583"> &lt;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">feature-i</span><span style="color:#24292E;--shiki-dark:#E1E4E8">d</span><span style="color:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # the brief in plain text, blind spots included</span></span></code></pre>
+<p>If the map is completely empty, Atlas stays silent rather than declaring everything lost.</p>
+<blockquote>
+<p>⚠️ The most common cause: <strong>two folders with different names</strong> (<code>api</code> on your teammate’s machine,
+<code>projet-api</code> on yours). Atlas reports it as “repo missing here”; it renames nothing.</p>
+</blockquote>
+<h2 id="shortcuts">Shortcuts</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>endorse without rating, or withdraw the endorsement. On a “to review again” node: endorse again</td>
+</tr>
+<tr>
+<td><code>1</code> <code>2</code> <code>3</code> <code>4</code></td>
+<td>endorse <strong>and rate</strong> the criticality. Same digit: withdraw; another digit: change the rating</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>“I did <a href="/atlas-site/en/manual/the-glossary#pas-compris">not understand</a> what this does”: toggles, and removes the endorsement</td>
+</tr>
+<tr>
+<td><code>↑</code> <code>↓</code></td>
+<td>in the list: previous / next line; <code>→</code> <code>←</code> unfold and fold</td>
+</tr>
+<tr>
+<td><code>Space → t</code></td>
+<td>show the Todo, when Resolution is on the right</td>
+</tr>
+</tbody>
+</table>
+<p><code>0</code> to <code>4</code> and <code>?</code> require the Code to be visible. No key fires from a text field or behind an open dialog
+(<a href="/atlas-site/en/manual/the-keyboard">The keyboard</a>).</p>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>It never endorses for you.</strong> No automatic action fills a dot: not a merge, not a pass by the AI, not the
+fact that someone else has read it.</li>
+<li><strong>The AI never writes your endorsements.</strong> It has no tool to endorse, rate or remove a <code>?</code>.</li>
+<li><strong>It never aggregates two endorsements.</strong> No “2/3 validated”, no average rating, no team percentage. Named
+people, or nothing.</li>
+<li><strong>It doesn’t measure your productivity.</strong> The Todo counts the remaining work: no streak, no “X this week”.
+The History tab in Resolution says when each person endorsed, and how much, with no total and no ranking.</li>
+<li><strong>It sends nothing to your repo <a href="/atlas-site/en/manual/the-glossary#hebergeur">host</a>.</strong> Endorsing doesn’t approve a
+<a href="/atlas-site/en/manual/the-glossary#merge-request">merge request</a> and resolves no public thread. The only thing Atlas
+publishes there is a thread that you explicitly ask it to <a href="/atlas-site/en/manual/the-glossary#publier">publish</a>, with a
+confirmation.</li>
+<li><strong>It never publishes the threads you have opened.</strong> The dates you opened them never leave your machine: they
+live in a folder that git ignores.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong><code>?</code> doesn’t count in what is left.</strong> It isn’t part of the Todo counts: a node you didn’t understand shows
+on its line, at the top of the Code, in what goes to the AI, and in the history’s “reading” line
+(“1 not understood”).</li>
+<li><strong>An endorsement without a fingerprint never goes stale</strong>: it stays solid whatever happens to the code.</li>
+<li><strong>No point of comparison on uncommitted code.</strong> If you endorse a file modified in your working tree, Atlas
+records no branch tip: “to review again” will work, but the Code panel won’t be able to show you <em>what
+changed since your endorsement</em>.</li>
+<li><strong>A contract’s fingerprint is that of the whole file.</strong> On a pure surface (DTO, entity, <code>.sql</code>), touching
+any line of the file sends all its endorsements back to “to review again”.</li>
+<li><strong>One identity per machine, not per repo.</strong> Atlas reads <code>user.email</code> from the workspace root, so git’s global
+configuration. A <code>user.email</code> set repo by repo is not seen.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/the-code"><small>← previous</small>The Code</a><a class="droite" href="/atlas-site/en/manual/files-and-inventory"><small>next →</small>Files and inventory</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#how-it-goes">How it goes</a></li><li><a href="#the-dot-two-separate-facts">The dot: two separate facts</a></li><li><a class="h3" href="#where-you-see-dots">Where you see dots</a></li><li><a href="#endorse-0">Endorse: 0</a></li><li><a href="#rate-the-criticality-1-to-4">Rate the criticality: 1 to 4</a></li><li><a href="#the-criticality-the-map-proposes">The criticality the map proposes</a></li><li><a href="#-i-didnt-understand-what-this-does">?: “I didn’t understand what this does”</a></li><li><a href="#to-review-again-when-the-code-changes-after-your-review">“To review again”: when the code changes after your review</a></li><li><a href="#endorse-a-file-in-one-press">Endorse a file in one press</a></li><li><a href="#what-cant-be-endorsed">What can’t be endorsed</a></li><li><a href="#who-else-has-read-it">Who else has read it</a></li><li><a href="#what-is-left-the-todo-tab">What is left: the Todo tab</a></li><li><a href="#when-an-endorsement-loses-its-code">When an endorsement loses its code</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

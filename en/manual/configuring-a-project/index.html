@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Configuring a project · Atlas</title><meta name="description" content="Everything Atlas knows about your project lives in one folder, .atlas-workspace/. This page covers where it is, who owns what inside it, which repos and branches it looks at, and what you can edit from the screen."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/configuring-a-project"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/configuring-a-project"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/configurer-un-projet"><meta property="og:title" content="Configuring a project · Atlas"><meta property="og:description" content="Everything Atlas knows about your project lives in one folder, .atlas-workspace/. This page covers where it is, who owns what inside it, which repos and branches it looks at, and what you can edit from the screen."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/configuring-a-project"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/configurer-un-projet" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project" aria-current="page">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>Configuring a project</h1><p class="chapo">Everything Atlas knows about your project lives in one folder, .atlas-workspace/. This page covers where it is, who owns what inside it, which repos and branches it looks at, and what you can edit from the screen.</p><p>The engine knows no framework. What makes the <strong><a href="/atlas-site/en/manual/the-glossary#carte">map</a></strong> of a <a href="/atlas-site/en/manual/the-glossary#feature">feature</a> accurate (the path of a
+ticket through your repos) comes from this folder. <code>atlas init</code> on a new <a href="/atlas-site/en/manual/the-glossary#projet">project</a> produces a usable
+map <strong>without you editing a single line</strong>.</p>
+<p>The recognition rules and every <code>project.json</code> key are in
+<a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a>. For installation and <code>atlas init</code>, see
+<a href="/atlas-site/en/manual/getting-started">Getting started</a>; for the AI <a href="/atlas-site/en/manual/the-glossary#plugin">plugin</a>, see <a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a>.</p>
+<h2 id="where-the-configuration-lives">Where the configuration lives</h2>
+<p>Atlas works on an <strong><a href="/atlas-site/en/manual/the-glossary#chapeau">umbrella</a></strong>: the folder that holds your repos, or the <a href="/atlas-site/en/manual/the-glossary#repo">repo</a> itself. The config
+lives in an <code>.atlas-workspace/</code> at its root. Atlas <strong>finds it by walking up</strong>, the way git finds its <code>.git/</code>.
+The root is its parent, and you can’t change it.</p>
+<p>Separately, the <strong><a href="/atlas-site/en/manual/the-glossary#registre">registry</a></strong> of projects lives on your machine, outside any project
+(<a href="/atlas-site/en/manual/getting-started">Getting started</a>). Each project has <strong>its own <a href="/atlas-site/en/manual/the-glossary#instance">instance</a></strong>: a tab only configures
+its own.</p>
+<p>The config is reread <strong>on every call</strong>: edit <code>project.json</code>, then reload.</p>
+<h2 id="what-is-shared-what-stays-yours">What is shared, what stays yours</h2>
+<p>The <a href="/atlas-site/en/manual/the-glossary#workspace">workspace</a> holds two kinds of content, and the <a href="/atlas-site/en/manual/the-glossary#critere">criterion</a> that separates them is <strong>versioning</strong>:</p>
+<ul>
+<li>the <strong><a href="/atlas-site/en/manual/the-glossary#conf-projet">project config</a></strong> is true for anyone who opens this project, so you commit it. The next person runs
+<code>git clone &lt;url&gt; .atlas-workspace</code> instead of <code>atlas init</code>;</li>
+<li>the <strong><a href="/atlas-site/en/manual/the-glossary#conf-locale">local config</a></strong> is what belongs only to you. It is never committed.</li>
+</ul>
+<p><code>atlas init</code> writes a <code>.gitignore</code> but doesn’t run <code>git init</code> (versioning is a team decision). The file excludes your <a href="/atlas-site/en/manual/the-glossary#casier-local">local locker</a> (<code>features/*/curation/local/</code>) and the old
+<code>features/*/curation.json</code>. When you turn the workspace into a repository (Config › Project, “Shared workspace”),
+and again on every “Share”, Atlas <strong>adds</strong> any missing rule (an older <code>init</code> excluded only
+the second one). Everything else is shared.</p>
+<h2 id="the-folder-tree">The folder tree</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>my-umbrella/</span></span>
+<span class="line"><span>├─ .atlas-workspace/</span></span>
+<span class="line"><span>│  ├─ project.json  stack/&lt;id&gt;.json  ESPACES.md  .gitignore</span></span>
+<span class="line"><span>│  └─ features/PROJ-412/</span></span>
+<span class="line"><span>│     ├─ ticket.md  feature.json</span></span>
+<span class="line"><span>│     ├─ comments/  overlay/  plan/  parcours/   # one file per person</span></span>
+<span class="line"><span>│     └─ curation/</span></span>
+<span class="line"><span>│        ├─ me@example.com.json        # what I have read and validated (shared)</span></span>
+<span class="line"><span>│        └─ local/me@example.com.json  # threads opened, branch read (never shared)</span></span>
+<span class="line"><span>├─ projet-api/                  # member repo (auto-discovered: it has a .git)</span></span>
+<span class="line"><span>└─ app-front/                   # member repo</span></span></code></pre>
+<p><strong>One space, one file, one owner</strong>: a <a href="/atlas-site/en/manual/the-glossary#diff">diff</a> tells you who said what.</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>owner</th>
+<th>what</th>
+<th>committed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project.json</code></td>
+<td><strong>you</strong></td>
+<td>the project’s rules; the screen writes a few of them</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>stack/&lt;id&gt;.json</code></td>
+<td><strong>you</strong></td>
+<td>what you add to a shipped <a href="/atlas-site/en/manual/the-glossary#stack">stack</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>features/&lt;ID&gt;/ticket.md</code></td>
+<td><strong>you</strong>, or the AI through its skill</td>
+<td>the spec: goal, criteria, “does not do”</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>features/&lt;ID&gt;/feature.json</code></td>
+<td>you <strong>or</strong> the AI</td>
+<td>the declaration: title, member repos, chosen branches, the exceptional base</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>overlay/&lt;who&gt;.json</code> · <code>parcours/&lt;who&gt;.json</code> · <code>plan/&lt;who&gt;.json</code></td>
+<td>your session’s AI</td>
+<td>what it understood, the steps, the pseudocode</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>comments/&lt;who&gt;.json</code></td>
+<td><strong>both</strong></td>
+<td>your side of the conversation (<a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">one file per person</a>)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>curation/&lt;who&gt;.json</code></td>
+<td><strong>you</strong></td>
+<td>your <strong>endorsements</strong> (read and validated), your <a href="/atlas-site/en/manual/the-glossary#note-de-criticite">criticality</a> ratings, your “<a href="/atlas-site/en/manual/the-glossary#pas-compris">not understood</a>” marks</td>
+<td>yes, it’s what the team sees</td>
+</tr>
+<tr>
+<td><code>curation/local/&lt;who&gt;.json</code></td>
+<td><strong>you</strong></td>
+<td>the threads you opened, the <a href="/atlas-site/en/manual/the-glossary#branche">branch</a> you read</td>
+<td><strong>no, never</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Your curation file is named with the slug of your git address (<code>git config user.email</code>): identity is read from git.
+Without an identity, Atlas falls back to a single-user <code>curation.json</code>, ignored by git. The
+map is <strong>never</strong> stored: this folder holds only what is <strong>declared</strong>.</p>
+<h2 id="member-repos">Member repos</h2>
+<p>Membership is <strong>auto-discovered</strong>: every subfolder of the umbrella that contains a <code>.git</code> is a
+<a href="/atlas-site/en/manual/the-glossary#repo-membre">member repo</a>, except hidden folders. Adding a repo to the umbrella is enough.</p>
+<p>A <strong>single repo</strong> is its own member, and it is <strong>declared</strong> (<code>atlas init</code> writes it): <code>{ "name": "myapp", "path": "." }</code>. A name inferred from the folder would change from one clone to the next. A <code>path</code> that is absolute, outside the
+umbrella, or without a <code>.git</code> isn’t read, and the server says so. The <code>.atlas-workspace/</code> then lives inside the
+repo and is never counted as diff or in ● <a href="/atlas-site/en/manual/the-glossary#local">Local</a>. Ignore it or version it separately (committed with the code, it would follow the branch).</p>
+<p>Only two keys affect membership: <code>exclude</code> lists the repos to <strong>remove</strong> from discovery (a stray clone
+dropped there), and <code>repos[]</code> holds <strong>per-repo overrides</strong>, each with the folder’s <code>name</code> plus any of
+<code>path</code>, <code>branch</code>, <code>routePrefix</code>, <code>productionBase</code>.</p>
+<p><code>branch</code> is a pattern with <code>{id}</code>: <code>feat/{id}</code> recognizes <code>feat/PROJ-412</code> and nothing else in that repo.
+Without a pattern, the general rule in the next section applies.</p>
+<p><code>routePrefix</code> is the prefix under which this repo’s routes are served (<code>/back-office</code>). It is
+<strong>declared, never inferred</strong>, because an ingress can rewrite it. Without it, the label of an HTTP entry
+stays relative (<code>▶ GET …/orders/history</code>, where <code>…/</code> means “mount not read”) and Atlas raises a
+<strong><a href="/atlas-site/en/manual/the-glossary#angle-mort">blind spot</a></strong>. Once declared, the URL is exact.</p>
+<p><code>productionBase</code> is the branch that holds this repo’s <strong>production</strong>. <code>null</code> declares that there is <strong>no deployment
+step</strong> here. If the key is absent, the default applies (<code>master</code> or <code>main</code>, if it exists here and differs from the
+integration line). It decides whether a feature lands in “To deploy” or “Done” on <a href="/atlas-site/en/manual/the-board">the Board</a>.</p>
+<p><strong>The short name.</strong> Lists, the brief, and the <a href="/atlas-site/en/manual/the-glossary#plaque">badge</a> write each
+repo without the project’s common <strong>affix</strong>: <code>acme-mobile</code> becomes <code>mobile</code>, and its sign on the
+badge is <code>mo</code>. Atlas <strong>infers</strong> it from the project’s repos, never from a feature’s: the prefix carried by
+the majority, ending in <code>-</code>, <code>_</code>, or <code>.</code>. A repo without it keeps its name. A suffix is never
+inferred. <code>repoAffix</code> <strong>declares</strong> the affix and replaces the inference. It is a word (<code>"acme"</code>, or <code>"acme-corp"</code>:
+<code>-</code>, <code>_</code>, and <code>.</code> are allowed between two letters or digits, and those at either end are removed). It is removed from the start
+when a separator follows it, and from the end when a separator precedes it (<code>api-acme</code> → <code>api</code>), ignoring
+case. It is never removed from the middle of a word (<code>acmeapi</code> stays whole) or to the point of emptying a name.
+<code>atlas init</code> doesn’t write it.</p>
+<h2 id="a-feature-its-branch-or-its-number">A feature: its branch, or its number</h2>
+<p><strong>Every branch that isn’t a line is work</strong>, with or without a number: no setting filters any
+out. It is named after its ticket <strong>token</strong> if it has one: at least two capital letters, a hyphen,
+and digits, <strong>bounded</strong> on both sides (<code>feat/PROJ-412_api</code> carries <code>PROJ-412</code>, and <code>PROJ-4120</code> isn’t
+<code>PROJ-412</code>). Otherwise it is named after its <strong>last segment</strong> (with <code>origin/</code> removed): <code>feat/login-bug</code> and <code>alice/login-bug</code>
+carry <code>login-bug</code>. The name is normalized (lowercase, an accented letter keeps its base letter as in <code>Écran</code> → <code>ecran</code>,
+everything else becomes a hyphen) and read as a <strong>whole segment</strong>: <code>login-bug</code> isn’t carried by
+<code>feat/login-bug-v2</code>.</p>
+<p><strong>There are always two ways to open a feature.</strong> By <strong>number</strong> (<code>?feature=PROJ-412</code>), you get every repo that carries it,
+on the branch Atlas picks, and the <a href="/atlas-site/en/manual/the-git-tab">Git panel</a> shows the <strong>matching branches</strong>:
+the “N branches of the number” chip unfolds into those branches and the repos that have them; click one to open it by name. By
+<strong>branch</strong> (<code>?feature=docs/PROJ-412-guide-api</code>, with <code>/</code> readable or encoded, and <code>origin/</code> accepted), every repo
+that has it (locally, on origin, or through a merge that still carries its name) is read on that branch. A repo that
+carries the number on another branch leaves the map, and the Git panel names it along with the branch it has.
+“back to PROJ-412” returns to the number. Opening by branch <strong>writes nothing</strong>: the feature, its threads, its
+spec, and its endorsements remain those of the number. A
+branch that no repo has opens no map, and the screen says so. A name git wouldn’t accept is refused.</p>
+<p><strong>The number format</strong> (<code>formeDuNumero</code>) is set in <code>project.json</code> only: <code>"prefixe"</code> means
+<code>&lt;PREFIX&gt;-&lt;n&gt;</code>, such as <code>PROJ-412</code>, and is the default. <code>"entete"</code> means a bare number at the start of the folder name, <code>#469</code>.
+<code>atlas init</code> detects it (a token in a member branch → <code>prefixe</code>, otherwise <code>entete</code>). A <code>project.json</code> that still
+carries the old <code>featureId</code> reads without error: its <code>"branch"</code> value means <code>"entete"</code>.</p>
+<p><strong>Never a feature</strong>: the <strong>lines</strong> (<code>develop</code>, <code>master</code>, <code>main</code>, the base line, and every declared
+<a href="/atlas-site/en/manual/the-glossary#ligne-de-production">production line</a>). An id that would <strong>catch</strong> one of them is refused, including <code>wip/develop</code>
+(every branch carries them). After 60 days of dormancy, old branches are folded away on the
+<a href="/atlas-site/en/manual/the-board">Board</a>.</p>
+<p><strong>Declare by typing or pasting.</strong> The <strong>＋</strong> button on the <a href="/atlas-site/en/manual/the-board">Board</a> accepts a
+<strong>typed id</strong>, which it normalizes (<code>proj-412</code> → <code>PROJ-412</code>, <code>Login Bug</code> → <code>login-bug</code>), or a <strong>pasted branch
+name</strong>, which it reads the way discovery does (<code>feat/login-bug</code> declares <code>login-bug</code>).</p>
+<h2 id="the-base-line">The base line</h2>
+<p>It is <strong>where the diff starts</strong> for every feature without an MR: the integration branch your work merges into, a
+team convention (<code>develop</code>, <code>master</code>, <code>main</code>), stored in the <code>base</code> key of <code>project.json</code>. It is the
+<strong>Project default branch</strong> section of Config › Project, which the target menu (Git) also opens. In order of precedence:
+a <strong>manual choice</strong> (<code>feature.json</code>), <strong>the MR</strong> of the branch read, <strong>the project</strong>, <code>BASE</code>, then <code>develop</code>.</p>
+<p><code>atlas init</code> <strong>detects</strong> it and writes it: for each repo, the branch that <code>origin/HEAD</code> points to if it
+isn’t a feature, otherwise the first of <code>develop</code>, <code>master</code>, <code>main</code>. If the repos disagree, <strong>nothing
+is written</strong>, and it says so. Below the field you see the same detection, its verdict (<code>✓ detected</code>, <code>⚠ bases are mixed</code>, <code>⚠ no line detected</code>), and what is <strong>in effect</strong>. <code>origin/</code> is refused.</p>
+<p><strong>A repo where the required base doesn’t exist leaves the map, and Atlas says so.</strong> It never invents
+another one. The Git panel then shows a <code>&lt;repo&gt; · base &lt;name&gt; missing</code> chip, and the map a
+<em>base missing</em> blind spot (<a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a>).</p>
+<h2 id="the-config-page">The Config page</h2>
+<p>The <strong>Config</strong> button in the <a href="/atlas-site/en/manual/the-glossary#header">header</a> opens a page in place of the map, with
+two views. “← Map · Esc” leaves it. Each repo’s target is set in <a href="/atlas-site/en/manual/the-git-tab">the Git panel</a>. The last view you opened is
+remembered on this machine.</p>
+<table>
+<thead>
+<tr>
+<th>view</th>
+<th>what you do there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project</strong></td>
+<td>the projects known to the registry (their status, including <strong>folder not found</strong>; “Open” in a new tab; the “default” project and “make default”; add; “Remove”), the state of the <strong><a href="/atlas-site/en/manual/the-glossary#workspace-partage">shared workspace</a></strong> and the “Share my work automatically” box, and five settings, described below</td>
+</tr>
+<tr>
+<td><strong>Atlas</strong></td>
+<td>the screen <strong>language</strong>, <strong>theme</strong>, <strong>text size</strong>, <strong>line spacing</strong>, <strong>contrast</strong>, the <strong>instances</strong> (ports, idle shutdown), the running <strong>version</strong> and commit (up to date · a newer version exists · could not check, with the reason), “Plug your AI into Atlas”, and the <strong><a href="/atlas-site/en/manual/the-glossary#hebergeur">host</a></strong> for each hostname</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sections-fold">Sections fold</h3>
+<p>Every section folds, and <strong>everything starts folded</strong> except “Shared workspace” (Project). The fold state is kept <strong>on this machine</strong>, and a title shows on its right what its fold hides. The
+workspace flag (header) opens the Project view <strong>and unfolds</strong> that section.</p>
+<h3 id="display-settings">Display settings</h3>
+<p>These are five sections of <strong>Config › Atlas</strong>. They apply immediately and are never written to <code>project.json</code>.
+The language applies to the whole machine. The other four are kept in this browser, and going back
+to the default clears your choice.</p>
+<ul>
+<li><strong>Langue · Language</strong>: <strong>Français</strong> or <strong>English</strong>.</li>
+<li><strong>Theme</strong>: <strong>System</strong> (the default, and a choice in itself: it follows your OS, and Atlas tells you what that gives), then one
+choice per shipped theme (<strong>Light</strong>, <strong>Dark</strong>).</li>
+<li><strong>Text size</strong>: <strong>12 · 13 · 14 · 15</strong> px, <strong>13</strong> by default. Metadata, titles, list rows, and the
+Code gutter follow.</li>
+<li><strong>Line spacing</strong>: <strong>tight · normal · airy</strong>, <strong>normal</strong> by default. List rows, code, and
+prose spread out together.</li>
+<li><strong>Contrast</strong>: <strong>normal · enhanced · strong</strong>, <strong>normal</strong> by default. What is left to read gets darker (bold at
+strong), what you have read is dimmed with a readable color rather than transparency, the context
+lane is marked, and meaning colors are saturated. No text goes below 4.5:1.</li>
+</ul>
+<p>You set the width of the Code by dragging the edge of its <a href="/atlas-site/en/manual/panels-and-modules">panel</a>.</p>
+<h3 id="the-settings-atlas-cannot-guess">The settings Atlas cannot guess</h3>
+<p>In the <strong>Project</strong> view, the <strong>“What Atlas cannot guess”</strong> section holds five settings that are
+written from the screen.</p>
+<table>
+<thead>
+<tr>
+<th>setting</th>
+<th>why it takes a human</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>your <strong>house families</strong></td>
+<td>the engine can count a suffix, not name it. Unclassified patterns shaped like a role are suggested: one click declares them</td>
+</tr>
+<tr>
+<td>the <strong><a href="/atlas-site/en/manual/the-glossary#ligne-de-base">base line</a></strong></td>
+<td>a team convention, not a fact of the code. Empty means nothing is declared: Atlas looks for the line repo by repo</td>
+</tr>
+<tr>
+<td>the <strong>excluded repos</strong></td>
+<td>code alone can’t tell a stray clone from a member</td>
+</tr>
+<tr>
+<td>the <strong>route prefix</strong> per repo</td>
+<td>an ingress can rewrite it. Empty means a relative route</td>
+</tr>
+<tr>
+<td>the <strong>Storybook</strong> (repository, command, port)</td>
+<td>nothing tells which one shows the designed screens</td>
+</tr>
+</tbody>
+</table>
+<p>You declare the rest by hand in <code>project.json</code>: the
+<a href="/atlas-site/en/manual/the-glossary#forme-du-numero">number format</a> (<code>formeDuNumero</code>), the <a href="/atlas-site/en/manual/the-glossary#affixe-des-depots">repo affix</a>
+(<code>repoAffix</code>; if empty, Atlas infers it), the <a href="/atlas-site/en/manual/the-glossary#ligne-de-production">production line</a> per repo
+(<code>repos[].productionBase</code>; empty means automatic, <code>null</code> means no step here), commit types (<code>commitTypes</code>), each
+<a href="/atlas-site/en/manual/the-glossary#domaine-sensible">sensitive domain</a> (<code>domainesSensibles</code>), the project vocabulary (<code>vocabulaire</code>),
+and the color of a layer (<code>layers[].color</code>). The acceptance baseline is covered in <a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a>.</p>
+<p><strong>Project skills per moment</strong> are declared on the <strong>AI page</strong> (the <strong>IA</strong> button, <code>Space h i</code>): click the card of a
+<a href="/atlas-site/en/manual/the-glossary#moment">moment</a> (<code>ticket</code>, <code>resolve</code>, <code>review</code>, <code>hygiene</code>, <code>resolve-review</code>, <code>recette</code>), fill in “Who plays this
+moment”, then click “Save”. Empty means Atlas’s method. A moment launched without a named skill hands over
+to yours and says so on its first line (<a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a>). Atlas doesn’t know which
+skills exist: a name that fails to load is reported at launch. The AI doesn’t write this declaration.</p>
+<p><strong>Save</strong>, at the foot of the section, writes all five settings. Atlas rereads the file, replaces only
+those keys, and keeps what you edited by hand. The message reads
+<code>✓ saved in project.json</code> and the map reloads, which shows that the setting took effect.</p>
+<h2 id="environment-variables">Environment variables</h2>
+<p>They tell Atlas <strong>where to look</strong> (workspace, port, base line, token). None of them changes what
+it produces.</p>
+<table>
+<thead>
+<tr>
+<th>variable</th>
+<th>what it does</th>
+<th>default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ATLAS_WORKSPACE</code></td>
+<td>the project an instance serves (<code>atlas start</code> sets it)</td>
+<td>walking up, then the default project</td>
+</tr>
+<tr>
+<td><code>ATLAS_PORT</code></td>
+<td>forces an instance’s port (<code>PORT</code>: <code>npm run dev</code> only)</td>
+<td>the project’s port</td>
+</tr>
+<tr>
+<td><code>BASE</code></td>
+<td>the base line, when neither the feature nor the project declares it</td>
+<td><code>develop</code></td>
+</tr>
+<tr>
+<td><code>XDG_CONFIG_HOME</code></td>
+<td>where the project registry and the file of tokens pasted into Atlas live</td>
+<td><code>~/.config</code></td>
+</tr>
+<tr>
+<td><code>XDG_STATE_HOME</code></td>
+<td>where pidfiles, logs, and the commit memory live</td>
+<td><code>~/.local/state</code></td>
+</tr>
+<tr>
+<td><code>ATLAS_GITLAB_TOKEN</code> (or <code>GITLAB_TOKEN</code>, <code>GLAB_TOKEN</code>) · <code>ATLAS_GITLAB_HOST</code></td>
+<td>an explicit GitLab token, and the host that <strong>scopes</strong> it</td>
+<td>the token read from the <code>glab</code> config</td>
+</tr>
+<tr>
+<td><code>ATLAS_GITHUB_TOKEN</code> (or <code>GH_TOKEN</code>, <code>GITHUB_TOKEN</code>) · <code>ATLAS_GITHUB_HOST</code></td>
+<td>the same, for GitHub</td>
+<td>the <code>gh</code> config</td>
+</tr>
+<tr>
+<td><code>ATLAS_CLAUDE_BIN</code> · <code>ATLAS_GEMINI_BIN</code></td>
+<td>the Claude Code and Gemini CLI binaries</td>
+<td><code>claude</code> · <code>gemini</code></td>
+</tr>
+<tr>
+<td><code>ATLAS_NAVIGATEUR</code></td>
+<td>the browser for Atlas windows and <code>atlas photo</code></td>
+<td>the first one found</td>
+</tr>
+<tr>
+<td><code>ATLAS_M2M_DEBUG</code></td>
+<td>traces network call matching to standard error</td>
+<td>off</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <code>ATLAS_WORKSPACE</code> does <strong>not</strong> switch projects: the registry wins. To switch, use
+Config › Project, or run <code>atlas</code> from the new umbrella.</p>
+</blockquote>
+<h2 id="the-screens-of-a-design">The screens of a design</h2>
+<p>The <strong>Design</strong> module (its icon on the right, or <code>Space →</code> then its rank) shows what has been designed for the ticket.</p>
+<table>
+<thead>
+<tr>
+<th>A click on</th>
+<th>does this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a <strong>screen state</strong></td>
+<td>shows it in the center; <strong>Code</strong> opens the file that draws it</td>
+</tr>
+<tr>
+<td>a <strong>decision</strong></td>
+<td>circles in the screen what it explains; <strong>read</strong> opens its file, which <code>0</code> validates</td>
+</tr>
+<tr>
+<td>a <strong>previous version</strong></td>
+<td>puts it to the left of today’s screen</td>
+</tr>
+</tbody>
+</table>
+<p>The module reads a <code>conception.json</code> placed in a repository of the ticket:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{ </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"feature"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"PROJ-12"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"titre"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Payment"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  "storybook"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"titre"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Conception/Payment"</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  "ecrans"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [{ </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"ecran"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Schéma"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"etat"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Parcours"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"fichier"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"parcours.svg"</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }],</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  "versions"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [{ </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"nom"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"V1"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"date"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"2026-12-22"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">    "ecrans"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [{ </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"ecran"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Préparer"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"etat"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Prêt"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"fichier"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"v1/pret.html"</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }] }] }</span></span></code></pre>
+<ul>
+<li><code>fichier</code>: an HTML page, an SVG diagram, or an image <strong>from the same folder</strong>. A version is compared with the screen that
+has the same names; <code>atlas photo &lt;dossier&gt; "&lt;nom&gt;"</code> saves one: it copies the pages, or takes screenshots of the Storybook in a Chromium browser.</li>
+<li><code>storybook</code>, optional: the start of the title of the stories in the project’s Storybook. If it doesn’t answer, Atlas shows
+the latest version; <strong>Start Storybook</strong> starts it in a terminal, on the ticket’s branch.</li>
+<li>Decisions are the <code>decisions/01-….md</code> files in the same folder; <code>data-fiche="01"</code> marks, in the screen,
+the element that one explains.</li>
+</ul>
+<p>Atlas circles elements on its own in an HTML page or an SVG, which are sandboxed, with no access to Atlas or the network.
+A Storybook needs this script (<code>atlas photo --script</code> prints it) in <code>.storybook/preview-head.html</code>:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="html"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="color:#22863A;--shiki-dark:#85E89D">script</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="color:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> marques</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="color:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#D73A49;--shiki-dark:#F97583">...</span><span style="color:#24292E;--shiki-dark:#E1E4E8">document.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">querySelectorAll</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'[data-fiche]'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)].</span><span style="color:#6F42C1;--shiki-dark:#B392F0">filter</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">e</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> cadre</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(e).width);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> nos</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#E36209;--shiki-dark:#FFAB70"> e</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> e.dataset.fiche.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">trim</span><span style="color:#24292E;--shiki-dark:#E1E4E8">().</span><span style="color:#6F42C1;--shiki-dark:#B392F0">split</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">/</span><span style="color:#005CC5;--shiki-dark:#79B8FF">\s</span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#032F62;--shiki-dark:#9ECBFF">/</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> cadre</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#E36209;--shiki-dark:#FFAB70"> e</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> r</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> document.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">createRange</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(); r.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">selectNode</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(e); </span><span style="color:#D73A49;--shiki-dark:#F97583">return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> r.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getBoundingClientRect</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(); };</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> dit </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, no </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, encre </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, traits </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [];</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> dire</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="color:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> vus</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#D73A49;--shiki-dark:#F97583">...new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Set</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">marques</span><span style="color:#24292E;--shiki-dark:#E1E4E8">().</span><span style="color:#6F42C1;--shiki-dark:#B392F0">flatMap</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(nos))].</span><span style="color:#6F42C1;--shiki-dark:#B392F0">sort</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(), </span><span style="color:#005CC5;--shiki-dark:#79B8FF">mot</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> vus.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">join</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (mot </span><span style="color:#D73A49;--shiki-dark:#F97583">!==</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> dit) { dit </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> mot; parent.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">postMessage</span><span style="color:#24292E;--shiki-dark:#E1E4E8">({ atlas: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'decisions'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, nos: vus }, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'*'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">); }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> tracer</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="color:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> vises</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> no </span><span style="color:#D73A49;--shiki-dark:#F97583">?</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> marques</span><span style="color:#24292E;--shiki-dark:#E1E4E8">().</span><span style="color:#6F42C1;--shiki-dark:#B392F0">filter</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">e</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> nos</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(e).</span><span style="color:#6F42C1;--shiki-dark:#B392F0">some</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">n</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#D73A49;--shiki-dark:#F97583"> +</span><span style="color:#24292E;--shiki-dark:#E1E4E8">n </span><span style="color:#D73A49;--shiki-dark:#F97583">===</span><span style="color:#D73A49;--shiki-dark:#F97583"> +</span><span style="color:#24292E;--shiki-dark:#E1E4E8">no)) </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [];</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    while</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (traits.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">length</span><span style="color:#D73A49;--shiki-dark:#F97583"> &gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> vises.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">length</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) traits.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">pop</span><span style="color:#24292E;--shiki-dark:#E1E4E8">().</span><span style="color:#6F42C1;--shiki-dark:#B392F0">remove</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    while</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (traits.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">length</span><span style="color:#D73A49;--shiki-dark:#F97583"> &lt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> vises.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">length</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) { </span><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> t</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> document.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">createElement</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'div'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">); document.documentElement.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">append</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(t); traits.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">push</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(t); }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    vises.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">forEach</span><span style="color:#24292E;--shiki-dark:#E1E4E8">((</span><span style="color:#E36209;--shiki-dark:#FFAB70">e</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">i</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> r</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> cadre</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(e); traits[i].style.cssText </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'position:fixed;z-index:2147483647;pointer-events:none;box-sizing:border-box;border-radius:6px;border:3px solid '</span><span style="color:#D73A49;--shiki-dark:#F97583"> +</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> encre</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      +</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ';box-shadow:0 0 0 2px #fff;left:'</span><span style="color:#D73A49;--shiki-dark:#F97583"> +</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (r.left </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 6</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'px;top:'</span><span style="color:#D73A49;--shiki-dark:#F97583"> +</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (r.top </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 6</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'px;width:'</span><span style="color:#D73A49;--shiki-dark:#F97583"> +</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (r.width </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 12</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'px;height:'</span><span style="color:#D73A49;--shiki-dark:#F97583"> +</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (r.height </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 12</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'px'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; });</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (no) </span><span style="color:#6F42C1;--shiki-dark:#B392F0">requestAnimationFrame</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(tracer);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  addEventListener</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'message'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">e</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (e.source </span><span style="color:#D73A49;--shiki-dark:#F97583">!==</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> parent </span><span style="color:#D73A49;--shiki-dark:#F97583">||</span><span style="color:#D73A49;--shiki-dark:#F97583"> !</span><span style="color:#24292E;--shiki-dark:#E1E4E8">e.data </span><span style="color:#D73A49;--shiki-dark:#F97583">||</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> e.data.atlas </span><span style="color:#D73A49;--shiki-dark:#F97583">!==</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'entourer'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">return</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> repos</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> !</span><span style="color:#24292E;--shiki-dark:#E1E4E8">no; no </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> e.data.no; encre </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> e.data.encre;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> premier</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> no </span><span style="color:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> marques</span><span style="color:#24292E;--shiki-dark:#E1E4E8">().</span><span style="color:#6F42C1;--shiki-dark:#B392F0">find</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">x</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> nos</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(x).</span><span style="color:#6F42C1;--shiki-dark:#B392F0">some</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">n</span><span style="color:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="color:#D73A49;--shiki-dark:#F97583"> +</span><span style="color:#24292E;--shiki-dark:#E1E4E8">n </span><span style="color:#D73A49;--shiki-dark:#F97583">===</span><span style="color:#D73A49;--shiki-dark:#F97583"> +</span><span style="color:#24292E;--shiki-dark:#E1E4E8">no));</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (premier) premier.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">scrollIntoView</span><span style="color:#24292E;--shiki-dark:#E1E4E8">({ block: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'center'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, inline: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'nearest'</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> });</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (repos) </span><span style="color:#6F42C1;--shiki-dark:#B392F0">tracer</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> demarrer</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="color:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#D73A49;--shiki-dark:#F97583">let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> attente; </span><span style="color:#D73A49;--shiki-dark:#F97583">new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> MutationObserver</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="color:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#6F42C1;--shiki-dark:#B392F0">clearTimeout</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(attente); attente </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> setTimeout</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(dire, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">80</span><span style="color:#24292E;--shiki-dark:#E1E4E8">); }).</span><span style="color:#6F42C1;--shiki-dark:#B392F0">observe</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(document.body, { childList: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">true</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, subtree: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">true</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, attributes: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">true</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }); </span><span style="color:#6F42C1;--shiki-dark:#B392F0">dire</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(); };</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (parent </span><span style="color:#D73A49;--shiki-dark:#F97583">!==</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> window) document.body </span><span style="color:#D73A49;--shiki-dark:#F97583">?</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> demarrer</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> addEventListener</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'DOMContentLoaded'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, demarrer);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">})();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="color:#22863A;--shiki-dark:#85E89D">script</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+<h2 id="shortcuts">Shortcuts</h2>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Esc</code></td>
+<td>closes Config and returns to the map</td>
+</tr>
+<tr>
+<td><code>Space h c</code></td>
+<td>opens Config, and closes it</td>
+</tr>
+<tr>
+<td><code>Space h t</code></td>
+<td>goes from Config to the Board</td>
+</tr>
+</tbody>
+</table>
+<p>No shortcut fires from a field or a dropdown. For the full table, see <a href="/atlas-site/en/manual/the-keyboard">The keyboard</a>.</p>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li>It doesn’t <strong>guess</strong> a route prefix, a production line, a house <a href="/atlas-site/en/manual/the-glossary#famille">family</a>,
+a project skill, a project word, or the code name that carries it. You declare them, and a gap is reported rather than filled. What makes a feature and
+the <strong>base line</strong>, however, are <strong>detected once</strong> by <code>atlas init</code>, then written as decisions you can change.</li>
+<li>It <strong>deletes nothing</strong> on disk: excluding a repo removes it from the map.</li>
+<li>It <strong>never writes</strong> your curation or your spec, and neither does the AI: it has no tool that reaches
+<code>curation/</code>, <code>project.json</code>, or the repos’ code
+(<a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a>).</li>
+<li>It doesn’t <strong>turn the workspace into a repository</strong> unless you ask: <code>atlas init</code> writes the
+<code>.gitignore</code> but never runs <code>git init</code>. Once connected, it syncs once a minute (see
+<a href="/atlas-site/en/manual/the-git-tab#git-for-the-shared-workspace">The Git tab</a>).</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>Identity is read at the umbrella root</strong>, which isn’t a repository: git falls back to your global
+config, so a <code>user.email</code> set per repo isn’t seen.</li>
+<li><strong>GitLab and GitHub are equivalent</strong> (<a href="/atlas-site/en/manual/the-glossary#revue">Review</a>, publishing, write access, the “In
+review” column). For what differs and what is untested, see <a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a>.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/ticket-threads-and-journal"><small>← previous</small>Ticket, threads and Journal</a><a class="droite" href="/atlas-site/en/manual/stacks-and-project-json"><small>next →</small>Stacks and project.json</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#where-the-configuration-lives">Where the configuration lives</a></li><li><a href="#what-is-shared-what-stays-yours">What is shared, what stays yours</a></li><li><a href="#the-folder-tree">The folder tree</a></li><li><a href="#member-repos">Member repos</a></li><li><a href="#a-feature-its-branch-or-its-number">A feature: its branch, or its number</a></li><li><a href="#the-base-line">The base line</a></li><li><a href="#the-config-page">The Config page</a></li><li><a class="h3" href="#sections-fold">Sections fold</a></li><li><a class="h3" href="#display-settings">Display settings</a></li><li><a class="h3" href="#the-settings-atlas-cannot-guess">The settings Atlas cannot guess</a></li><li><a href="#environment-variables">Environment variables</a></li><li><a href="#the-screens-of-a-design">The screens of a design</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

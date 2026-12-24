@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The acceptance run · Atlas</title><meta name="description" content="Test a feature end to end, the way your project does it, and find the result stored next to the code you read: what Atlas asks for, in what form to give it back, what it keeps, and what it refuses. For whoever tests: a human, a script, or the AI of your session."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-acceptance-run"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-acceptance-run"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/la-recette"><meta property="og:title" content="The acceptance run · Atlas"><meta property="og:description" content="Test a feature end to end, the way your project does it, and find the result stored next to the code you read: what Atlas asks for, in what form to give it back, what it keeps, and what it refuses. For whoever tests: a human, a script, or the AI of your session."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/the-acceptance-run"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/la-recette" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run" aria-current="page">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>The acceptance run</h1><p class="chapo">Test a feature end to end, the way your project does it, and find the result stored next to the code you read: what Atlas asks for, in what form to give it back, what it keeps, and what it refuses. For whoever tests: a human, a script, or the AI of your session.</p><p>The vocabulary, once. A <strong><a href="/atlas-site/en/manual/the-glossary#feature">feature</a></strong> is the ticket Atlas follows;
+its <strong><a href="/atlas-site/en/manual/the-glossary#carte">map</a></strong> is the chain of calls Atlas rebuilds for it, made of
+<strong><a href="/atlas-site/en/manual/the-glossary#noeud">nodes</a></strong>, one line per symbol, identified by its
+<a href="/atlas-site/en/manual/the-glossary#repo">repo</a>, file, and name. The <strong><a href="/atlas-site/en/manual/the-glossary#workspace">workspace</a></strong>
+is the project’s <code>.atlas-workspace/</code> folder, shared by git with the team. An
+<strong><a href="/atlas-site/en/manual/the-glossary#recette">acceptance run</a></strong> is one test pass on a feature: a frozen request,
+the commits that were tested, then everything the test reported: verdicts, passes through the
+code, requests, screenshots, environment fixes.</p>
+<h2 id="the-stance-atlas-does-not-test">The stance: Atlas does not test</h2>
+<p>Atlas runs nothing: not your stack, not a browser, not an API. The project tests <strong>its own way</strong> (a
+script, a project skill, someone clicking). Atlas does four things, and only those:</p>
+<table>
+<thead>
+<tr>
+<th>what Atlas does</th>
+<th>what it means for you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>it <strong>says</strong> what it expects</td>
+<td>a list of numbered steps, each with what to report, and the submission format</td>
+</tr>
+<tr>
+<td>it <strong>stores</strong> the result</td>
+<td>in the workspace, shared by git</td>
+</tr>
+<tr>
+<td>it <strong>attaches</strong> it to the code</td>
+<td>each location reported as <code>repo/path:line</code> becomes a node of the map, or is refused with its reason</td>
+</tr>
+<tr>
+<td>it <strong>filters</strong> secrets</td>
+<td>at submission, saying which fields it removed, never their value</td>
+</tr>
+</tbody>
+</table>
+<p>Everything goes through the <code>atlas recette</code> command and its verbs: a CI script, a terminal, or the AI
+of your session submit the same way.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> demande</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [--json]                   </span><span style="color:#6A737D;--shiki-dark:#6A737D"># what Atlas expects, and the submission format</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> scenario</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [-] [--gabarit]           </span><span style="color:#6A737D;--shiki-dark:#6A737D"># reads the scenario; `-` writes it, --gabarit gives its shape</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> socle</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [--cherche </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"…"]</span><span style="color:#6A737D;--shiki-dark:#6A737D">                       # the project library: what must always work</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> open</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [--label </span><span style="color:#032F62;--shiki-dark:#9ECBFF">L]</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [--etape </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"case"]</span><span style="color:#6A737D;--shiki-dark:#6A737D">  # opens and freezes the request; --etape: a case for THIS run</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> depose</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> resultat.json</span><span style="color:#6A737D;--shiki-dark:#6A737D">               # stores a result; `-` reads standard input</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ecart</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "&lt;change&gt;"</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --peut-masquer</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> oui</span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#6F42C1;--shiki-dark:#B392F0">non</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # records an environment fix</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> close</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#6A737D;--shiki-dark:#6A737D">                              # closes the acceptance run</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> show</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [--json] [--recette ID]       </span><span style="color:#6A737D;--shiki-dark:#6A737D"># rereads an acceptance run: what is covered, what is not</span></span></code></pre>
+<p>Each verb talks to the <strong><a href="/atlas-site/en/manual/the-glossary#instance">instance</a></strong> of the project <strong>of your current
+folder</strong>, and only to it. Outside any project, it stops (<a href="/atlas-site/en/manual/the-command-line">The command line</a>).</p>
+<h2 id="the-request-what-atlas-expects">The request: what Atlas expects</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> demande</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span></span></code></pre>
+<p>The request is computed <strong>on each call</strong>, from today’s ticket and map. It lines up
+steps in this order, numbered from 1:</p>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>where it comes from</th>
+<th>what to report</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>critere</code></td>
+<td>an acceptance <a href="/atlas-site/en/manual/the-glossary#critere">criterion</a> of <code>ticket.md</code>, word for word</td>
+<td>the verdict and its proof (seen failing or not), what the ticket changed in one sentence, a screenshot, the requests, the state before, what the traversed nodes of the diff received</td>
+</tr>
+<tr>
+<td><code>entree</code></td>
+<td>an <a href="/atlas-site/en/manual/the-glossary#entree">entry point</a> the feature modifies and that <strong>no test reaches</strong></td>
+<td>the verdict, the request or action that exercises it, what the entry received</td>
+</tr>
+<tr>
+<td><code>regression</code></td>
+<td>a <a href="/atlas-site/en/manual/the-glossary#flux">flow</a> the feature does not touch but that consumes what it modifies: the <a href="/atlas-site/en/manual/the-glossary#impact-par-ricochet">ripple impact</a></td>
+<td>the verdict, a screenshot of the screen concerned</td>
+</tr>
+<tr>
+<td><code>socle</code></td>
+<td>a baseline scenario, cited by the feature’s scenario</td>
+<td>the verdict, the proof that the capability still holds</td>
+</tr>
+<tr>
+<td><code>marge</code></td>
+<td>an edge case, written in the feature’s scenario</td>
+<td>the verdict and its proof, seen failing or not</td>
+</tr>
+</tbody>
+</table>
+<p>A case passed with <code>--etape</code> at opening is added after these (kind <code>ajoutee</code>), with its proof and what shows it.</p>
+<p>The title of a step says why it is there. The same entry or flow appears only once.</p>
+<p>An entry that a test already reaches is <strong>not</strong> requested. Without <code>ticket.md</code>, or without a readable map,
+a <code>⚠</code> warning says which steps are missing.</p>
+<p>The command then prints <strong>the submission format</strong>, the same text everyone follows. <code>--json</code> returns
+the raw request, for a script.</p>
+<h3 id="suggested-breakpoints">Suggested breakpoints</h3>
+<p>The request also proposes <strong>breakpoints</strong> drawn from the map: an HTTP call to replay (parameters,
+query, response), a screen to capture (a file of family <code>component</code> or <code>page</code>), a touched entry to
+call. Twelve at most, closest to the diff first, kinds alternated, each with its reason and
+location. They are <strong>leads</strong>: the AI chooses and says why. The acceptance run then says what was not set.</p>
+<h3 id="the-acceptance-scenario-and-the-baseline">The acceptance scenario and the baseline</h3>
+<p>The <strong>scenario</strong> says how the feature is proven (<code>features/&lt;id&gt;/recettes/scenario.md</code>): <code>## title</code> opens a case, then <code>- critere:</code> (the beginning of the
+criterion, word for word), <code>- socle:</code>, <code>- impact:</code>, <code>- marge:</code>, <code>- lieux:</code>, <code>- faire:</code>, <code>- attendu:</code>. Template:
+<code>atlas recette scenario PROJ-412 --gabarit</code>. The request <strong>checks</strong> it against the ticket and the map, and states
+each gap: a criterion with no case, a criterion that disappeared, an impact with no case, a baseline that cannot be found or is off the map. An
+acceptance run records the version it ran.</p>
+<p>The <strong>baseline</strong> is a library: one scenario per capability of a service, in <code>.atlas-workspace/socle/</code>. Its <strong>locations</strong> anchor it to the
+code: a feature that touches those nodes, or ripples into them, gets it <strong>proposed</strong>. A scenario cites it
+by its id; an <strong>impact</strong> flow that a cited baseline replays is not requested again. A touched service (a repo with an entry on the
+map) without a baseline is reported. <code>atlas recette socle --cherche "tag:auth"</code> searches it.</p>
+<h2 id="opening-the-frozen-request-and-the-recorded-commits">Opening: the frozen request and the recorded commits</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> open</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --label</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "before the demo"</span></span></code></pre>
+<p>Opening <strong>freezes the request</strong> as it is at that moment: its steps become the steps of the
+acceptance run, even if the ticket moves later. Nobody has to say yes first: a terminal, a CI script,
+or the AI of your session open it alike. An acceptance run validates nothing: the endorsement, your action, does.</p>
+<p>Atlas <strong>records who opened</strong> the run: <code>opened by an AI</code> when the command runs in an
+AI session (Claude Code and Gemini CLI tell their commands), <code>opened by a human</code> otherwise. <code>show</code> says so at
+the top. It is a record, never a guard: nothing is refused to either.</p>
+<p>Opening is refused when:</p>
+<table>
+<thead>
+<tr>
+<th>situation</th>
+<th>the refusal says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>an acceptance run is already open on this feature</td>
+<td>which one, and that you should submit into it or close it</td>
+</tr>
+<tr>
+<td>the request is empty</td>
+<td>no criterion, no entry, no regression, no baseline: nothing to test</td>
+</tr>
+<tr>
+<td>no repo of the feature resolves</td>
+<td>nothing to record, so nothing to test</td>
+</tr>
+</tbody>
+</table>
+<p>At opening, Atlas <strong>records the commit of each repo</strong> of the feature itself, and notes whether its working
+copy has uncommitted changes. You never declare which code you are testing: Atlas reads it. The
+command shows it, one repo per line, with <code>— modified copy</code> where relevant.</p>
+<p>Its identifier is the opening date, then your <code>--label</code> in lowercase without accents.</p>
+<h2 id="submitting">Submitting</h2>
+<p>What the test gives back (the submission format, the <code>repo/path:line</code> locations, attachment by route,
+boundaries off the map, filtered secrets, and environment gaps) has its own page:
+<strong><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></strong>. Go there to write a test or script that
+returns its results to Atlas; stay here for the request, opening, closing, and rereading.</p>
+<h2 id="closing">Closing</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> recette</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> close</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span></span></code></pre>
+<p>Atlas records the commits <strong>again</strong> and compares them with those at opening, once and for all:</p>
+<table>
+<thead>
+<tr>
+<th>what Atlas observes</th>
+<th>what the command says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>same commits, no modified copy</td>
+<td>nothing more than <code>✓ acceptance run … closed</code></td>
+</tr>
+<tr>
+<td>a commit moved, or a repo appeared or disappeared</td>
+<td>“⚠ the code changed during the acceptance run”</td>
+</tr>
+<tr>
+<td>same commits, but a modified copy</td>
+<td>“modified copy: the code may have changed during the acceptance run, Atlas cannot tell”</td>
+</tr>
+</tbody>
+</table>
+<p>Once closed, the run also speaks in <strong>Resolution › Criteria</strong>: on each <a href="/atlas-site/en/manual/the-glossary#critere">criterion</a>, the verdict of the
+<strong>last closed run</strong>: <code>acceptance run ok</code>, <code>acceptance run ko</code>, <code>acceptance run: not run</code>, <code>acceptance run: no verdict</code>, or <code>not in the acceptance run</code> when the criterion was written or rewritten since (attachment is
+by exact text). It is a second fact, <strong>next to</strong> the checkbox: it checks and unchecks nothing, coverage
+stays the reading of the code and the checkbox stays yours. The head of the list says which
+run it is; an unreadable run folder shows “could not read the acceptance run” there, and no
+verdict rather than that of another run.</p>
+<h2 id="rereading-an-acceptance-run">Rereading an acceptance run</h2>
+<p><code>atlas recette show PROJ-412 [--recette ID]</code> shows the most recent one by default, reread against <strong>today’s</strong> map and
+commits:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>acceptance run 2026-09-30T10-00-00-000Z_before-the-demo · before the demo · opened 2026-09-30 10:00 · closed 2026-09-30 11:10</span></span>
+<span class="line"><span>  carries the current code</span></span>
+<span class="line"><span>  steps: 3 passed · 1 failed · 1 not run · 1 without a verdict, out of 6</span></span>
+<span class="line"><span>    passed: 2 seen failing · 1 never seen failing · 0 counter-proof impossible · 0 without saying</span></span>
+<span class="line"><span>  nodes of the diff: 7 traversed · 2 not traversed · 4 nothing reported · 0 born after</span></span>
+<span class="line"><span>  4 exchanges on routes off the map · 1 ambiguous — top: GET /clients/7/historique ×3 · POST /paiements ×1</span></span>
+<span class="line"><span>  boundary off the map: 2 (repos: projet-paiement)</span></span>
+<span class="line"><span>  environment gaps: 2, of which 1 may hide a problem</span></span>
+<span class="line"><span>    ⚠ PAIEMENT_URL variable set by hand</span></span>
+<span class="line"><span>  2 screenshots · 5 requests · 9 passes</span></span></code></pre>
+<h3 id="the-nodes-of-the-diff-in-four-states">The nodes of the diff, in four states</h3>
+<p>Each node the feature modifies (test lines excluded) falls into a single state:</p>
+<table>
+<thead>
+<tr>
+<th>state</th>
+<th>when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>traversed</strong></td>
+<td>at least one pass, screenshot, or request attaches to it; a request by its location or route, never a refused one (400 or above)</td>
+</tr>
+<tr>
+<td><strong>not traversed</strong></td>
+<td>its repo is in <code>observe</code> and nothing attaches to it; or, shown as <strong>not traversed (network)</strong>, it is an <code>▶</code> entry or an <code>⇄</code> call of an <code>observeReseau</code> repo with no request at all</td>
+</tr>
+<tr>
+<td><strong>nothing reported</strong></td>
+<td>nobody observed its repo: we do not know</td>
+</tr>
+<tr>
+<td><strong>born after</strong></td>
+<td>its file did not exist at the tested commit: the node arrived after the run</td>
+</tr>
+</tbody>
+</table>
+<p>A node reached only by refused requests (400 or above) counts among the not traversed,
+but reads <strong>reached, N refused requests</strong>; <code>show</code> names them under the nodes line.</p>
+<p>If the map cannot be read, the line says “nodes of the diff: could not read the map”, never zeros,
+and nothing is said about exchanges off the map or disagreements. Boundaries are always counted:
+they do not depend on the map. A test location that contradicts the route adds a
+“location/route disagreements: N” line.</p>
+<h3 id="freshness">Freshness</h3>
+<p>The second line compares the run’s commits with today’s:</p>
+<table>
+<thead>
+<tr>
+<th>what it says</th>
+<th>when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“carries the current code”</td>
+<td>no repo has moved</td>
+</tr>
+<tr>
+<td>“to redo — N commits since, across …”</td>
+<td>commits have arrived, counted repo by repo</td>
+</tr>
+<tr>
+<td>“done on a modified copy”</td>
+<td>a copy had changes at opening; this case wins</td>
+</tr>
+<tr>
+<td>“freshness: could not check”</td>
+<td>a repo can no longer be read, or its commits cannot be counted</td>
+</tr>
+</tbody>
+</table>
+<h3 id="on-screen-the-acceptance-run-module">On screen: the Acceptance run module</h3>
+<p>The <strong>Acceptance run</strong> lives on its own, on the right: showing or leaving it changes neither Files nor the Code. You read code and endorse next to it.
+At the top of the module: the verdict (<strong>Everything passed</strong>, <strong>2 failures</strong>…), the date (or the list, if there are several runs), and whether the code
+has moved: <strong>current code</strong>, <strong>3 commits since</strong>, <strong>uncommitted code</strong>, <strong>code age unknown</strong>, <strong>the code changed during it</strong>.</p>
+<p>Only two actions lead to the code, and you take them. In the <strong>Result</strong> tab, an open step has
+<strong>“N tested symbols”</strong>: a click keeps in Files › This ticket only the code the run attached to <strong>that</strong> step;
+click again and everything comes back. With nothing attached, the button is not there. In the <strong>Requests</strong> tab, a request opens the code it
+reached. How many nodes of the diff were traversed is read with <code>atlas recette show</code>.</p>
+<p>The module has two tabs. <strong>Result</strong> (<code>Space → 2</code>, then <code>r</code>) reads without opening the code: one line per step, in three groups,
+<strong>Ticket criteria</strong>, <strong>Also checked</strong>, <strong>What must not break</strong> (non-regression, only if there is any). A failure is open
+by default; a click opens the others to show what changed, the before and after in pictures, what was checked, what to look at or
+know, and its <strong>tested symbols</strong> and <strong>requests</strong> buttons. A manual or non-regression step is <strong>ticked by hand</strong> there, with your name; a
+submission can state it again. What the test did not say is not guessed: no “before” unless it declared one and, with no choice on its part, the
+first three images first, the others behind <strong>N more</strong>. Images that no step carries are at the bottom, under <strong>Other images</strong>.</p>
+<p>At the very bottom, <strong>How it was tested</strong> unfolds the environment, the commits, and the workarounds. Those that may have hidden a
+problem are counted on the line, without opening it.</p>
+<p><strong>Requests</strong> (<code>Space → 2</code>, then <code>q</code>) lists the requests in the order they ran. A single field filters them: an address, a
+method, a status, a word from the criterion, or <code>C4</code> for criterion 4; two words combine. An open request shows what was sent
+and received, and leads to the code it reaches, or says why it is <strong>Not linked to the code</strong>.</p>
+<p>The Acceptance run has no list of criteria of its own: it takes those of the ticket, which you read in
+<a href="/atlas-site/en/manual/tracking-a-ticket#the-criteria-tab">Resolution › Criteria</a>, each with the verdict of the last closed run.</p>
+<p>The rest of the submission (suggested breakpoints, exchanges off the map, scenario gaps, refused items, filtered secrets) is not on
+screen: <code>atlas recette show</code> says it.</p>
+<h2 id="with-the-ai-the-atlasrecette-skill">With the AI: the <code>atlas:recette</code> skill</h2>
+<p>The Atlas <a href="/atlas-site/en/manual/the-glossary#plugin">plugin</a> carries a <a href="/atlas-site/en/manual/the-glossary#skill">skill</a> that runs
+the acceptance run in your coding session (<a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a>):</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>/atlas:recette PROJ-412 avec my-e2e-test</span></span></code></pre>
+<p>It starts <strong>only on request</strong>: yours, or that of an agent you started. Running it counts as consent: it writes the scenario, opens the
+run, and shows you what it wrote and the frozen request, with what the last run did not cover
+first, <strong>without waiting for a yes</strong>. You correct afterwards, and the run says an AI opened it. A <strong>baseline</strong> scenario, which
+applies to the whole project, is written only after your yes. It entrusts the test itself to your project skill named after
+<code>avec</code>, or else to the one the project declares for <code>recette</code> on the AI page (<code>Space h i</code>), with the request and the
+format word for word, and says so on the first line. With no skill, it asks you how the stack starts. It submits as the steps go, records each gap, closes, then signs its <a href="/atlas-site/en/manual/the-glossary#moment">moment</a> in the
+<a href="/atlas-site/en/manual/the-glossary#fil-de-feature">feature thread</a>: tested, failed, not covered. This is what turns <code>recette</code> to “done” in
+“The moments” of the Todo. It never changes
+the feature’s code to make a test pass, and never marks <code>ok</code> what did not run.</p>
+<p>On the reading side, the AI has a <code>recette</code> <a href="/atlas-site/en/manual/the-glossary#outil">tool</a> that returns a <strong>summary</strong>:
+the counts, the steps that did not pass, the uncovered nodes (cut off beyond 30), the gaps that
+may hide a problem, never the bodies.
+It is <strong>read only</strong> (<a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>).</p>
+<h2 id="where-it-is-stored">Where it is stored</h2>
+<p>Each acceptance run has its own folder in the workspace:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>.atlas-workspace/features/PROJ-412/recettes/&lt;id&gt;/recette.json</span></span>
+<span class="line"><span>.atlas-workspace/features/PROJ-412/recettes/&lt;id&gt;/captures/001-credits.png</span></span></code></pre>
+<p>Nothing is ignored by git: the run and its screenshots travel with the workspace
+(<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>). Only the command writes it; if unreadable, it is skipped, never rewritten.</p>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>It does not test</strong>: your project does.</li>
+<li><strong>It validates nothing.</strong> A green run endorses no node: <a href="/atlas-site/en/manual/the-glossary#endossement">endorsement</a>
+stays your action, on the dot (<a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a>).</li>
+<li><strong>It does not guess a location</strong>, a sender, or a version, and <strong>never copies back a removed
+secret</strong> (<a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a>).</li>
+<li><strong>It adds no step of its own</strong>: what is neither in the ticket, nor in the map, nor in
+the baseline is not requested.</li>
+<li><strong>It publishes nothing</strong> on the host.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>Reading recomputes the map</strong>: opening the Acceptance run takes a few seconds on a large
+feature, and the activity pill says so.</li>
+<li><strong>“Born after” is judged by file</strong>: a symbol added later to a file that already existed
+at the tested commit reads “not traversed” or “nothing reported”. On a modified copy, nothing is
+“born after”.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/the-glossary"><small>← previous</small>The glossary</a><a class="droite" href="/atlas-site/en/manual/submitting-an-acceptance-run"><small>next →</small>Submitting an acceptance run</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-stance-atlas-does-not-test">The stance: Atlas does not test</a></li><li><a href="#the-request-what-atlas-expects">The request: what Atlas expects</a></li><li><a class="h3" href="#suggested-breakpoints">Suggested breakpoints</a></li><li><a class="h3" href="#the-acceptance-scenario-and-the-baseline">The acceptance scenario and the baseline</a></li><li><a href="#opening-the-frozen-request-and-the-recorded-commits">Opening: the frozen request and the recorded commits</a></li><li><a href="#submitting">Submitting</a></li><li><a href="#closing">Closing</a></li><li><a href="#rereading-an-acceptance-run">Rereading an acceptance run</a></li><li><a class="h3" href="#the-nodes-of-the-diff-in-four-states">The nodes of the diff, in four states</a></li><li><a class="h3" href="#freshness">Freshness</a></li><li><a class="h3" href="#on-screen-the-acceptance-run-module">On screen: the Acceptance run module</a></li><li><a href="#with-the-ai-the-atlasrecette-skill">With the AI: the atlas:recette skill</a></li><li><a href="#where-it-is-stored">Where it is stored</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Endorsing means judging · Atlas</title><meta name="description" content="Approving code written by an AI does not put it in your head. How we looked for the missing action, and why it was not the one we thought."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-09-09-endorsing-means-judging"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-09-09-endorsing-means-judging"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/articles/2026-09-09-endosser-cest-juger"><meta property="og:title" content="Endorsing means judging · Atlas"><meta property="og:description" content="Approving code written by an AI does not put it in your head. How we looked for the missing action, and why it was not the one we thought."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-09-09-endorsing-means-judging"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles" aria-current="page" class="large">Writing</a><a class="langue" href="/atlas-site/articles/2026-09-09-endosser-cest-juger" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class><article class="corps corps-seul"><div style="color: var(--encre-2); font-size: .85rem;">September 9, 2026</div><h1 id="endorsing-means-judging">Endorsing means judging</h1>
+<p>Atlas is a review tool. You give it a ticket, it rebuilds the path a feature takes through several
+services (which entry route, which methods called, which data contracts touched), and it follows you
+while you approve all of it, line by line. It is built using itself, which is handy: flaws show
+up fast.</p>
+<p>One of those flaws took two months to become visible, because it was not a flaw in the usual sense.
+Nothing crashed. It was just that, reviewing code I had not written, I ended up approving
+everything correctly without retaining any of it. Two weeks later, on the same part, I was starting
+from scratch.</p>
+<p>On September 6, the question was finally put in these terms: <em>“cognitively, a human needs to
+practice to retain something. Atlas tries to give knowledge of the code back to the person reviewing
+a colleague’s or an AI’s. Endorsing is not enough. What could it be?”</em></p>
+<h2 id="confirm-mode">“Confirm” mode</h2>
+<p>What I took for a lack of seriousness on my part has a name, and it is older than me. Lisanne
+Bainbridge described it in 1983 under the title <em>Ironies of Automation</em>, about control rooms: when
+you take the running of a system away from an operator and leave them only its supervision, they
+lose the skill that will be needed the day the system gives out. They stay there, they watch, they
+approve, and they unlearn. Endsley and Kiris measured the same thing in 1995 on decision tasks: the
+supervisor of an automated system has markedly degraded situation awareness compared with someone who
+decides for themselves.</p>
+<p>That is exactly the position an AI that codes puts us in. The volume of code no human has really
+read goes up, and the only action left to us in response is a box to tick. The box does not lie: I
+did read it. It just leaves no trace.</p>
+<h2 id="a-dozen-ideas-one-survivor">A dozen ideas, one survivor</h2>
+<p>The first reaction, when you want people to retain, is to make them produce. We listed about ten
+ideas over two days. Redraw by hand the order of a flow’s steps, by drag and drop, and see where you
+go wrong. Write one sentence per function, then compare it with what the AI says about the same
+function. State the data contract before opening it. Point each of the ticket’s acceptance
+criteria at the piece of code supposed to fulfill it.</p>
+<p>All these ideas teach something. None survived the question that sorted them:</p>
+<blockquote>
+<p>Would I keep this action if it taught nothing?</p>
+</blockquote>
+<p>The answer was no everywhere. But an action you keep only for its teaching benefit is an action you
+skip the day the delivery is Friday. A tool that offers exercises becomes a school, and schools
+close when things get urgent. So the constraint flipped: no adding a step. We could only change the
+shape of a step already there.</p>
+<p>Only one was left, the one we already performed dozens of times a day: marking a piece of code as
+read. And there was only one way to change it without weighing it down: asking, at the moment you do
+it, what this code breaks if it is wrong.</p>
+<p>It holds because it is not an exercise in disguise. It is triage, the thing a reviewer already does
+in their head and tells nobody. We would have kept it even with no effect on memory at all, for an
+independent reason: this triage directs the automated review that comes after. <em>Look here above
+all.</em></p>
+<h2 id="four-levels-defined-by-what-they-trigger">Four levels, defined by what they trigger</h2>
+<p>The question put to the reviewer is always the same: if this is wrong, what does it break? Not “is it
+buggy”: we do not know yet, that is precisely what we are looking for. Not “am I sure of it” either:
+confidence is a second axis, and mixing two axes into one digit gives an unreadable digit.</p>
+<p>Four levels, not five. On an odd scale, the middle point serves as an escape hatch for everyone who
+did not want to decide, and nobody sees the difference between “medium” and “I did not look”. An even
+scale forces you to pick a side; you might as well say which, and it is the only sentence the
+interface displays on the subject: <strong>what you cannot judge is never a 1.</strong></p>
+<p>The rule that really matters, however, is elsewhere. A level is defined by what it triggers, never by
+what it describes. If two levels produce the same behavior, they are two names for a single level,
+and the scale becomes decorative. Here, what they trigger is the behavior of the assisted review:</p>
+<ul>
+<li><strong>1</strong>: it reviews at normal depth, and challenges you if it disagrees: <em>you put 1, I would put 3, this
+touches billing.</em></li>
+<li><strong>2</strong>: it reviews at normal depth.</li>
+<li><strong>3</strong>: it digs: the failure modes it sees on this specific piece of code, and the guard missing
+against each.</li>
+<li><strong>4</strong>: it traces the flow back to the entry point and across the service boundary, and it always
+answers, even to say it found nothing and to list what it checked.</li>
+</ul>
+<p>With a safeguard we set ourselves from the start: a digit never buys less attention than a plain
+“read”. A 1 means “challenge me”, never “skip me”. Without that asymmetry, a hurried reviewer typing
+1 everywhere would be enough to push the machine away from everything they had not looked at. The
+triage would turn against the person doing it.</p>
+<h2 id="what-teaches-is-being-contradicted">What teaches is being contradicted</h2>
+<p>The digit does not grade your intuition. It exposes it.</p>
+<p>Kahneman and Klein, in 2009, agreed on one thing while disagreeing on almost everything: an expert’s
+intuition only becomes reliable in an environment that gives regular feedback. An anesthesiologist
+has one. A code reviewer does not: nobody ever comes to tell them that the function they skimmed was
+the breaking point.</p>
+<p>Putting down a digit creates that feedback, and creates it on this very code base, not on the craft in
+general. You put 1 somewhere, the assisted review answers that it touches billing, and you have just
+learned something no amount of passive reading would have given you. An encouraging detail in
+passing: we remember the correction of an error we made with confidence better than that of a
+hesitation. A 1 is an assertion, which is why we chose it as the target of the challenge.</p>
+<h2 id="i-did-not-understand">“I did not understand”</h2>
+<p>Turning endorsement into judgment opens a hole, and it showed up at once: what do you do in front of
+opaque code?</p>
+<p>Both available actions were bad. Approve anyway, that is, fall back into the “confirm” mode we were
+precisely trying to leave. Or move on without saying anything, and the code stays marked “to read”,
+impossible to tell apart from “not opened yet”.</p>
+<p>Hence one more key, <code>?</code>, which says: I do not know what this does. It was decided on September 8 in a
+few words, <em>shared and named, both skills, for 3 I don’t know</em>, and each of the three counts.</p>
+<p><em>Shared and named</em>: the question mark is not private. That choice gives the action all its value. A
+lone <code>?</code> is a personal admission, a bit awkward. Two <code>?</code> from two different reviewers on the same
+function is a verdict on that function, and it is information that only exists if it circulates.</p>
+<p><em>Both skills</em>: the assisted review and the question session read the same flag, and answer in the same
+place: in a discussion thread set on the code, never in an annotation that would stand in for your own
+reading. The explanation must say what it does for the screen, for the data, for the user; where it
+comes from and where it goes. Not paraphrase the lines in front of you.</p>
+<p><em>For 3, I don’t know</em>: the third question was whether the tracking screen should show a “not
+understood” counter. We did not put it in. We will see in use whether it is missed, and adding it
+later costs nothing, whereas a useless counter is never really removed.</p>
+<p>The question mark rules out endorsement, and vice versa: setting it removes the approval, approving
+removes it. You do not judge what you do not understand. However, only the person who set it can take
+it away. The machine explains; it does not decree that it has become clear.</p>
+<h2 id="what-the-ai-is-not-allowed-to-do">What the AI is not allowed to do</h2>
+<p>In Atlas, the AI has tools to read the map, describe what a piece of code is trying to do, open a
+thread, trace a walkthrough. It has none to approve in your place, set a rating, or remove your
+question mark. This is not a gap we will fill in a next version: what has no tool is out of reach,
+and that is where the guarantee lies. An AI able to tick “read” in your place turns the last human
+act in the chain into an administrative formality.</p>
+<p>The reverse is true too, and it had to be made explicit: putting down a digit is speaking to the
+machine. Rated endorsements are passed to it, with the name of whoever set them. A plain “read” does
+not go out. What leaves is what you chose to say, and nothing else.</p>
+<p>Finally, nothing is aggregated. You 1, your colleague 3, the machine 2: that stays three distinct
+opinions, shown side by side, with their authors. An average of 2 would say nobody is afraid, when
+somebody is.</p>
+<h2 id="what-we-do-not-know-yet">What we do not know yet</h2>
+<p>We have to be clear about what the literature does not say. Nobody has measured what a risk level
+declared by a human reviewer yields when it serves as input to an automated review: the setup is too
+recent. Nobody has measured retention after a review by experienced developers either; the work on
+learning by producing is about beginners. The transfer remains a hypothesis. What justifies the
+action today is the quality of the review it produces. Memory is the benefit we hope for, not the
+one we announce.</p>
+<p>Three things will be settled on real reviews, not on a spreadsheet. First: does keeping the old
+“read” key doom the rating? Fingers go back to habit, and it is possible nobody ever judges anything.
+We will look at the share of rated endorsements; under a tenth, the question reopens. Next: do levels
+2 and 3 differ in use? If nobody can say why they chose one over the other, we will reduce the scale to
+three levels. Finally, if more than four fifths of the ratings are 2s, the scale is not at fault, the
+question it asks is.</p>
+<p>One last detail, to give an idea of the level where these things are really decided. The first version
+did not work on my keyboard: on an AZERTY, the 1 key produces a <code>&amp;</code>, and the code was listening to
+characters. We had to listen to physical keys. Seven findings came out of the review of that batch,
+and that one, the only one that made the feature unusable on every French keyboard, was in none of my
+plans.</p>
+<p>The bet, in full: the AI writes the code, the human keeps the judgment. And judgment is only kept by exercising
+it often enough to discover when it is wrong.</p>
+</article></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

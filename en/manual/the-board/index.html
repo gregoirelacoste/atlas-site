@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Board · Atlas</title><meta name="description" content="All your features at a glance, sorted by what remains to be done. Nobody ticks anything: Atlas reads the branches and the reviews."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-board"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-board"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/le-tableau"><meta property="og:title" content="The Board · Atlas"><meta property="og:description" content="All your features at a glance, sorted by what remains to be done. Nobody ticks anything: Atlas reads the branches and the reviews."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/the-board"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/le-tableau" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board" aria-current="page">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>The Board</h1><p class="chapo">All your features at a glance, sorted by what remains to be done. Nobody ticks anything: Atlas reads the branches and the reviews.</p><p>The <a href="/atlas-site/en/manual/the-glossary#lignee">lineage</a>, worktrees and <a href="/atlas-site/en/manual/the-glossary#revue">Review</a> of the reviews
+are in <a href="/atlas-site/en/manual/the-git-tab">the Git tab</a>. The spec and criteria are in the
+<a href="/atlas-site/en/manual/ticket-threads-and-journal">ticket sheet</a>. The
+<a href="/atlas-site/en/manual/the-glossary#ligne-de-production">production line</a> and excluded repos are in
+<a href="/atlas-site/en/manual/configuring-a-project">configuring a project</a>.</p>
+<h2 id="features-the-list-in-the-left-panel">Features: the list in the left panel</h2>
+<p>The Board is a full page. <strong>Features</strong> (<code>Space d</code>) is a shorter list, in the left panel, that stays next to
+the Code. It shows <strong>what someone has worked on</strong> over a period:</p>
+<ul>
+<li><strong>the period</strong>: <code>Today</code>, <code>3 d</code> (the default), <code>7 d</code>, <code>30 d</code>, <code>90 d</code>, today included. <code>↻</code> does the same as
+the Board’s: <code>git fetch</code> everywhere, then another read of the host;</li>
+<li><strong>the filters</strong> <code>Person</code>, <code>Status</code> (several at once; none = all) and a keyword, searched in the id,
+title, branches and commit subjects. They last for the session; <strong>clear the filters</strong> removes them;</li>
+<li><strong>one line per ticket</strong>: its badge, the <strong>dot of your read-through</strong> (hollow: not started · half: in
+progress · full: all endorsed, and nothing has moved since), where the branch is on your machine
+(<code>worktree</code>, main folder or <code>origin</code>), who, the number of commits and the date of the last one;</li>
+<li><strong>the tickets that depend on it</strong>, below, indented one level; the chevron folds them. <code>develop</code>, <code>master</code>
+and <code>main</code> unfold nothing, and the list stops at 50 branches, with the rest counted. A ticket whose
+parent is not in the list shows <code>↳ PROJ-380</code>.</li>
+</ul>
+<p>Click a line to open the feature; right-click opens the menu of its badge. <strong>Main folders</strong>, at the top,
+closes the open feature and shows the whole umbrella.</p>
+<h2 id="open-and-close-the-board">Open and close the Board</h2>
+<p>The Board is a <strong>page</strong>: it replaces the <a href="/atlas-site/en/manual/the-glossary#carte">map</a> and hides the Git panel. To enter
+it: the <strong>Board</strong> button in the <a href="/atlas-site/en/manual/the-glossary#header">header</a>, the <strong><code>Space h t</code></strong> chord
+(<a href="/atlas-site/en/manual/the-keyboard">The keyboard</a>), or the status <strong>chip</strong> next to the number of the
+<a href="/atlas-site/en/manual/the-glossary#feature">feature</a>, which is clickable. To leave: <code>Space h t</code> again, <code>Esc</code>, or the
+<strong>← Map · Esc</strong> button.</p>
+<p>When it opens, the Board reads the branches (the last <code>git fetch</code>) and your disk. The
+<a href="/atlas-site/en/manual/the-glossary#hebergeur">host</a> reviews are read in the background every 5 min, and the Board does not
+wait for them: until the first read, each card says <code>review not read yet</code>. A single <strong>↻</strong> runs a
+<code>git fetch origin --prune</code> across the whole <a href="/atlas-site/en/manual/the-glossary#chapeau">umbrella</a> (no commit, no
+checkout), then reads the host again. A repo with no origin is left out.</p>
+<p>Under the <strong>Board</strong> title is a status line: <code>131 features · the columns say what is LEFT to do, read from the branches · refs 16 h ago · review read at 14:02</code>. A failed read shows there too, and the previous read
+is kept. The Board opens on its last <a href="/atlas-site/en/manual/the-glossary#lecture-gardee">kept read</a>: <code>kept at 14:02</code> until
+the fresh one arrives, <code>could not refresh</code> if it fails.</p>
+<h2 id="search-filter-pick-a-line">Search, filter, pick a line</h2>
+<p>Under the title, the <strong>toolbar</strong> has the <strong>search tickets…</strong> field on the left: it keeps the cards that
+contain <strong>all</strong> the words you type, in any order: id, title, branch, repo, assigned, author, reviewer,
+label. The status line says <code>12 of 423 features</code>. <code>Esc</code> clears the field, then leaves it.</p>
+<p>The menu next to it, <strong>the whole Board</strong>, can be set to a line (<code>develop</code>, for example): only the tickets that
+start from it remain.</p>
+<p><strong>Epic</strong> opens the epics panel on the left: <code>No epic</code>, then each epic with its progress bar. A click keeps
+the epic and its tickets, a second one brings everything back. With the panel closed, the status line says
+<code>epic PROJ-20</code>.</p>
+<p>Then come the toggles for <strong>type</strong> (epic, story, task), <strong>Label</strong> and <strong>status</strong> (<code>In progress 16</code>), several
+at once, none = all. Each count assumes the other filters are set. The line and the epic are remembered on
+your machine; the rest lasts for the session.</p>
+<h2 id="columns-or-list">Columns or list</h2>
+<p>On the right: <strong>＋ New ticket</strong>, then a <strong>Columns</strong> (the default) or <strong>List</strong> switch, remembered on your
+machine. In list view, there is one row per ticket, in column order, under seven headings: <strong>Key</strong> (type and
+number), <strong>Ticket</strong>, <strong>Status</strong>, <strong>Where each repo is</strong>, <strong>Facts</strong>, <strong>Who</strong>, <strong>Pushed</strong> (the age; <code>?</code> if the
+date is unreadable). A ticket whose branch starts from another’s sits below it, indented. Dormant ones fold
+into <strong>one</strong> marker at the end of the list. The headings do not sort.</p>
+<h2 id="the-columns-a-status-that-is-derived-not-declared">The columns: a status that is derived, not declared</h2>
+<p>Six columns, from left to right: <strong>Declared</strong>, <strong>In progress</strong>, <strong>In review</strong>, <strong>Approved</strong>, <strong>To deploy</strong>,
+<strong>Done</strong>, each with its count. An empty column says <code>none</code>; the heading’s tooltip gives its reason.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Where the verdict comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declared</td>
+<td>a declaration exists, but no <a href="/atlas-site/en/manual/the-glossary#branche">branch</a> carries the ticket yet: this is not a delay</td>
+</tr>
+<tr>
+<td>In progress</td>
+<td>at least one branch carries the ticket, at least one repo still has code on its branch, and no review is open</td>
+</tr>
+<tr>
+<td>In review</td>
+<td>at least one non-draft review is open at the host; its proof does not come from git</td>
+</tr>
+<tr>
+<td>Approved</td>
+<td>all open non-draft reviews are approved: only the merge remains</td>
+</tr>
+<tr>
+<td>To deploy</td>
+<td>no <a href="/atlas-site/en/manual/the-glossary#repo">repo</a> is on its branch anymore, but not all are in production</td>
+</tr>
+<tr>
+<td>Done</td>
+<td>nothing left to do anywhere, or closed by hand, for lack of code to derive from</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The order of the questions decides</strong>: nothing left on its branch (To deploy or Done), else an open review
+(In review or Approved), else a branch (In progress), else closed by hand (Done), else Declared. A branch
+<strong>and</strong> an open review: In review.</p>
+<p><strong>＋ New ticket</strong> creates a ticket in the <strong>Declared</strong> <a href="/atlas-site/en/manual/the-glossary#colonne">column</a>: a title, a type
+(epic, story or task), a parent if you like, and Atlas gives it the next number. A tracker ticket is
+imported with the <code>/atlas:ticket &lt;key&gt;</code> command, which the <strong>Import</strong> tab prepares.</p>
+<p>A feature can appear <strong>without a declaration</strong>: a branch carrying the ticket number is enough
+(<strong>detected</strong>). A <em>declared</em> repo with no branch is not late: it is <strong>lazy</strong>.</p>
+<h2 id="what-a-card-shows">What a card shows</h2>
+<p><strong>At rest.</strong> <strong>The subject</strong>, at the top: the branch, without <code>origin/</code>, as a
+<a href="/atlas-site/en/manual/the-glossary#plaque">badge</a> (<code>+2</code> if there are several); with no branch, the title. <strong>The
+breakdown</strong> (see below). <strong>The late repos</strong>, named, on a red card. At the foot, on the left, the <strong>type</strong>
+(epic, story, task) and the <strong>number</strong>; after them, the facts: the <strong><a href="/atlas-site/en/manual/the-glossary#nature">nature</a></strong>,
+the <code>✓</code> of approved reviews, what Atlas could not read, what your disk contradicts. On the right, the people
+as discreet chips, then <strong>Close</strong> or <strong>Reopen</strong>. When space runs out, the Board scrolls horizontally.</p>
+<p><strong>Hovering never expands a card</strong>: what it leaves out is in the <strong>menu of its badge</strong> (right-click).
+With no branch, hence no badge, it says so on a discreet line: its repos <code>without a branch (lazy)</code>, its
+set-aside repos, its reviews, its <code>last push</code>.</p>
+<p><strong>The badge says where each repo stands</strong>: one <strong>mark</strong> per repo, two letters of its
+<a href="/atlas-site/en/manual/the-glossary#nom-court">short name</a> (<code>mo</code> for <code>acme-mobile</code>) in the color of <strong>its</strong> status. No
+background, gray outline: Declared. Blue: In progress. Orange: In review. Light green: Approved. Dark green:
+To deploy. Solid gray: Done. Two bare gray letters: not read here. Dashes: could not look. Beyond six, <code>+3</code>.
+At the foot, the <strong>timeline</strong>: one segment per moment, thick if signed, in the column’s color (light gray if
+unknown). Only badges carry these colors. After the name, an icon from the <a href="/atlas-site/en/manual/the-git-tab">Git panel</a>
+says where the branch is checked out <strong>on your machine</strong>: a <a href="/atlas-site/en/manual/the-glossary#worktree">worktree</a> for at
+least one repo, or the main folder only; nowhere, nothing.</p>
+<p><strong>Right-click a badge</strong>: the menu says everything the badge knows, without hovering.</p>
+<table>
+<thead>
+<tr>
+<th>What you read or do there</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Open the sheet</strong> · <strong>Open the map</strong> · <strong>Show in Git</strong> · copy the branch name</td>
+<td>the ticket sheet, the feature map, or the Git tab set on the branch</td>
+</tr>
+<tr>
+<td>the review of each repo</td>
+<td><strong>Open PR</strong> or <strong>MR</strong> (<code>#12</code> · <code>!172</code>), with its <strong>target</strong> (<code>PR #12 → develop</code>), <code>draft</code> and its <code>labels</code>; <strong>assigned</strong> · <strong>reviewer</strong> · <strong>approved</strong>, or <code>could not look</code></td>
+</tr>
+<tr>
+<td>where it starts</td>
+<td><code>branched from &lt;branch&gt;</code>, and <code>merged into it</code> when that is the case</td>
+</tr>
+<tr>
+<td>what remains</td>
+<td><code>2 commits not in develop</code>, <code>↑ 3 unpushed commits</code> (<code>not on origin</code> if the branch is not there)</td>
+</tr>
+<tr>
+<td>your read-through</td>
+<td><code>○ review not started</code>, <code>◐ review in progress</code>, <code>● fully reviewed</code></td>
+</tr>
+<tr>
+<td>your machine</td>
+<td>open the worktree or the main folder in the file manager, open a terminal there, copy its path; and the last commit</td>
+</tr>
+</tbody>
+</table>
+<p>A line Atlas cannot read says <code>could not look</code> and why; never “nothing”.</p>
+<p><strong>The nature</strong> (<code>feat</code>, <code>fix</code>…) is read from the first segment of the branch names and from the
+<em>conventional commits</em> not yet merged (<code>fix(api): …</code>). Several are all named (<code>feat · fix</code>); if nothing is
+readable, nothing is written. The open feature has an accent border and the word <code>open</code>, and the Board
+scrolls to it.</p>
+<p><strong>Who holds it and who pushed are two different facts</strong>: <code>assigned: alice</code> names whom the host assigns. When
+nobody is assigned, <code>author: alice</code> names the author of the last commit: a name, never an address. Two facts
+come from <strong>your machine</strong> when your disk contradicts the column (<code>2 stale worktrees</code>,
+<code>● 3 uncommitted changes</code>): see the <a href="/atlas-site/en/manual/the-git-tab">Git panel</a>.</p>
+<h2 id="carrier-branches-where-each-repo-stands">Carrier branches: where each repo stands</h2>
+<p>The Board reads each <strong><a href="/atlas-site/en/manual/the-glossary#porteuse">carrier branch</a></strong> (a repo and its branch for this
+ticket) separately, then builds the column from them. Five states:</p>
+<ul>
+<li><strong>in production</strong>: merged into the line that deploys (<code>master</code>/<code>main</code>). Without a separate release step,
+being merged into <strong>any</strong> of its bases counts as deployed;</li>
+<li><strong>in its parent</strong>: merged into its <a href="/atlas-site/en/manual/the-glossary#cible">parent</a> by a merge, when that parent is not
+an integration line (an epic <code>epic/…</code>, a release <code>release/…</code>). It is finished, even if the parent is not
+in production yet: it will ship with it;</li>
+<li><strong>in integration</strong>: merged into a base such as <code>develop</code>, but not yet in production;</li>
+<li><strong>still on its branch</strong>: nothing is merged anywhere;</li>
+<li><strong>no known base</strong>: this repo has none of the lines Atlas looks for: the project’s declared base
+(<code>develop</code> by default), <code>master</code>, <code>main</code>. It never means “not merged”. It means “I could not check”.</li>
+</ul>
+<p><strong>The column says what remains to be done, never how far the ticket has got</strong>: a repo already in production
+does not empty it. A carrier branch with “no known base” is enough to rule out Done: when in doubt, the card stays further back.</p>
+<p><strong>Done freezes.</strong> Once proven in production, a feature keeps that verdict, its date and its proof commits. A
+new branch, a merge or a commit citing the ticket reopens it; a rewritten production takes it out, and its
+card says so. An unreadable repo does not take it out: <code>Done kept — web not re-read</code>. Freezing archives
+nothing.</p>
+<h2 id="the-breakdown-and-the-only-red-on-the-board">The breakdown, and the only red on the Board</h2>
+<p>Under the identity, one line says <strong>where each repo stands</strong>, from the most advanced to the least:
+<code>1 on master · 2 on develop · 1 on its branch</code>. This is the <strong><a href="/atlas-site/en/manual/the-glossary#ventilation">breakdown</a></strong>.
+Each repo appears only once, at its lowest position, under the <strong>real name</strong> of the line when the group
+shares it. Otherwise (<code>master</code> for some, <code>main</code> for others), Atlas writes the state: <code>2 in production</code>,
+<code>3 in integration</code>. A repo with no known line reads <code>1 not located</code>. The “on their branch” group only shows
+if something else has already been merged further along.</p>
+<p>Carrier branches that are not all in the same place (one repo in production, another still on its branch) make an
+<strong><a href="/atlas-site/en/manual/the-glossary#anomalie">anomaly</a></strong>: the late group turns red, the late repos are named in red below,
+the card gets a red left border and moves <strong>to the top of its column</strong>.</p>
+<p>Being late is <strong>relative</strong>: three repos all in <code>develop</code> are not an anomaly, and a repo with “no known base”
+is never late. Atlas never shows red for something it doesn’t know. The reason is in the tooltip.</p>
+<h2 id="the-order-of-cards-in-a-column">The order of cards in a column</h2>
+<ol>
+<li><strong>the anomaly first</strong>: the only thing on the Board that calls for a specific action;</li>
+<li><strong>then activity</strong>: the last push, newest first; cards with no known date go <strong>after</strong>;</li>
+<li><strong>then the identifier</strong>, numeric and descending: <code>PROJ-412</code> comes before <code>PROJ-98</code>.</li>
+</ol>
+<p>With no known push, there is no age: Atlas does not make up a date. Dormant branches are left out of this
+sort and go from oldest to newest.</p>
+<h2 id="who-is-expected-to-review">Who is expected to review</h2>
+<p>A card in review names its <strong>reviewers</strong>, as the host designates them: <code>reviewer: alice, carol +1</code>. Two
+names, the rest counted, <strong>all</strong> of them in the tooltip. Nobody designated: <code>no reviewer</code>, so there is
+something to do. Unreadable field: <strong>nothing on the card</strong>, and the badge menu says <code>could not look</code>.
+<code>no reviewer</code> is only written from a complete read; a partial read names the people it read, and the tooltip
+counts the rest.</p>
+<p>Nobody is expected on a draft: it does not count, and the chip disappears on a filed-away feature.</p>
+<h2 id="the-teams-labels">The team’s labels</h2>
+<p>A card carries the <strong>labels</strong> set on its reviews (<code>On Hold</code>, <code>High Priority</code>, <code>bug</code>), shown as is on the
+<strong>title</strong>, after Atlas’s own tags: three in total, the rest in a <code>+2</code> that names them. They drive <strong>no
+column and no sort</strong>: they say what git will never say, that work is on hold or urgent. The host’s color
+lives in a <strong>dot</strong> before the name. Here, <strong>drafts count</strong>.</p>
+<h2 id="in-review-then-approved">In review, then Approved</h2>
+<p>A feature with several repos enters <strong>Approved</strong> only when <strong>all</strong> its non-draft reviews are approved. If a
+single one is missing, or Atlas could not read whether a review is approved, the card stays In review.</p>
+<p>The <code>✓</code> chip shows progress: <code>✓ 3 of 4</code> while some are missing, then the <strong>names</strong> of who approved (two, the
+rest counted, all in the tooltip: <code>✓ alice, carol +1</code>). An unreadable review is added apart, never as a
+refusal: <code>· 1 not read</code>. With no approved review, there is no chip.</p>
+<p>If this read fails completely (missing token, silent host), the Board says so once, at the top of the page,
+with the reason and the token to set, and the “In review” column says <strong>nothing</strong>. A partial failure stays
+on its card: <code>? review not checked</code>, with the repos and the reason.</p>
+<p>A filed-away feature with a review still open does not go back down into the working columns (git wins), but
+the card says <code>1 review still open</code>.</p>
+<h2 id="how-atlas-knows-a-repo-is-merged">How Atlas knows a repo is merged</h2>
+<p>Two proofs from history, never confused:</p>
+<ul>
+<li><strong>topology</strong>: the branch is contained in the base, in git’s strict sense;</li>
+<li><strong>convention</strong>: the ticket number is cited in the <strong>subject</strong> of a commit on the base, even when the branch
+still exists (squash, rebase).</li>
+</ul>
+<p>When the second answers alone, the tooltip of the “in production” chip says so: the branch is NOT contained
+in the base.</p>
+<blockquote>
+<p>⚠️ Proof by convention exists only for features identified by a <strong>ticket number</strong>. In a project where a
+feature is a branch name, only topology works, and a branch deleted after its merge becomes invisible
+there. You choose this in <a href="/atlas-site/en/manual/configuring-a-project">the project configuration</a>.</p>
+</blockquote>
+<h2 id="close-without-coding-and-reopen">Close without coding, and reopen</h2>
+<p>On a <strong>declared</strong> feature, with no branch, nothing merged and no open review (an investigation that ended
+without code), <strong>Close</strong> moves it to Done: the only place on the Board that accepts a decision rather than a
+fact.</p>
+<p>It is reversible (<strong>Reopen</strong>): a branch that appears later brings the feature back to “In progress”.</p>
+<h2 id="sleeping-branches">Sleeping branches</h2>
+<p>An “In progress” branch with no push for more than 60 days is
+<strong><a href="/atlas-site/en/manual/the-glossary#dormante">dormant</a></strong>: it stays in its column, folded under a marker
+<code>10 dormant · over 60 d without a push</code> (in list view, a single marker for all). The heading announces both
+(<code>In progress 28 · of which 10 dormant</code>). Only this column folds its dead branches: elsewhere, someone is
+waiting for an action.</p>
+<p>An unknown last-push date <strong>never</strong> makes a branch dormant. Atlas deletes no branch: <code>push --delete</code> is up
+to you.</p>
+<h2 id="what-fits-no-column">What fits no column</h2>
+<p>Two things appear at the foot of the page: a <a href="/atlas-site/en/manual/the-glossary#workspace">workspace</a> <strong>folder</strong> with no
+declaration and no branch, and a <strong>ticket</strong> seen in the name of a branch that the naming pattern declared
+for this repo does not match. The footer counts them and names each cause (<code>3 outside any column — 2 folders with no declaration or branch: … · 1 ticket …</code>): none is a feature, none is hidden.</p>
+<p>No setting hides a branch: with or without a number, a branch that is not a line has its card.</p>
+<h2 id="shortcuts">Shortcuts</h2>
+<table>
+<thead>
+<tr>
+<th>Chord / key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Space h t</code></td>
+<td>open the Board, or close it if you are on it</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>close the ticket sheet if it is open, then the Board; in the search field, clear it first</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>move focus from card to card (and from badge to badge, button to button)</td>
+</tr>
+<tr>
+<td>a click, or <code>Enter</code> / <code>Space</code> on a focused card</td>
+<td>open the <a href="/atlas-site/en/manual/ticket-threads-and-journal">ticket sheet</a> to the right of the Board; its <strong>Open the map</strong> button leaves the Board for the feature</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li>It never moves a card: there is no drag and drop. Only two columns are reached by a click: <strong>Declared</strong>
+through <strong>＋ New ticket</strong>, and <strong>Done</strong> through <strong>Close</strong>.</li>
+<li>It never files a feature away based on something it doesn’t know: a repo with no known line, or a review that could not be
+read, stay open questions, never a silent “no”.</li>
+<li>It assigns nobody, adds or removes no label, gives no approval and deletes no branch: those actions remain
+yours, or the host’s (the <a href="/atlas-site/en/manual/the-git-tab">Git tab</a> removes a
+<a href="/atlas-site/en/manual/the-glossary#worktree">worktree</a>, after confirmation).</li>
+<li>It never judges the same feature twice: the status chip next to the ticket number comes from the same
+computation as the column.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<p>Local refs can be hours behind: the age on the status line says so (the age of the <strong>oldest</strong> refs), and an
+automatic fetch only runs when the last one is more than an hour old.</p>
+<p><strong>The nature has three accepted blind spots.</strong> <code>hotfix/</code> and <code>bugfix/</code> are not conventional: without a
+<a href="/atlas-site/en/manual/configuring-a-project">declaration</a>, nothing is written. <code>feat!:</code> reads as <code>feat</code>. And when only the
+branch speaks, the nature repeats its prefix.</p>
+<p><strong>What the Board reads from GitHub has never been tested against a real server</strong>: reviewers, labels,
+assigned and approved are read there as on GitLab. For the token, see
+<a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a>.</p>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/the-git-tab"><small>← previous</small>The Git tab</a><a class="droite" href="/atlas-site/en/manual/ticket-threads-and-journal"><small>next →</small>Ticket, threads and Journal</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#features-the-list-in-the-left-panel">Features: the list in the left panel</a></li><li><a href="#open-and-close-the-board">Open and close the Board</a></li><li><a href="#search-filter-pick-a-line">Search, filter, pick a line</a></li><li><a href="#columns-or-list">Columns or list</a></li><li><a href="#the-columns-a-status-that-is-derived-not-declared">The columns: a status that is derived, not declared</a></li><li><a href="#what-a-card-shows">What a card shows</a></li><li><a href="#carrier-branches-where-each-repo-stands">Carrier branches: where each repo stands</a></li><li><a href="#the-breakdown-and-the-only-red-on-the-board">The breakdown, and the only red on the Board</a></li><li><a href="#the-order-of-cards-in-a-column">The order of cards in a column</a></li><li><a href="#who-is-expected-to-review">Who is expected to review</a></li><li><a href="#the-teams-labels">The team’s labels</a></li><li><a href="#in-review-then-approved">In review, then Approved</a></li><li><a href="#how-atlas-knows-a-repo-is-merged">How Atlas knows a repo is merged</a></li><li><a href="#close-without-coding-and-reopen">Close without coding, and reopen</a></li><li><a href="#sleeping-branches">Sleeping branches</a></li><li><a href="#what-fits-no-column">What fits no column</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

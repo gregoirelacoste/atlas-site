@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prise en main · Atlas</title><meta name="description" content="Installer Atlas, déclarer ton premier projet, ouvrir ta première feature, la lire et l'endosser : de la commande npm au premier point vert."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/manuel/prise-en-main"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/prise-en-main"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/getting-started"><meta property="og:title" content="Prise en main · Atlas"><meta property="og:description" content="Installer Atlas, déclarer ton premier projet, ouvrir ta première feature, la lire et l'endosser : de la commande npm au premier point vert."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/manuel/prise-en-main"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site">🗺️ Atlas</a><nav><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main" aria-current="page">Manuel</a><a href="/atlas-site/articles" class="large">Écrits</a><a class="langue" href="/atlas-site/en/manual/getting-started" hreflang="en" lang="en" title="Read this page in English">English</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Changer de thème">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="Le manuel"><h2>Le manuel</h2><ol><li><a href="/atlas-site/manuel/prise-en-main" aria-current="page">Prise en main</a></li><li><a href="/atlas-site/manuel/lire-une-feature">Lire une feature</a></li><li><a href="/atlas-site/manuel/ce-qui-depend-de-quoi">Ce qui dépend de quoi</a></li><li><a href="/atlas-site/manuel/le-code">Le Code</a></li><li><a href="/atlas-site/manuel/relire-et-endosser">Relire et endosser</a></li><li><a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers et inventaire</a></li><li><a href="/atlas-site/manuel/le-panneau-git">L&#39;onglet Git</a></li><li><a href="/atlas-site/manuel/le-tableau">Le Tableau</a></li><li><a href="/atlas-site/manuel/ticket-fils-et-journal">Ticket, fils et Journal</a></li><li><a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a></li><li><a href="/atlas-site/manuel/les-stacks-et-project-json">Les stacks et project.json</a></li><li><a href="/atlas-site/manuel/brancher-l-ia">Brancher l&#39;IA</a></li><li><a href="/atlas-site/manuel/ce-que-l-ia-lit-et-ecrit">Ce que l&#39;IA lit et écrit</a></li><li><a href="/atlas-site/manuel/quand-atlas-ne-voit-pas">Quand Atlas ne voit pas</a></li><li><a href="/atlas-site/manuel/la-ligne-de-commande">La ligne de commande</a></li><li><a href="/atlas-site/manuel/gitlab-et-github">GitLab et GitHub</a></li><li><a href="/atlas-site/manuel/le-clavier">Le clavier</a></li><li><a href="/atlas-site/manuel/les-decisions-metier">Les décisions métier</a></li><li><a href="/atlas-site/manuel/le-glossaire">Le glossaire</a></li><li><a href="/atlas-site/manuel/la-recette">La recette</a></li><li><a href="/atlas-site/manuel/deposer-une-recette">Déposer une recette</a></li><li><a href="/atlas-site/manuel/les-panneaux-et-les-modules">Les panneaux et les modules</a></li><li><a href="/atlas-site/manuel/le-suivi-d-un-ticket">Le suivi d&#39;un ticket</a></li></ol></nav><article class="corps"><h1>Prise en main</h1><p class="chapo">Installer Atlas, déclarer ton premier projet, ouvrir ta première feature, la lire et l&#39;endosser : de la commande npm au premier point vert.</p><p>Atlas t’aide à relire ce qu’une branche change, sur tous les dépôts d’un projet à la fois. Il lit git et
+ton code, puis construit la <strong><a href="/atlas-site/manuel/le-glossaire#carte">carte</a></strong> d’une
+<strong><a href="/atlas-site/manuel/le-glossaire#feature">feature</a></strong> — un ticket et les branches qui le portent : les fichiers et les
+symboles touchés, ce qui les appelle, ce qu’il te reste à relire.</p>
+<p>Si tu es pressé, trois commandes suffisent :</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> i</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -g</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> atlas-review</span><span style="color:#6A737D;--shiki-dark:#6A737D">          # installer</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ~/dev/mon-projet</span><span style="color:#6A737D;--shiki-dark:#6A737D">            # le dossier qui contient tes repos, ou un repo seul</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> init</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> &amp;&amp; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#6A737D;--shiki-dark:#6A737D">            # déclarer le projet, puis l'ouvrir</span></span></code></pre>
+<p>La suite reprend chaque étape. <a href="/atlas-site/manuel">Le sommaire</a> guide vers le reste du manuel.</p>
+<h2 id="installer-le-paquet">Installer le paquet</h2>
+<p>Atlas tourne <strong>sur ta machine</strong> : rien à déployer, aucun compte à créer. Il se distribue comme un paquet
+npm public, <strong><code>atlas-review</code></strong>. Il lui faut Node 22 ou plus, et git.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> i</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -g</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> atlas-review</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # pose la commande `atlas` dans ton PATH</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> version</span><span style="color:#6A737D;--shiki-dark:#6A737D">           # la version installée</span></span></code></pre>
+<h3 id="tu-avais-lancien-paquet-gregoirelacosteatlas">Tu avais l’ancien paquet (<code>@gregoirelacoste/atlas</code>)</h3>
+<p><code>atlas update</code> migre tout seul vers <code>atlas-review</code>. S’il ne le fait pas, à la main :</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> uninstall</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -g</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> @gregoirelacoste/atlas</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> &amp;&amp; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> i</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -g</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> atlas-review</span></span></code></pre>
+<p>Tes projets, ta configuration et tes fils ne bougent pas : ils vivent hors du paquet.</p>
+<h2 id="déclarer-ton-projet">Déclarer ton projet</h2>
+<h3 id="où-te-placer">Où te placer</h3>
+<p>Un <strong><a href="/atlas-site/manuel/le-glossaire#projet">projet</a></strong> est un dossier de ta machine qu’Atlas appelle le
+<strong><a href="/atlas-site/manuel/le-glossaire#chapeau">chapeau</a></strong> : celui qui contient côte à côte les dépôts du projet.
+Un <a href="/atlas-site/manuel/le-glossaire#repo">repo</a> seul convient aussi : il est alors son propre chapeau.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>mon-projet/          ← le chapeau : lance `atlas init` ici</span></span>
+<span class="line"><span>├── projet-api/      ← un repo (un dossier avec un .git)</span></span>
+<span class="line"><span>└── projet-web/      ← un autre</span></span></code></pre>
+<p>Tu n’as pas à déclarer les repos un par un : tout sous-dossier direct qui contient un <code>.git</code> en fait partie.
+Exclure un repo, ou lui donner sa propre
+<a href="/atlas-site/manuel/le-glossaire#ligne-de-production">ligne de production</a>, se fait plus tard dans
+<a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a>.</p>
+<h3 id="atlas-init"><code>atlas init</code></h3>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> init</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [DIR] [--stack a,b] [--ia claude,gemini] [--yes]</span></span></code></pre>
+<p>Dans un terminal, la commande pose trois questions :</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Ce qui est proposé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① ton <strong>IA de code</strong></td>
+<td>Claude Code, Gemini CLI, Codex ou Cursor, à cocher</td>
+</tr>
+<tr>
+<td>② le <strong>chapeau</strong></td>
+<td>le dossier où tu es</td>
+</tr>
+<tr>
+<td>③ ta <strong><a href="/atlas-site/manuel/le-glossaire#stack">stack</a></strong> (tes frameworks)</td>
+<td>ce que tes dépendances prouvent, déjà coché</td>
+</tr>
+</tbody>
+</table>
+<p>Sans terminal, ou avec <code>--yes</code>, rien n’est demandé. <code>Ctrl+D</code> abandonne tout.</p>
+<p>Atlas crée ensuite le <a href="/atlas-site/manuel/le-glossaire#workspace">workspace</a>, un dossier <code>.atlas-workspace/</code> posé dans le
+chapeau. Il contient <code>project.json</code> (les règles du projet), un dossier <code>features/</code> vide, un <code>.gitignore</code> et
+<code>ESPACES.md</code>, qui rappelle qui écrit quoi. Un aperçu de ce que la commande imprime :</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>✓ stacks DÉTECTÉES dans 2 repo(s) : nest, react, typescript  (dépendances déclarées)</span></span>
+<span class="line"><span>✓ ligne de base : `develop` — détectée dans 2 repo(s) (…)</span></span>
+<span class="line"><span>✓ /home/toi/mon-projet/.atlas-workspace créé (project.json + features/ + .gitignore + ESPACES.md)</span></span></code></pre>
+<p>Trois autres choses sont <strong>détectées</strong>, puis écrites comme des décisions que tu peux changer :</p>
+<ul>
+<li>la <strong><a href="/atlas-site/manuel/le-glossaire#ligne-de-base">ligne de base</a></strong> : la branche à laquelle une feature est comparée
+(<code>develop</code>, <code>main</code>…). Si tes repos ne sont pas d’accord, rien n’est écrit et la commande le dit ;</li>
+<li>la <strong><a href="/atlas-site/manuel/le-glossaire#forme-du-numero">forme du numéro</a></strong> de tes tickets : un jeton comme <code>PROJ-412</code>
+dans le nom des branches, ou un simple numéro en tête ;</li>
+<li>les repos qui rendent une interface.</li>
+</ul>
+<p>Si <code>.atlas-workspace/</code> existe déjà, <code>atlas init</code> le dit et n’écrase <strong>rien</strong>. S’il ne trouve aucun repo, il
+nomme ce qui manque.</p>
+<p><strong>Les stacks</strong> disent à Atlas comment lire un framework. Quinze sont livrées, et chaque lecture allume celles
+que tes dépendances prouvent. <code>--stack a,b</code> force ce choix ; une stack inconnue est refusée, avec la liste de
+celles qui existent. Voir <a href="/atlas-site/manuel/les-stacks-et-project-json">Les stacks et project.json</a>.</p>
+<p><strong>L’IA</strong> n’est branchée que si tu l’as choisie, parce que ça touche la configuration de ton outil. Atlas n’a
+pas été éprouvé avec Codex ni Cursor : pour eux, il imprime les gestes à faire. Tout se change ensuite dans
+Config › Atlas ; voir <a href="/atlas-site/manuel/brancher-l-ia">Brancher l’IA</a>. Atlas se lit très bien sans IA.</p>
+<p><strong>Avec une équipe</strong>, versionne <code>.atlas-workspace/</code> : le <code>.gitignore</code> posé garde pour toi ce qui est personnel.
+Un collègue le reçoit avec <code>git clone &lt;url&gt; .atlas-workspace</code> au lieu de lancer <code>atlas init</code>.</p>
+<h2 id="ouvrir-atlas">Ouvrir Atlas</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#6A737D;--shiki-dark:#6A737D">                    # ouvre le projet du dossier courant</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> start</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [projet]     </span><span style="color:#6A737D;--shiki-dark:#6A737D"># démarre un projet — sans argument, le projet par défaut</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> status</span><span style="color:#6A737D;--shiki-dark:#6A737D">             # ce qui tourne : projet, adresse, pid, mémoire</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> stop</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [projet]      </span><span style="color:#6A737D;--shiki-dark:#6A737D"># arrête un projet ; `--all` les arrête tous</span></span></code></pre>
+<p><code>atlas</code> marche depuis n’importe quel sous-dossier du chapeau : il remonte jusqu’au <code>.atlas-workspace/</code>, comme
+git remonte jusqu’au <code>.git/</code>. Il démarre au besoin l’<strong><a href="/atlas-site/manuel/le-glossaire#instance">instance</a></strong> du projet — le
+petit serveur local qui sert sa page — et ouvre ton navigateur.</p>
+<p>Il y a une instance <strong>par projet</strong>, chacune à son adresse, sur <code>127.0.0.1</code>, dans la plage de ports
+<strong>3030–3049</strong>. Deux projets s’ouvrent donc côte à côte, chacun dans son onglet, sans se mélanger. Une instance
+s’arrête seule après une heure sans onglet ni session (réglable dans Config › Atlas).</p>
+<p><code>atlas status</code> ressemble à ceci :</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>● boutique ★ — http://127.0.0.1:3030 · pid 48213 · 352 Mo</span></span>
+<span class="line"><span>    /home/moi/dev/boutique</span></span>
+<span class="line"><span>★ = projet par défaut (`atlas start` sans argument)</span></span></code></pre>
+<p>Atlas s’installe aussi comme une <strong>application</strong>, avec une fenêtre par projet. Cette fenêtre, le démarrage
+automatique, les ports et les journaux sont dans <a href="/atlas-site/manuel/la-ligne-de-commande">La ligne de commande</a>.</p>
+<blockquote>
+<p>⚠️ <strong>Tu travailles à distance</strong> : en SSH, redirige la <strong>plage</strong> de ports entière, sinon le deuxième projet
+ne s’ouvre pas. VS Code Remote et les conteneurs de dev redirigent d’eux-mêmes ; sous WSL2, <code>localhost</code> est
+accessible depuis Windows.</p>
+</blockquote>
+<h2 id="le-premier-écran">Le premier écran</h2>
+<p>Au premier lancement, aucune feature n’est ouverte. Cet <strong>accueil</strong> est le
+<strong><a href="/atlas-site/manuel/le-glossaire#mode-local">mode local</a></strong> : ton projet tel qu’il est sur le disque.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌ Atlas · mon-projet                          Carte · Tableau · IA · Config ┐</span></span>
+<span class="line"><span>├─┬──────────────┬─────────────────────────────────────────────────────┬─┤</span></span>
+<span class="line"><span>│▪│ Features     │ Code                                                │▪│</span></span>
+<span class="line"><span>│▪│ (ce qui      │ (vide tant que rien n'est ouvert)                   │▪│</span></span>
+<span class="line"><span>│▪│  bouge)      ├─────────────────────────────────────────────────────┤▪│</span></span>
+<span class="line"><span>│▪│              │ Git (tous les dépôts du chapeau)                    │▪│</span></span>
+<span class="line"><span>└─┴──────────────┴─────────────────────────────────────────────────────┴─┘</span></span></code></pre>
+<p>Le cadre est <strong>fixe</strong>, comme celui d’un IDE. Deux barres d’icônes, à gauche et à droite, choisissent ce que
+chaque panneau montre. Une icône grisée dit pourquoi au survol : sans feature, Résolution, Recette, Conception
+et Revue attendent.</p>
+<table>
+<thead>
+<tr>
+<th>Où</th>
+<th>Ce que tu peux y montrer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>À gauche</strong></td>
+<td><strong>Features</strong>, la liste des tickets qui bougent ; <strong>Fichiers</strong>, l’explorateur du projet ; <strong>Local</strong>, ce qui n’est pas commité ; <strong>Revue</strong>, la conversation des merge ou pull requests</td>
+</tr>
+<tr>
+<td><strong>Au centre</strong></td>
+<td>le <strong>Code</strong>, toujours</td>
+</tr>
+<tr>
+<td><strong>À droite</strong></td>
+<td><strong>Résolution</strong>, le suivi de la feature ; <strong>Recette</strong>, les essais ; <strong>Base de données</strong> ; <strong>Conception</strong>, les écrans dessinés</td>
+</tr>
+<tr>
+<td><strong>En bas</strong></td>
+<td><strong>Git</strong>, les branches et les commits ; le <strong>Terminal</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Chaque module a sa page : <a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers</a>, <a href="/atlas-site/manuel/le-code">le Code</a>,
+<a href="/atlas-site/manuel/le-panneau-git">Git, Local et Revue</a>, <a href="/atlas-site/manuel/le-suivi-d-un-ticket">Résolution</a>,
+<a href="/atlas-site/manuel/la-recette">la Recette</a>. Le cadre lui-même est décrit dans
+<a href="/atlas-site/manuel/les-panneaux-et-les-modules">Les panneaux et les modules</a>.</p>
+<h3 id="le-header">Le header</h3>
+<p>Le <a href="/atlas-site/manuel/le-glossaire#header">header</a> est la ligne du haut. À gauche : « Atlas », qui te ramène à cet accueil
+d’un clic, puis le nom du projet. Une fois une feature ouverte s’y ajoutent sa branche, sa nature, sa colonne au
+Tableau et, si ses dépôts divergent, <strong>« pas au même endroit »</strong>. Quand un fichier que la carte lit a changé,
+<strong>« la carte a bougé — ↻ »</strong> s’allume : un clic la relit.</p>
+<p>À droite, <strong>Carte</strong> revient à l’écran de travail, et trois boutons ouvrent une
+<a href="/atlas-site/manuel/le-glossaire#page">page</a>, qui prend tout l’écran :</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Au clavier</th>
+<th>Ce qu’elle contient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tableau</strong></td>
+<td><code>Espace h t</code></td>
+<td>tous les tickets du projet, en colonnes (<a href="/atlas-site/manuel/le-tableau">Le Tableau</a>)</td>
+</tr>
+<tr>
+<td><strong>IA</strong></td>
+<td><code>Espace h i</code></td>
+<td>à chaque moment du travail, le skill du projet qui le joue et son bilan (<a href="/atlas-site/manuel/brancher-l-ia">Brancher l’IA</a>)</td>
+</tr>
+<tr>
+<td><strong>Config</strong></td>
+<td><code>Espace h c</code></td>
+<td>les réglages du projet, l’affichage, la langue, la version (<a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><code>Échap</code> referme une page. Si tu quittes Atlas sur l’une d’elles, tu la retrouves au démarrage.</p>
+<h2 id="ouvrir-ta-première-feature">Ouvrir ta première feature</h2>
+<h3 id="elle-a-déjà-une-branche">Elle a déjà une branche</h3>
+<p>C’est le cas courant, et il n’y a rien à déclarer. Dans <strong>Features</strong>, à gauche, chaque ligne est un ticket sur
+lequel quelqu’un a travaillé. Tu choisis la période (<code>Auj.</code>, <code>3 j</code>, <code>7 j</code>, <code>30 j</code>, <code>90 j</code>), tu filtres par
+personne, par état ou par mot-clé, et tu cliques.</p>
+<p>Tu ne la vois pas ? Le bouton <code>↻</code> va chercher les branches distantes. Le <strong>Tableau</strong> montre tous les tickets,
+même anciens : un clic sur une carte ouvre sa fiche, et <strong>« Ouvrir la carte »</strong> t’emmène dans la feature.</p>
+<p>Atlas rattache une branche à un ticket quand son nom contient l’id exact : <code>feat/PROJ-412-paging</code> est à
+<code>PROJ-412</code>, jamais à <code>PROJ-41</code>. Une branche sans numéro est une feature à elle seule. La branche n’a pas besoin
+d’être sortie chez toi : à défaut, Atlas lit la dernière version récupérée du dépôt distant. Il dit alors
+<strong><a href="/atlas-site/manuel/le-glossaire#sur-refs">sur refs</a></strong>.</p>
+<h3 id="elle-nexiste-pas-encore">Elle n’existe pas encore</h3>
+<p>Au Tableau, <strong>« ＋ Nouveau ticket »</strong> propose deux onglets :</p>
+<ul>
+<li><strong>Nouveau</strong> : un titre, un niveau (epic, story ou tâche), un parent si tu veux. Atlas prend le numéro suivant
+du projet, crée le dossier du ticket avec un <code>ticket.md</code> à rédiger — sa <a href="/atlas-site/manuel/le-glossaire#spec">spec</a> —
+et ouvre sa fiche.</li>
+<li><strong>Importer</strong> : la clé d’un ticket de ton traqueur, comme <code>PROJ-412</code>. Atlas prépare la commande à lancer dans
+ta session d’IA ; c’est elle qui lit le traqueur et écrit la spec. Atlas ne lit jamais ton traqueur.</li>
+</ul>
+<p><a href="/atlas-site/manuel/le-glossaire#declarer">Déclarer</a> un ticket ne crée aucune branche. Il attend dans la colonne
+« Déclarée » jusqu’au premier commit.</p>
+<h2 id="lire-et-endosser-ta-première-feature">Lire et endosser ta première feature</h2>
+<p>Quand la feature s’ouvre, l’écran se range tout seul pour la relecture :</p>
+<table>
+<thead>
+<tr>
+<th>Panneau</th>
+<th>Ce qu’il montre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gauche</td>
+<td><strong>Fichiers › Ce ticket</strong> : les fichiers et les symboles touchés, dans l’ordre de lecture</td>
+</tr>
+<tr>
+<td>centre</td>
+<td>le <strong>Code</strong>, en <strong>Lecture</strong> : tous les changements de la feature, l’un sous l’autre</td>
+</tr>
+<tr>
+<td>droite</td>
+<td><strong>Résolution › Todo</strong> : ce qui reste à faire, et le nombre de lignes à relire</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-regarde-ce-qui-tattend">1. Regarde ce qui t’attend</h3>
+<p>Le <strong>Todo</strong> dit combien de lignes il reste à relire, puis ce qui bloque encore. Si la feature a une spec,
+l’onglet <strong>Critères</strong> en liste les exigences, avec leurs preuves. Si ton IA a écrit un plan de lecture, il est
+dans <strong>Parcours</strong> : cliquer une étape ne garde à l’écran que ses changements, recliquer rend tout.</p>
+<h3 id="2-lis-le-code-de-haut-en-bas">2. Lis le Code de haut en bas</h3>
+<p>Clique <strong>« Commencer la lecture »</strong> dans le Todo, ou fais simplement défiler le centre. Chaque
+<strong><a href="/atlas-site/manuel/le-glossaire#noeud">nœud</a></strong> — une méthode, un type, un fichier — a son en-tête, avec son nom et son
+fichier, puis ses lignes changées et trois lignes de contexte. « lignes inchangées · déplier » montre le reste.
+La liste de gauche suit ton défilement ; cliquer un symbole t’y emmène.</p>
+<p>Trois touches suffisent :</p>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code> / <code>Maj+n</code></td>
+<td>changement suivant / précédent, d’un nœud à l’autre</td>
+</tr>
+<tr>
+<td><code>Alt+←</code> / <code>Alt+→</code></td>
+<td>revenir où tu étais / repartir en avant</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> + clic sur un nom</td>
+<td>aller à sa définition</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-endosse-ce-que-tu-as-relu">3. Endosse ce que tu as relu</h3>
+<p><strong>Endosser</strong>, c’est signer : « j’ai lu ça, je le prends à mon compte ». C’est le geste central d’Atlas.</p>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Ce que tu dis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>relu, sans avis particulier</td>
+</tr>
+<tr>
+<td><code>1</code> à <code>4</code></td>
+<td>relu, et voici sa <a href="/atlas-site/manuel/le-glossaire#note-de-criticite">criticité</a>, de « rien à craindre » à « critique »</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>je n’ai pas compris</td>
+</tr>
+</tbody>
+</table>
+<p>La touche vise le nœud que tu es en train de lire. L’en-tête du nœud porte aussi les boutons <code>1</code> à <code>4</code>.
+Dans la liste, son <a href="/atlas-site/manuel/le-glossaire#rond">rond</a> se remplit, et le compte de lignes à relire baisse. Retape la même
+touche pour retirer ta signature. Et si le code d’un nœud change après coup, il repasse tout seul
+<strong>à revoir</strong> : ton <a href="/atlas-site/manuel/le-glossaire#endossement">endossement</a> ne couvre que ce que tu as lu.</p>
+<h3 id="4-pose-tes-questions-sur-place">4. Pose tes questions sur place</h3>
+<p>Clique un numéro de ligne pour ouvrir un <a href="/atlas-site/manuel/le-glossaire#fil">fil</a>. Ton IA lit les fils et y répond, un
+collègue aussi si le workspace est partagé. L’onglet <strong><a href="/atlas-site/manuel/le-glossaire#journal">Journal</a></strong> les rassemble
+tous, par date.</p>
+<p>Quand le Todo dit <strong>« Tout est relu »</strong>, tu as vu chaque ligne de la feature. La suite — merge request,
+approbation, merge — se passe dans <a href="/atlas-site/manuel/gitlab-et-github">Revue</a>. Pour aller plus loin :
+<a href="/atlas-site/manuel/lire-une-feature">Lire une feature</a> et <a href="/atlas-site/manuel/relire-et-endosser">Relire et endosser</a>.</p>
+<h3 id="lécran-est-vide-">L’écran est vide ?</h3>
+<table>
+<thead>
+<tr>
+<th>Ce que tu lis</th>
+<th>Ce que ça veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« Aucun fichier touché — le diff est vide… »</td>
+<td>la branche n’a rien de plus que sa ligne de base : pas encore de commit, ou déjà mergée</td>
+</tr>
+<tr>
+<td>« pas pu lire la carte de PROJ-412 : … »</td>
+<td>la lecture a échoué ; la raison suit</td>
+</tr>
+<tr>
+<td>le ticket est « Déclarée »</td>
+<td>aucune branche ne porte encore son numéro</td>
+</tr>
+</tbody>
+</table>
+<p>Si le <a href="/atlas-site/manuel/le-glossaire#diff">diff</a> montre trop de choses, ou pas assez, vérifie d’abord la ligne de base :
+celle de la feature si elle en déclare une, sinon celle du projet
+(<a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a>).</p>
+<h2 id="rester-à-jour">Rester à jour</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="color:#6A737D;--shiki-dark:#6A737D">                     # la dernière version publiée</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --version</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1.0.2</span><span style="color:#6A737D;--shiki-dark:#6A737D">     # exactement celle-là, si une version te casse quelque chose</span></span></code></pre>
+<p><code>atlas update</code> installe la version, redémarre <strong>toutes</strong> les instances en marche, puis rafraîchit le
+<a href="/atlas-site/manuel/le-glossaire#plugin">plugin</a> de Claude Code si c’est l’IA que tu as choisie. Ce qu’elle n’a pas pu faire
+s’écrit en dernier, encadré, avec la commande à taper. Si npm échoue, son message est rendu tel quel, avec la
+façon de revenir en arrière.</p>
+<p>Config › Atlas dit si une version plus récente existe : à jour, une version existe, ou pas pu regarder, avec la
+raison. <code>atlas version</code> dit laquelle tourne.</p>
+<h2 id="plusieurs-projets">Plusieurs projets</h2>
+<p>Atlas retient les projets que tu as ouverts dans <code>~/.config/atlas/config.json</code>, hors de tout workspace. Tu les
+gères dans <strong>Config › Projet</strong>, chapitre « Projets connus » : chacun dit s’il tourne, s’ouvre dans un <strong>nouvel
+onglet</strong>, et peut devenir le projet par défaut, celui que démarre <code>atlas start</code> sans argument.</p>
+<p>Ce que l’écran retient (thème, taille du texte, panneaux, plis) se garde sur ta machine, projet par projet.</p>
+<h2 id="raccourcis">Raccourcis</h2>
+<p><code>Espace</code> est la touche à retenir : elle ouvre en bas à droite la boîte des raccourcis, qui liste ce que tu peux
+taper ensuite. La table complète est dans <a href="/atlas-site/manuel/le-clavier">Le clavier</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Espace</code></td>
+<td>ouvrir la boîte des raccourcis</td>
+</tr>
+<tr>
+<td><code>Espace d</code> · <code>Espace f</code> · <code>Espace t</code></td>
+<td>montrer Features · Fichiers · le Terminal</td>
+</tr>
+<tr>
+<td><code>Espace h t</code> · <code>h i</code> · <code>h c</code></td>
+<td>ouvrir ou refermer Tableau · IA · Config</td>
+</tr>
+<tr>
+<td><code>Espace s f</code> · <code>Espace s g</code></td>
+<td>chercher un fichier par son nom · dans le contenu des fichiers</td>
+</tr>
+<tr>
+<td><code>Espace ↓ 0</code></td>
+<td>montrer ou cacher le panneau du bas</td>
+</tr>
+<tr>
+<td><code>0</code> · <code>1</code>–<code>4</code> · <code>?</code></td>
+<td>endosser · endosser en notant · pas compris</td>
+</tr>
+<tr>
+<td><code>n</code> / <code>Maj+n</code></td>
+<td>changement suivant / précédent</td>
+</tr>
+<tr>
+<td><code>F4</code></td>
+<td>éditer le fichier ouvert (<a href="/atlas-site/manuel/les-panneaux-et-les-modules#retoucher-un-fichier">Retoucher un fichier</a>)</td>
+</tr>
+<tr>
+<td><code>Échap</code></td>
+<td>refermer la page, ou défaire le dernier geste</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</h2>
+<ul>
+<li>Il ne se met jamais à jour tout seul : <code>atlas update</code> est une commande que tu tapes.</li>
+<li>Il ne branche ton IA qu’avec ton accord, à <code>atlas init</code>, dans Config › Atlas ou en réponse à <code>atlas update</code>.</li>
+<li>Il ne merge, ne rebase et ne pousse <strong>rien de lui-même</strong>. Ces gestes existent dans l’écran, et chacun part de
+toi, après une confirmation (<a href="/atlas-site/manuel/le-panneau-git">L’onglet Git</a>).</li>
+<li>Il ne fait pas <code>git init</code>, et ne versionne pas ton workspace à ta place.</li>
+<li>Il ne devine pas un ticket : une branche dont le nom ne contient pas l’id ne lui est pas rattachée.</li>
+<li>Sans feature ouverte, il lit le disque sans rien déduire : ni carte, ni comparaison à la ligne de base.</li>
+<li>Un onglet ne change jamais de projet. Un autre projet s’ouvre dans un autre onglet.</li>
+</ul>
+<h2 id="limites-connues">Limites connues</h2>
+<ul>
+<li><code>atlas update</code> n’est éprouvé que sous Linux. Sous Windows, il peut ne pas retrouver la version qu’il vient
+d’installer.</li>
+<li>Si npm ne répond pas, Atlas ne peut pas dire s’il existe une version plus récente. Il le dit, il n’affirme
+pas « à jour » par défaut.</li>
+<li>Changer la stack d’un workspace qui existe déjà ne passe pas par <code>atlas init</code> : c’est la clé <code>recognizers</code>
+de <code>project.json</code>.</li>
+</ul>
+<nav class="suite" aria-label="Page suivante et précédente"><a class="droite" href="/atlas-site/manuel/lire-une-feature"><small>suivant →</small>Lire une feature</a></nav></article><nav class="cote toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ul><li><a href="#installer-le-paquet">Installer le paquet</a></li><li><a class="h3" href="#tu-avais-lancien-paquet-gregoirelacosteatlas">Tu avais l’ancien paquet (@gregoirelacoste/atlas)</a></li><li><a href="#déclarer-ton-projet">Déclarer ton projet</a></li><li><a class="h3" href="#où-te-placer">Où te placer</a></li><li><a class="h3" href="#atlas-init">atlas init</a></li><li><a href="#ouvrir-atlas">Ouvrir Atlas</a></li><li><a href="#le-premier-écran">Le premier écran</a></li><li><a class="h3" href="#le-header">Le header</a></li><li><a href="#ouvrir-ta-première-feature">Ouvrir ta première feature</a></li><li><a class="h3" href="#elle-a-déjà-une-branche">Elle a déjà une branche</a></li><li><a class="h3" href="#elle-nexiste-pas-encore">Elle n’existe pas encore</a></li><li><a href="#lire-et-endosser-ta-première-feature">Lire et endosser ta première feature</a></li><li><a class="h3" href="#1-regarde-ce-qui-tattend">1. Regarde ce qui t’attend</a></li><li><a class="h3" href="#2-lis-le-code-de-haut-en-bas">2. Lis le Code de haut en bas</a></li><li><a class="h3" href="#3-endosse-ce-que-tu-as-relu">3. Endosse ce que tu as relu</a></li><li><a class="h3" href="#4-pose-tes-questions-sur-place">4. Pose tes questions sur place</a></li><li><a class="h3" href="#lécran-est-vide-">L’écran est vide ?</a></li><li><a href="#rester-à-jour">Rester à jour</a></li><li><a href="#plusieurs-projets">Plusieurs projets</a></li><li><a href="#raccourcis">Raccourcis</a></li><li><a href="#ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</a></li><li><a href="#limites-connues">Limites connues</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — relire et valider le code que ton IA écrit.</span><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main">Manuel</a><a href="/atlas-site/articles">Écrits</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

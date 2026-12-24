@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tracking a ticket · Atlas</title><meta name="description" content="What is left to do on a ticket, where to pick up your reading, and what happened since your last visit: the Resolution module, its five tabs, and comparing two moments of the history."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/tracking-a-ticket"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/tracking-a-ticket"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/le-suivi-d-un-ticket"><meta property="og:title" content="Tracking a ticket · Atlas"><meta property="og:description" content="What is left to do on a ticket, where to pick up your reading, and what happened since your last visit: the Resolution module, its five tabs, and comparing two moments of the history."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/tracking-a-ticket"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/le-suivi-d-un-ticket" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket" aria-current="page">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>Tracking a ticket</h1><p class="chapo">What is left to do on a ticket, where to pick up your reading, and what happened since your last visit: the Resolution module, its five tabs, and comparing two moments of the history.</p><p>When you come back to a <a href="/atlas-site/en/manual/the-glossary#feature">feature</a>, you ask: <em>what is left, where do I pick up?</em>
+<strong>Resolution</strong> counts what is left, puts the code to read in order, and keeps the history of the ticket.</p>
+<h2 id="the-resolution-module">The Resolution module</h2>
+<p>Resolution lives on the right of the screen. Show it with its icon in the right bar, or with <code>Space → 1</code>. It is
+unavailable with no open feature (“no feature”). It has five tabs:</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Chord</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Todo</strong></td>
+<td><code>Space → t</code></td>
+<td>the lines left to read, “What is left”, and “The moments” with the next step</td>
+</tr>
+<tr>
+<td><strong>Walkthrough</strong></td>
+<td><code>Space → p</code></td>
+<td>the reading plan: the steps written by the AI, or the order computed by Atlas</td>
+</tr>
+<tr>
+<td><strong>Criteria</strong></td>
+<td><code>Space → c</code></td>
+<td>the ticket’s criteria, their verdict and what proves it, then the tests in the diff</td>
+</tr>
+<tr>
+<td><strong>Journal</strong></td>
+<td><code>Space → j</code></td>
+<td>all the threads of the feature, by date</td>
+</tr>
+<tr>
+<td><strong>History</strong></td>
+<td><code>Space → h</code></td>
+<td>the timeline, the passes of the AI review, the merge requests, then the commit graph</td>
+</tr>
+</tbody>
+</table>
+<p>The Todo opens by default; the chosen tab is remembered on this machine. The
+<a href="/atlas-site/en/manual/the-glossary#journal">Journal</a> is described in <a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>.</p>
+<p>You read the <a href="/atlas-site/en/manual/the-glossary#spec">spec</a> in the Criteria tab and in the ticket sheet on the
+<a href="/atlas-site/en/manual/the-board">Board</a>. Drawn screens, if any, have their own
+<a href="/atlas-site/en/manual/ticket-threads-and-journal">Design panel</a>.</p>
+<h2 id="the-todo-tab">The Todo tab</h2>
+<p>The Todo <strong>counts</strong> what is left and sends you where it gets settled. It copies no list.</p>
+<p><strong>The head.</strong> The big number: the <a href="/atlas-site/en/manual/the-glossary#lignes-a-relire">lines to read</a> of the ticket,
+then “out of 1,240 lines · 37 symbols”. A symbol whose weight is unknown is mentioned separately, never
+counted as zero. Below, a bar of the diff: the part already read in dark, then one segment per repository, in its color. A
+mark shows the end of each <a href="/atlas-site/en/manual/the-glossary#seance">session</a>, the same ones as in the Walkthrough. <strong>“Start reading”</strong>, then
+<strong>“Resume reading”</strong>, opens Files › This ticket on the first symbol not read yet, in
+reading order. <strong>“Copy the summary”</strong> copies what is left and the next step, as text.</p>
+<p><strong>What is left.</strong> One line per thing to do; a click opens the tab where it gets settled. A line with
+nothing to say does not appear, and nothing adds the lines up.</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it counts</th>
+<th>The click opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Read the code</strong></td>
+<td>the symbols read out of the total, the lines to read, “2 to re-read, the code changed”</td>
+<td>Walkthrough</td>
+</tr>
+<tr>
+<td><strong>Unanswered threads</strong></td>
+<td>those waiting for a reply, the others still open, unread messages (“Unread threads” when that is all there is)</td>
+<td>Journal</td>
+</tr>
+<tr>
+<td><strong>Criteria</strong></td>
+<td>criteria not done, partial, done with a reservation, could not check, or not read yet; “Write the spec” or “Write the criteria” if there are none</td>
+<td>Criteria</td>
+</tr>
+<tr>
+<td><strong>Merge requests</strong></td>
+<td>those where you are a reviewer, drafts excluded (“Pull requests” on GitHub)</td>
+<td>History</td>
+</tr>
+<tr>
+<td><strong>Commit and push</strong></td>
+<td>what is not committed or not pushed, or “could not read”</td>
+<td>● Local</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The moments.</strong> The <a href="/atlas-site/en/manual/the-glossary#liste-a-faire">“to do” list</a>: a strip of the ticket’s seven <a href="/atlas-site/en/manual/the-glossary#moment">moments</a>, then the line of the
+selected moment: by default the suggested next step, marked with an arrow. The <strong>“Publish my
+threads…”</strong> button is to the right of the title.</p>
+<p>The follow-up reloads on its own when you write a thread, endorse, put a <code>?</code>, when the shared workspace does
+its round, and when you come back to the window. If the read
+fails, the tab says “could not read the follow-up”, never an empty list.</p>
+<h2 id="the-moments">The moments</h2>
+<p>Seven steps: <code>ticket</code> → <code>resolve</code> → <code>review</code> → <code>hygiene</code> → <code>resolve-review</code> → <code>as-coded</code> → <code>recette</code>.
+Each one is carried by a <a href="/atlas-site/en/manual/the-glossary#skill">skill</a> of your AI, which <strong>signs</strong> its pass in the
+<a href="/atlas-site/en/manual/the-glossary#fil-de-feature">feature thread</a> at the end of a run (<a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a>). Each moment in the strip has a
+line: dark if done, amber if it needs redoing or rerunning, hatched if Atlas could not
+check, thin if not done yet. A click on a moment shows its line: its name, its state, what
+it does, and the <strong>Copy</strong> button. When everything is done: “Every moment is done: nothing to suggest.”</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>When</th>
+<th>The line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>to do</code></td>
+<td>the step was never signed</td>
+<td>thin</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>the step is signed, and nothing says it should be redone</td>
+<td>dark</td>
+</tr>
+<tr>
+<td><code>to redo</code></td>
+<td><code>review</code>, <code>hygiene</code>, <code>as-coded</code>, or <code>recette</code>: the code has moved since their last pass (“the code moved since · 3 commits”)</td>
+<td>amber</td>
+</tr>
+<tr>
+<td><code>to rerun</code></td>
+<td><code>resolve-review</code>: a review (or hygiene) signed after its last pass opened threads waiting for a reply (“2 threads”)</td>
+<td>amber</td>
+</tr>
+<tr>
+<td><code>could not check</code></td>
+<td>a step that observes, run on a modified copy or without recorded commits: Atlas does not know whether the code has moved since</td>
+<td>hatched</td>
+</tr>
+</tbody>
+</table>
+<p>Only these four steps, which <strong>observe</strong>, turn “to redo”. The others stay “done”, except
+<code>resolve-review</code>: a thread opened since its last pass counts if it is live (neither resolved nor filed
+away), and if its last message is from a human or it contains only the finding. Excluded: the feature
+thread, step threads, pre-code hypotheses, and imported threads nobody has replied to since.</p>
+<p><strong>A state changes only through a fact</strong>: a signed step. No click ticks a step. And nothing here
+is mandatory: skipping a step changes neither the Todo counts nor the ticket’s
+<a href="/atlas-site/en/manual/the-glossary#colonne">column</a> on the <a href="/atlas-site/en/manual/the-board">Board</a>.</p>
+<p><strong>Copy</strong> puts the command in the clipboard, <code>/atlas:review PROJ-412</code>, and writes it in an Atlas
+terminal opened on the project, without running it: <code>Enter</code> runs it. Atlas runs nothing by itself.
+During a comparison, <code>review</code> copies a command limited to the changes.</p>
+<h3 id="read-n-symbols">“Read N symbols”</h3>
+<p>Under the moment line, a line named <code>read-through</code> counts what you would have to read again: the
+symbols changed since your last read-through: your last
+<a href="/atlas-site/en/manual/the-glossary#endossement">endorsement</a>, <code>?</code>, or message. With no read-through under your
+name, or if nothing has changed since, it does not appear.</p>
+<table>
+<thead>
+<tr>
+<th>What it says</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Read 4 symbols · of which 1 already read”</td>
+<td>4 symbols have changed since; you had endorsed 1 of them</td>
+</tr>
+<tr>
+<td>could not check</td>
+<td>the comparison could not be read: the repos concerned are named, or the reason shows on hover</td>
+</tr>
+</tbody>
+</table>
+<p>A repo Atlas could not read keeps <strong>all</strong> its symbols in the count. The <strong>show</strong> button sets the comparison from that point up to now: Files ›
+This ticket keeps only their files. It endorses nothing: endorsing stays your action, with <code>0</code> or <code>1</code>-<code>4</code>.</p>
+<h3 id="publish-my-threads">“Publish my threads…”</h3>
+<p>This button sends your <a href="/atlas-site/en/manual/the-glossary#fil">threads</a> to the review on the
+<a href="/atlas-site/en/manual/the-glossary#hebergeur">host</a>, with one confirmation. “Your threads” are those whose first
+message <strong>you</strong> wrote (your git identity proves it), live, with a message not yet sent:
+never an AI thread, a colleague’s, the feature thread, a step thread, or an imported thread. The
+box lists them repo by repo, with the destination, the token’s permissions or the reason for refusal, and what
+goes out, message by message (<a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>).
+<strong>“↗ Publish these N threads”</strong> sends them one by one; a failure does not stop the others. For the token to set, see
+<a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a>.</p>
+<h2 id="the-walkthrough-tab-the-reading-plan">The Walkthrough tab: the reading plan</h2>
+<p>The <a href="/atlas-site/en/manual/the-glossary#parcours">walkthrough</a> cuts the change into steps, written by the AI, that follow the
+path of the data. With steps, the tab shows:</p>
+<ul>
+<li><strong>the head</strong>: the strip of steps (a reviewed box turns dark), who wrote them and when, whether they
+are <code>up to date ✓</code>, the <strong>Copy</strong> button for <code>/atlas:as-coded</code> to rewrite them, and the path across repositories.
+This path separates the calls proven by Atlas from those the AI added, to be checked;</li>
+<li><strong>a filter by repository</strong>;</li>
+<li><strong>the table of steps</strong>: the step’s sentence, its symbols read, its lines, its risk, the points
+the AI did not check, its threads;</li>
+<li><strong>“The rest of the diff”</strong>: what no step cites, in reading order;</li>
+<li><strong>“Outside the diff”</strong>: “what it can break”. One bar per modified symbol, as long as the number
+of places that use it outside the diff. A click lists them, a click on one opens it in the Code.</li>
+</ul>
+<p><strong>A click on a step</strong> does three things: Files › This ticket keeps only its symbols, numbered in
+reading order; the <a href="/atlas-site/en/manual/the-code">Code</a> opens them one after another; the step unfolds on its risk, what the AI
+did not check, and a button to discuss it in a thread. A second click brings back the whole feature.</p>
+<p>Without written steps, you see “No steps written”, then “the order below is computed by Atlas”: first the
+contracts, then the symbols in call order, then the others, split into sessions of 400 lines.
+A session is clicked like a step. Without code, the tab offers the ticket command.</p>
+<h2 id="the-criteria-tab">The Criteria tab</h2>
+<p>A table lists each criterion of the ticket, its verdict, its symbols, and its cited tests. A human’s
+checkbox outranks the AI’s verdict; a <strong>reservation</strong> shows on the line. Above: who gave the verdicts,
+when, and whether the code has moved since. A click unfolds what is done, what is missing, and the proof. If the
+proof cites symbols of the ticket, they read like a step, in call order. A second click
+brings back the feature. The verdict words are explained in
+<a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>. Without a spec:
+“No spec”, and the command that writes it.</p>
+<p>Each line also says the verdict of the last <a href="/atlas-site/en/manual/the-acceptance-run">acceptance run</a>. Below, <strong>“The whole spec”</strong> unfolds.</p>
+<p><strong>“Tests in the diff”</strong> counts the cases of the touched test files: those that exercise changed code,
+those that test something else, those Atlas could not classify. One bar per repository sets the lines
+of code added against the lines of tests. With no test file touched, the block is not shown.</p>
+<h2 id="the-history-tab">The History tab</h2>
+<p>The <a href="/atlas-site/en/manual/the-glossary#historique-du-ticket">ticket history</a> has four blocks, top to bottom; a block with nothing to say is not shown.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Timeline</strong></td>
+<td>time from left to right, one lane per moment, per repository, for the MR, and for reading; commits that arrived after the last review are outlined. A click on a point compares since that point</td>
+</tr>
+<tr>
+<td><strong>AI review</strong></td>
+<td>each pass (“pass 1”, “pass 2”…), its findings per repository and how many are resolved; “since pass 2: 3 commits the review has not seen”, with <strong>Copy</strong> for a review limited to what changed</td>
+</tr>
+<tr>
+<td><strong>Merge requests</strong></td>
+<td>repository · MR · version · last push · reviewer · approved; a fact the host did not give shows “not read”</td>
+</tr>
+<tr>
+<td><strong>Line by line</strong></td>
+<td>the commit graph, folded; a click on the title opens it, <strong>“Compare a period…”</strong> stays visible</td>
+</tr>
+</tbody>
+</table>
+<h3 id="line-by-line">Line by line</h3>
+<p>The graph reads like the log of the <a href="/atlas-site/en/manual/the-git-tab">Git panel</a>, newest at the top, the base
+at the bottom. One difference: it brings together <strong>all the repos</strong> of the feature, one <strong>lane</strong> per repo, in
+that repo’s color (its <a href="/atlas-site/en/manual/the-glossary#territoire">territory</a>). A repo without a color has a gray lane.</p>
+<p><strong>A commit</strong> shows its full subject, then its short SHA; below, the author (“you” for yours)
+and the date, relative within a day, timestamped beyond. Only the feature’s commits not yet merged into its
+base appear, never those of other branches already integrated.</p>
+<p>At the head of the graph, <strong>Version read</strong> places the present: the repo, its branch, its worktree if any, and
+<strong>local</strong> or <strong>on commit</strong>. Uncommitted work comes from the same read as <strong>● Local</strong>; a missing or
+impossible read says so.</p>
+<p>Between commits are <strong>milestones</strong>: lines that cross all the lanes.</p>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a <strong>signed step</strong></td>
+<td>its name (<code>review</code>, <code>as-coded</code>…), who signed it, when, the recorded commits as <strong>repo + short SHA</strong> chips; if the code has moved, “the code moved since · N commits”. <strong>“Read the thread”</strong>, always visible, opens its message</td>
+</tr>
+<tr>
+<td>a <strong>“reading”</strong> line</td>
+<td>who, when, “5 symbols read · 2 threads · 1 not understood” (a zero part is not said), and the commit read, repo by repo, or “not committed” for changes not committed yet</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The “reading” line</strong> gathers what one person did between two commits by <strong>another</strong>
+author: their endorsements, <code>?</code> marks, and messages. It is inferred from dates: no action creates or
+closes it. An endorsement too old to carry its date is counted separately, “3 readings without a
+date”.</p>
+<p><strong>Folds.</strong> A run of at least two commits under a milestone folds into <strong>“N commits”</strong>, with a
+hollow point in each lane it hides; a click unfolds it, a second one folds it. The run
+above the most recent milestone stays unfolded: it is what happened since. Open folds
+apply to the feature, and close when you switch features.</p>
+<p><strong>At the bottom</strong>, the base line. Repos whose commits cannot be read are flagged with
+<strong>“Commit history incomplete”</strong> or <strong>“unavailable”</strong>, with reasons you can unfold. Beyond 1,000
+commits, only the most recent ones show. With no commit at all: “No commits.”</p>
+<h2 id="comparing-two-points-of-the-history">Comparing two points of the history</h2>
+<p>In the open graph, the box above the commits says what is shown: the whole ticket since its base, or the
+comparison. A click on a commit shows its changes against its parent; the other repos show
+nothing. In the Timeline, a click on a point compares from that point up to now.</p>
+<p><strong>“Compare a period…”</strong> opens the graph and two choices, <strong>Start version</strong> and <strong>Compared to</strong>. Pick a version
+in the history: a commit, a pass, or the base. It will be compared with <strong>Version read</strong>, the worktree
+or branch named at the head of the graph. To compare with a past version, pick a second line.
+<strong>Version read</strong> restores the proposed choice.</p>
+<p>What you read changes only when you click <strong>Compare</strong>. Two identical versions are refused. <strong>Cancel</strong>
+keeps what you were reading; <strong>The whole ticket</strong> clears the comparison. A step run on a modified
+copy cannot be selected: its line says “taken on a modified copy — no comparison
+point”.</p>
+<p>A commit is a point <strong>in time</strong>: its repo at that commit, the others at their last commit
+before it, otherwise their base. A milestone designates its recorded commits; the other repos follow the same rule.</p>
+<p>The chosen lines are marked in the graph. At the top, the comparison is stated by its two points,
+<code>⇄ compared: review 26/10 → feat/factures · 1a2b3c4</code>, or <code>⇄ compared: 1a2b3c4 against its parent 9d8e7f6</code>, with <strong>“The whole ticket”</strong>. “now” is the branch read and its short SHA, with
+<strong>+ uncommitted</strong> if needed, repo by repo. Under a single commit, the parent carries its title; <strong>Parent ·
+fork point</strong> specifies when that parent is also the point where the branch split from the base. An unreadable title says
+so; the SHA stays visible.</p>
+<p>Two views follow the chosen period:</p>
+<ul>
+<li><strong>the Code</strong> reads between the two points; its head says <code>⇄ compared: …</code> and offers <strong>back to the base</strong>.
+An unreadable repo says so in the chip and falls back to the base. Views set from elsewhere (Local, Git,
+search) stay independent (<a href="/atlas-site/en/manual/the-code">The Code</a>);</li>
+<li><strong>Files</strong>, in “This ticket” as in “Project” and its search, keeps only the files
+concerned; “This ticket” shows only their changed symbols. In “Project”, the new
+and deleted marks follow the period.</li>
+</ul>
+<p>If you then click a step or a criterion, the <strong>last choice</strong> counts.</p>
+<p><strong>Three states per repo</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>What Atlas finds</th>
+<th>What you see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>changes between the two points</td>
+<td>the symbols they touch</td>
+</tr>
+<tr>
+<td>no change</td>
+<td>nothing from this repo</td>
+</tr>
+<tr>
+<td>a commit no longer in the clone (rewritten branch), a “not committed” reading, an unreadable base</td>
+<td>the repo <strong>could not check</strong>, with its reason, and <strong>all</strong> its symbols kept</td>
+</tr>
+</tbody>
+</table>
+<p>A symbol is changed when a changed line falls within its extent. When those lines have been rewritten
+since, Atlas keeps the whole file and says so. A comparison belongs to its feature: switching features
+clears it. When Atlas rereads the code, it recomputes it, because “now” may have moved.</p>
+<h2 id="a-review-limited-to-what-changed">A review limited to what changed</h2>
+<p>During a comparison, the copy button of the <code>review</code> step gives:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">/atlas:review</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> depuis</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> projet-api@1a2b3c4,web@base</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # to paste into your coding session</span></span></code></pre>
+<p>The <strong>point</strong> is written as short text: each repo and its commit (seven characters), <code>repo@base</code> for a
+repo at its base, <code>base</code> or <code>maintenant</code> for all. A repo missing from the text is read from its base. For
+“this commit only”, the start is the moment just before it: the review judges that commit and everything that
+followed. With <code>depuis</code>, <code>review</code> judges the changed symbols; its report starts with “limited review:
+…”. A “could not check” repo keeps all its symbols; for an unreadable point, the skill says so and rereads
+the whole diff. You can ask for the same list by hand with <code>atlas changements PROJ-412 depuis &lt;point&gt;</code>
+(<a href="/atlas-site/en/manual/the-command-line">The command line</a>).</p>
+<h2 id="your-own-feedback-fixed-by-the-ai">Your own feedback, fixed by the AI</h2>
+<p><code>/atlas:resolve-review</code> handles the threads <strong>waiting for a reply</strong>, opened by the AI review or
+by you. In a thread you opened, your last message is the request: the skill follows it and says if it
+disagrees. It resolves no thread: you resolve, after seeing the fix.</p>
+<h2 id="shortcuts">Shortcuts</h2>
+<table>
+<thead>
+<tr>
+<th>Chord</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Space → 1</code></td>
+<td>shows Resolution</td>
+</tr>
+<tr>
+<td><code>Space → t</code></td>
+<td>the Todo tab</td>
+</tr>
+<tr>
+<td><code>Space → p</code></td>
+<td>the Walkthrough tab</td>
+</tr>
+<tr>
+<td><code>Space → c</code></td>
+<td>the Criteria tab</td>
+</tr>
+<tr>
+<td><code>Space → j</code></td>
+<td>the Journal tab</td>
+</tr>
+<tr>
+<td><code>Space → h</code></td>
+<td>the History tab</td>
+</tr>
+</tbody>
+</table>
+<p>The letters act when Resolution is shown on the right. <code>Ctrl+Alt+P</code> folds or unfolds the whole active
+tab. See <a href="/atlas-site/en/manual/the-keyboard">The keyboard</a>.</p>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>It starts no run.</strong> Copy writes a command in an Atlas terminal; you run it.</li>
+<li><strong>It makes no step mandatory.</strong> The moments only advise: they affect neither the Todo
+counts nor the Board column.</li>
+<li><strong>It adds nothing up in the Todo</strong>: no total, no percentage, no verdict.</li>
+<li><strong>It ticks nothing on a click</strong>, and no action creates or closes a “reading” line.</li>
+<li><strong>A comparison does not recompute the ticket’s <a href="/atlas-site/en/manual/the-glossary#carte">map</a>.</strong> It changes what
+the Code reads and what Files keeps.</li>
+<li><strong>It does not change the Git panel</strong>, whose history stays per repo and per branch.</li>
+<li><strong>It publishes nothing without your consent</strong>: your click, or your YES to your AI session; no Atlas tool publishes.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>A comparison does not survive a page reload</strong>, nor do the unfolded history folds.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/panels-and-modules"><small>← previous</small>Panels and modules</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-resolution-module">The Resolution module</a></li><li><a href="#the-todo-tab">The Todo tab</a></li><li><a href="#the-moments">The moments</a></li><li><a class="h3" href="#read-n-symbols">“Read N symbols”</a></li><li><a class="h3" href="#publish-my-threads">“Publish my threads…”</a></li><li><a href="#the-walkthrough-tab-the-reading-plan">The Walkthrough tab: the reading plan</a></li><li><a href="#the-criteria-tab">The Criteria tab</a></li><li><a href="#the-history-tab">The History tab</a></li><li><a class="h3" href="#line-by-line">Line by line</a></li><li><a href="#comparing-two-points-of-the-history">Comparing two points of the history</a></li><li><a href="#a-review-limited-to-what-changed">A review limited to what changed</a></li><li><a href="#your-own-feedback-fixed-by-the-ai">Your own feedback, fixed by the AI</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Code nobody has read · Atlas</title><meta name="description" content="Linus Torvalds says he no longer reads code. He is right, and he can afford it. What interests me is what happens when we do the same without having what he has."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-09-09-code-nobody-has-read"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-09-09-code-nobody-has-read"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/articles/2026-09-09-du-code-que-personne-na-lu"><meta property="og:title" content="Code nobody has read · Atlas"><meta property="og:description" content="Linus Torvalds says he no longer reads code. He is right, and he can afford it. What interests me is what happens when we do the same without having what he has."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-09-09-code-nobody-has-read"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles" aria-current="page" class="large">Writing</a><a class="langue" href="/atlas-site/articles/2026-09-09-du-code-que-personne-na-lu" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class><article class="corps corps-seul"><div style="color: var(--encre-2); font-size: .85rem;">September 9, 2026</div><h1 id="code-nobody-has-read">Code nobody has read</h1>
+<p>In 2026, at the Open Source Summit in Mumbai, Linus Torvalds said this to Dirk Hohndel:</p>
+<blockquote>
+<p>“Let’s be entirely honest. I hardly read code at all anymore. I’m not a programmer, I’m a
+development lead.”</p>
+</blockquote>
+<p>That is not an admission of fatigue, it is a job description. He merges around two hundred
+contributions per two-week window. He reads the descriptions, he understands the intent, he knows
+the people who sign them. His tools come down to two words, git and email, and he has a line for
+it: <em>I work with people, not tools.</em></p>
+<p>He is right, and he can afford it. His trust has an address. When he merges without reading, he is
+not betting on text, he is betting on someone whose judgment he has known for fifteen years, and
+who knows they will have to answer for it if it breaks. Reading the code has been replaced by
+something else that holds: reading people.</p>
+<p>What has occupied me for a year is the position of everyone who does the same without having what
+he has. We merge code whose author is no one.</p>
+<h2 id="the-void">The void</h2>
+<p>In 1985 Peter Naur wrote a short text that has not aged a day, <em>Programming as Theory Building</em>.
+His thesis: what a developer produces is not the code, it is a theory, a living understanding of
+why the system is made that way, which decisions were taken, what was ruled out and why. The code
+is only an impoverished projection of that theory. So is the documentation. What remains in the
+files is the result, never the reasoning that leads to it.</p>
+<p>Naur draws a brutal consequence: when the authors leave, the theory dies. The code survives, but
+the program, in the sense of the system understood with its context, does not. Taking over someone
+else’s code is not reading a text, it is reconstructing a theory that is written nowhere.</p>
+<p>With an AI, the problem changes shape. The theory did exist (the model made choices, ruled out
+options, preferred one structure to another), but nobody kept it. It evaporated at the end of the
+generation. We inherit the result without any head holding the reasoning, and with nobody to ask.
+Some authors talk about a “theoretical void”. The word may be excessive; the experience is exact: we
+review a diff wondering why it is written that way, and there is no place left where the answer
+still exists.</p>
+<h2 id="what-it-does-concretely">What it does, concretely</h2>
+<p>Code review was never just quality control. It is the mechanism by which we learn the system we
+are building. We understand an architecture by reviewing it, we discover the in-house conventions by
+tripping over them, we make a map of the territory by correcting others. Historically, that
+learning channel was free: it came with the work.</p>
+<p>When the machine writes, the channel does not disappear, it reverses. Reviewing still costs,
+even more than before, because the volume goes up, but it gives back much less. We review without
+having thought, so nothing sticks. That is the particular fatigue of 2026, the
+one we hardly dare to mention because we are supposed to have saved time: we end our days
+drained, with the unpleasant feeling of having learned nothing and of not quite knowing what went
+to production.</p>
+<p>On top of that fatigue comes a mechanism documented elsewhere for a long time. Parasuraman and
+Manzey described, in operators facing an automated system that looks reliable, what is called
+complacency: we lower our guard, and we over-accept. Whether that carries over to a model’s code,
+nobody has measured; but after spending the day approving plausible diffs, the idea is hard to
+dismiss. We get a debt of a new kind. Not technical debt: everything is clean. A comprehension
+debt, which shows on no dashboard because it has no symptom as long as nothing breaks.</p>
+<h2 id="the-moment-i-looked-at-my-own-numbers">The moment I looked at my own numbers</h2>
+<p>A few months ago I went through eleven months of production with a fine-tooth comb: commits, lines,
+ticket turnaround times. Every measure was going the right way. Throughput was good, on the order
+of two thousand three hundred lines a day, which is nowhere near what I used to produce.</p>
+<p>What I was looking for in those numbers, I found nowhere. None of these measures sees the only
+risk that really worried me: <strong>correct, clean, tested code that no human has really read.</strong> The
+commits say nothing about it. Neither do the lines. Jira lead times even less: they improve when
+understanding degrades, since nobody slows down to understand anymore.</p>
+<p>The whole modern tooling chain measures machine output. To my knowledge there is no instrument
+whose raw material is human attention.</p>
+<h2 id="why-ownership-rather-than-understanding">Why “ownership” rather than “understanding”</h2>
+<p>I talked about understanding for a long time, and the word is too weak. We understand a diff while
+we read it, and we have forgotten it the next day. Understanding is a passing state that leaves
+nothing behind.</p>
+<p>There is a literature on what makes us feel we own something we did not buy: a project, a piece of
+a system. It describes three paths: having decided something about it, knowing it intimately,
+having invested oneself in it. Three paths, and approving a diff takes none of them. We decided
+nothing, we had no time to know it intimately, and we invested nothing but half an hour of
+attention. Hence the impression, at the end of a day of reviews, of having worked on code that does
+not belong to us, and of being unable to answer if someone asks why it is done that way.</p>
+<p>Taking ownership back is therefore not reviewing more carefully. It is regaining at least one of
+the three paths. That is where I have been searching for a year, and that is where the concrete
+things I ended up building come from: asking the reviewer what this code breaks if it is wrong,
+rather than a box to tick; giving them a way to say they did not understand, visible to the others;
+keeping track of who endorsed what, and of when the code has changed since.</p>
+<p>None of these things gives the code back to anyone. They create a place where a human decision is
+made and kept, which existed nowhere in the chain.</p>
+<h2 id="tests-which-were-our-last-trace-of-intent">Tests, which were our last trace of intent</h2>
+<p>There is one place in a project where intent is written in plain language: the names of test cases. Not the
+body, the sentence: <em>rejects an invoice with no recipient</em>. It is the only part of the repo where
+someone said what the system is supposed to do, in a language everyone speaks.</p>
+<p>When the machine writes the tests too, that last trace becomes in turn text nobody has read. The
+trap is vicious, because a green test suite gives exactly the sense of safety that excuses us from
+reading it. That is why I ended up treating tests differently from the rest of the code: a test is
+read, it is not reviewed (its sentence is enough), and it must be attached to the place in the
+system it claims to describe. If there is nothing at the other end, it is better to say so than to
+count the test as a guarantee.</p>
+<h2 id="what-i-do-not-know">What I do not know</h2>
+<p>I do not know whether what I describe is a transition problem or a fundamental one.</p>
+<p>The opposing argument is solid, and Torvalds embodies it: we never needed everyone to understand
+everything, we built enormous systems on delegated trust, and the Linux kernel runs very well while
+its maintainer barely reads code anymore. Maybe what I call loss of mastery is simply the trade
+changing, and the next generation will find it absurd that anyone wanted to hold in their head what
+a machine produces in three seconds.</p>
+<p>There is still a difference I cannot set aside. Torvalds’s trust rests on people who answer for
+their code, who can explain, whom you can ask why. That address exists. The trust we give a model
+rests on nothing comparable: it will not answer for what it wrote, it will not even remember it,
+and it will produce a plausible explanation on demand, including when it is false. Delegating your
+reading to someone is an organization. Delegating it to a machine that has no memory of its own
+decisions is something else, and I do not think we have the right word for it yet.</p>
+<p>Nor do I have an answer on the most awkward point, the one that decides everything else: will a
+developer, under the pressure of a delivery, accept one extra action in the name of their own
+long-term understanding? Experience says no. Everything optional gets skipped. That is the
+constraint that has steered everything I have built since, and it is the subject of the texts that
+follow.</p>
+</article></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

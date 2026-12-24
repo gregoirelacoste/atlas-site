@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Les panneaux et les modules · Atlas</title><meta name="description" content="Le cadre fixe de l'écran : où vit chaque module, comment en montrer un, l'agrandir ou le zoomer, et ce que font le Terminal, la Base de données, la Conception et l'éditeur."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/manuel/les-panneaux-et-les-modules"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/les-panneaux-et-les-modules"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/panels-and-modules"><meta property="og:title" content="Les panneaux et les modules · Atlas"><meta property="og:description" content="Le cadre fixe de l'écran : où vit chaque module, comment en montrer un, l'agrandir ou le zoomer, et ce que font le Terminal, la Base de données, la Conception et l'éditeur."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/manuel/les-panneaux-et-les-modules"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site">🗺️ Atlas</a><nav><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main" aria-current="page">Manuel</a><a href="/atlas-site/articles" class="large">Écrits</a><a class="langue" href="/atlas-site/en/manual/panels-and-modules" hreflang="en" lang="en" title="Read this page in English">English</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Changer de thème">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="Le manuel"><h2>Le manuel</h2><ol><li><a href="/atlas-site/manuel/prise-en-main">Prise en main</a></li><li><a href="/atlas-site/manuel/lire-une-feature">Lire une feature</a></li><li><a href="/atlas-site/manuel/ce-qui-depend-de-quoi">Ce qui dépend de quoi</a></li><li><a href="/atlas-site/manuel/le-code">Le Code</a></li><li><a href="/atlas-site/manuel/relire-et-endosser">Relire et endosser</a></li><li><a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers et inventaire</a></li><li><a href="/atlas-site/manuel/le-panneau-git">L&#39;onglet Git</a></li><li><a href="/atlas-site/manuel/le-tableau">Le Tableau</a></li><li><a href="/atlas-site/manuel/ticket-fils-et-journal">Ticket, fils et Journal</a></li><li><a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a></li><li><a href="/atlas-site/manuel/les-stacks-et-project-json">Les stacks et project.json</a></li><li><a href="/atlas-site/manuel/brancher-l-ia">Brancher l&#39;IA</a></li><li><a href="/atlas-site/manuel/ce-que-l-ia-lit-et-ecrit">Ce que l&#39;IA lit et écrit</a></li><li><a href="/atlas-site/manuel/quand-atlas-ne-voit-pas">Quand Atlas ne voit pas</a></li><li><a href="/atlas-site/manuel/la-ligne-de-commande">La ligne de commande</a></li><li><a href="/atlas-site/manuel/gitlab-et-github">GitLab et GitHub</a></li><li><a href="/atlas-site/manuel/le-clavier">Le clavier</a></li><li><a href="/atlas-site/manuel/les-decisions-metier">Les décisions métier</a></li><li><a href="/atlas-site/manuel/le-glossaire">Le glossaire</a></li><li><a href="/atlas-site/manuel/la-recette">La recette</a></li><li><a href="/atlas-site/manuel/deposer-une-recette">Déposer une recette</a></li><li><a href="/atlas-site/manuel/les-panneaux-et-les-modules" aria-current="page">Les panneaux et les modules</a></li><li><a href="/atlas-site/manuel/le-suivi-d-un-ticket">Le suivi d&#39;un ticket</a></li></ol></nav><article class="corps"><h1>Les panneaux et les modules</h1><p class="chapo">Le cadre fixe de l&#39;écran : où vit chaque module, comment en montrer un, l&#39;agrandir ou le zoomer, et ce que font le Terminal, la Base de données, la Conception et l&#39;éditeur.</p><p>L’écran d’Atlas est un <strong>cadre fixe</strong>, comme celui d’un IDE. Il a quatre panneaux, et chaque <strong>module</strong> (une
+vue) y a sa place, une fois pour toutes. Tu ne déplaces rien : tu choisis ce que chaque panneau <strong>montre</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Panneau</th>
+<th>Ses modules, un seul montré à la fois</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gauche</strong></td>
+<td>Features, <a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers</a>, Local et Revue</td>
+</tr>
+<tr>
+<td><strong>Centre</strong></td>
+<td>le <a href="/atlas-site/manuel/le-code">Code</a>, toujours</td>
+</tr>
+<tr>
+<td><strong>Droite</strong></td>
+<td><a href="/atlas-site/manuel/le-suivi-d-un-ticket">Résolution</a>, la <a href="/atlas-site/manuel/la-recette">Recette</a>, la Base de données (plus bas) et la <a href="#la-conception">Conception</a></td>
+</tr>
+<tr>
+<td><strong>Bas</strong></td>
+<td><a href="/atlas-site/manuel/le-panneau-git">Git</a> et le <a href="#le-terminal">Terminal</a></td>
+</tr>
+</tbody>
+</table>
+<p>Local montre ce qui n’est pas commité, dans chaque dossier du projet. Revue montre la conversation des merge ou
+pull requests de la <a href="/atlas-site/manuel/le-glossaire#feature">feature</a>. Tableau, IA et Config ne sont pas des modules : ce
+sont des <a href="/atlas-site/manuel/le-glossaire#page">pages</a>, qui prennent tout l’écran.</p>
+<h2 id="les-barres-dicônes">Les barres d’icônes</h2>
+<p>Une barre borde l’écran de chaque côté. À gauche, en haut : Features, Fichiers, Local, Revue ; en bas : Git et
+Terminal. À droite : Résolution, Recette, Base de données, Conception.</p>
+<p>Un clic <strong>montre</strong> le module à sa place. Un clic sur l’icône du module déjà montré replie son panneau. Une icône
+grisée dit pourquoi au survol : Revue, par exemple, est « sans feature » tant que tu n’en as pas ouvert une.</p>
+<p>Au clavier, tape <code>Espace</code>, une flèche pour choisir le panneau, puis <code>1</code>, <code>2</code>, <code>3</code>… dans l’ordre de la barre.
+<code>Espace f</code>, <code>Espace d</code> et <code>Espace t</code> montrent directement Fichiers, Features et le Terminal. La table complète
+est dans <a href="/atlas-site/manuel/le-clavier">Le clavier</a>.</p>
+<h2 id="ce-que-tu-vois-dabord">Ce que tu vois d’abord</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Disposition de départ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Une feature ouverte</strong></td>
+<td>Fichiers › Ce ticket à gauche, le Code au centre, Résolution › Todo à droite, le bas caché</td>
+</tr>
+<tr>
+<td><strong>Sans feature</strong> (<a href="/atlas-site/manuel/le-glossaire#mode-local">mode local</a>)</td>
+<td>Features à gauche, le Code au centre, Git en bas, la droite cachée</td>
+</tr>
+</tbody>
+</table>
+<p>Ces deux dispositions se retiennent <strong>à part</strong> : ranger l’écran pour une feature ne dérange pas celui du mode
+local. Atlas retient les modules montrés, les tailles et les panneaux cachés, sur ta machine et <strong>par
+projet</strong>. Recharger la page les retrouve ; changer de feature les garde. Tes collègues ne les voient pas.</p>
+<h2 id="la-barre-dun-panneau">La barre d’un panneau</h2>
+<p>Chaque panneau a sa barre, sur une ligne. Elle porte le nom du module et la vue choisie (« Fichiers · Ce
+ticket »), puis des pictos.</p>
+<table>
+<thead>
+<tr>
+<th>Ce que tu vois</th>
+<th>Ce que ça fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>un picto allumé</td>
+<td>un état actif : le périmètre de Fichiers, la Lecture ou le côte à côte du Code… Un clic le bascule, le survol donne sa touche</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>la règle du jeu : comment lire cette vue (Fichiers, Git, Base de données)</td>
+</tr>
+<tr>
+<td><code>×</code></td>
+<td>fermer le panneau ; un clic du milieu sur la barre aussi. Le Code n’en a pas</td>
+</tr>
+</tbody>
+</table>
+<p>Le bord coloré repère le panneau <strong>actif</strong>, celui où tu as cliqué en dernier.</p>
+<h2 id="taille-cacher-agrandir">Taille, cacher, agrandir</h2>
+<ul>
+<li><strong>Changer la taille</strong> : glisse la frontière entre deux panneaux. Au clavier, <code>Tab</code> l’atteint et les flèches
+la déplacent.</li>
+<li><strong>Cacher</strong> : <code>×</code>, l’icône du module montré, ou <code>Espace</code>, une flèche, <code>0</code>. Rien ne se perd : le panneau
+revient comme tu l’as laissé.</li>
+<li><strong>Agrandir</strong> : <code>Espace</code> puis deux fois la même flèche donne tout l’écran à un panneau. Le même geste, ou
+<code>Échap</code>, rend les tailles d’avant. Un Code agrandi passe côte à côte et au fichier entier ; restaurer rend
+la vue et les plis que tu avais choisis.</li>
+</ul>
+<p>Quand un panneau agrandi cache le Code, <code>0</code> et les chiffres n’endossent rien : tu ne signes pas un code que tu
+ne vois pas.</p>
+<h2 id="le-zoom-module-par-module">Le zoom, module par module</h2>
+<p><code>Ctrl</code> (ou <code>⌘</code>) et la molette, ou <code>Ctrl</code> et <code>=</code> · <code>-</code> · <code>0</code>, changent la taille du <strong>seul module visé</strong> : celui
+sous le pointeur pour la molette, celui qui a le focus pour le clavier. Chaque module retient sa taille sur
+cette machine ; le Tableau aussi. Ailleurs — la barre du haut, une fenêtre, Config — le geste reste au
+navigateur, qui zoome toute la page.</p>
+<h2 id="parcourir-lire-endosser">Parcourir, lire, endosser</h2>
+<p>Les panneaux travaillent ensemble. Ouvre une feature : la liste est à gauche, le code au centre, le suivi à
+droite.</p>
+<ol>
+<li><strong>Fichiers › Ce ticket</strong> liste les fichiers et les symboles touchés, dans l’ordre de lecture. Chaque ligne à
+relire porte son <a href="/atlas-site/manuel/le-glossaire#rond">rond</a>.</li>
+<li><strong>Le Code</strong>, en Lecture, montre tous ces changements à la suite. La liste suit ton défilement, et un clic
+dans la liste amène le Code au bon endroit.</li>
+<li><strong>Résolution</strong> compte ce qui reste. Une étape du Parcours ou un critère, cliqué, ne garde que ses symboles
+dans la liste et dans le Code ; le <code>✕</code> au-dessus de la liste rend tout.</li>
+</ol>
+<p>Endosse avec <code>0</code>, ou <code>1</code> à <code>4</code> pour noter la <a href="/atlas-site/manuel/le-glossaire#note-de-criticite">criticité</a> : la touche
+vise le <a href="/atlas-site/manuel/le-glossaire#noeud">nœud</a> que tu lis. Pas besoin de cliquer dans le Code avant. Les règles sont dans
+<a href="/atlas-site/manuel/relire-et-endosser">Relire et endosser</a>, la lecture elle-même dans
+<a href="/atlas-site/manuel/lire-une-feature">Lire une feature</a>.</p>
+<p>Fichiers a un second périmètre, <strong>Projet</strong> : l’explorateur de tous les dépôts. Un fichier ouvert de là se
+lit, sans s’endosser s’il ne fait pas partie de la feature.</p>
+<p>La Recette et Résolution partagent la droite : montrer l’une cache l’autre, sans toucher ni à la liste ni au
+Code. Tu peux donc suivre les essais en gardant ta lecture.</p>
+<h2 id="le-terminal">Le terminal</h2>
+<p>Le module <strong>Terminal</strong> vit en bas, à côté de Git : un vrai shell par onglet, comme dans un IDE. Le
+premier s’ouvre à la racine du projet ; dans Fichiers, le clic droit d’un dossier ou d’un repo propose
+<strong>Ouvrir dans le terminal d’Atlas</strong>, qui en ouvre un dans ce dossier. <strong>Ouvrir dans un terminal</strong>, à côté,
+et « Terminal ici » de l’onglet Git ouvrent celui de ton système.</p>
+<p>Sous Linux, chaque onglet porte le nom du dossier où se trouve son shell, et le suit quand tu fais <code>cd</code>.</p>
+<p>Ses raccourcis :</p>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Alt+F12</code></td>
+<td>montrer le terminal et y entrer ⇄ le replier</td>
+</tr>
+<tr>
+<td><code>Ctrl+Maj+T</code> · <code>Ctrl+Maj+Entrée</code></td>
+<td>un onglet de plus (= <code>Espace ↓ n</code>)</td>
+</tr>
+<tr>
+<td><code>Espace t</code></td>
+<td>montrer le terminal, à sa place</td>
+</tr>
+<tr>
+<td><code>Alt+←</code> / <code>Alt+→</code></td>
+<td>dans le terminal : onglet précédent / suivant</td>
+</tr>
+<tr>
+<td><code>Ctrl+F4</code></td>
+<td>dans le terminal : fermer l’onglet</td>
+</tr>
+<tr>
+<td><code>Maj+Échap</code></td>
+<td>dans le terminal : le replier</td>
+</tr>
+<tr>
+<td><code>Ctrl+Espace</code></td>
+<td>dans le terminal : revenir à Atlas, la boîte ouverte (= <code>Espace</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Dans le terminal, <strong>les touches vont au shell</strong> : <code>Échap</code> reste à <code>vim</code>, <code>Espace</code> tape une espace. Seules
+les touches de ce tableau rendent la main à Atlas, avec <code>Ctrl+Maj+C</code> et <code>Ctrl+Maj+V</code> pour copier et coller.</p>
+<p><strong>Les shells durent.</strong> Ils survivent au rechargement de la page, et aussi au redémarrage d’Atlas :
+<code>atlas stop</code>, une mise à jour ou l’arrêt après une heure sans page ne les ferment pas. Ce qu’un shell a
+affiché revient en rouvrant son onglet. Ils s’arrêtent quand tu fermes l’onglet ou quittes le shell
+(<code>exit</code>).</p>
+<p><strong>Ce qui y parle.</strong> Seule une page d’Atlas sur ton poste ouvre un terminal : un jeton tiré au
+démarrage le garde, et sous Linux Atlas vérifie aussi que la connexion vient de ton compte. Le shell
+ne reçoit pas les variables d’Atlas (son port, son projet).</p>
+<p>Le terminal repose sur un composant natif installé avec Atlas, pour Linux, macOS et Windows. S’il
+manque pour ta machine, l’onglet le dit, avec la raison, et le reste d’Atlas tourne sans lui.</p>
+<h2 id="la-base-de-données">La base de données</h2>
+<p>Le module <strong>Base de données</strong> vit à droite, sous l’icône en cylindre. Il montre la base
+PostgreSQL <strong>locale</strong> du projet, en lecture seule :</p>
+<table>
+<thead>
+<tr>
+<th>Vue</th>
+<th>Ce que tu y vois</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tables</strong></td>
+<td>les tables et les vues, par schéma, avec un filtre et le nombre de lignes que la base estime</td>
+</tr>
+<tr>
+<td>une table</td>
+<td><strong>Données</strong> : ses lignes par pages de 100, rangées par la clé primaire ; <strong>Structure</strong> : colonnes, types, défauts, contraintes, index ; <strong>SQL</strong> l’ouvre dans la console</td>
+</tr>
+<tr>
+<td><strong>Console</strong></td>
+<td>une requête, jouée par <code>Ctrl+Entrée</code>, 500 lignes au plus</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Où Atlas trouve la base.</strong> Tu n’as rien à déclarer : il lit les fichiers du projet, jusqu’à trois dossiers
+sous la racine.</p>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Ce qu’il y lit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker-compose.yml</code> (et son <code>override</code>)</td>
+<td>un service dont l’image est postgres (postgis, pgvector), son port publié vers <code>5432</code>, <code>POSTGRES_USER</code>, <code>POSTGRES_PASSWORD</code>, <code>POSTGRES_DB</code></td>
+</tr>
+<tr>
+<td><code>.env</code>, <code>.env.local</code>…</td>
+<td>une URL <code>postgres://…</code>, quelle que soit la variable</td>
+</tr>
+<tr>
+<td><code>.env</code>, <code>.env.local</code>…</td>
+<td>un groupe de même préfixe : <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>, <code>DB_NAME</code> (ou <code>ACME_DB_HOST</code>…)</td>
+</tr>
+</tbody>
+</table>
+<p>Pour ajouter une base, il suffit donc qu’un service du projet la déclare dans son <code>.env</code>. Le menu en tête
+de la vue les liste toutes, avec le fichier d’où chacune vient au survol, puis ↻ les relit. Un <code>.env.example</code>
+n’est pas lu.</p>
+<p><strong>Ce qui la garde.</strong> Seules les bases de ton poste sont lues (<code>localhost</code>, <code>127.0.0.1</code>) : une adresse de
+préproduction ou de production écrite dans un <code>.env</code> est ignorée. Un groupe qui nomme un autre moteur
+(<code>DB_TYPE=mysql</code>, le port <code>3306</code>) aussi. Le mot de passe reste dans Atlas : la page ne le reçoit jamais.
+Chaque requête part dans une transaction en lecture seule, annulée ensuite, limitée à 15 secondes : la
+base refuse elle-même d’écrire, et la console affiche son refus.</p>
+<p><strong>Ce qu’elle coûte.</strong> Rien tant que tu ne l’ouvres pas : son code se charge à la première ouverture, la
+connexion aussi, et elle se ferme seule après 30 secondes sans requête.</p>
+<h2 id="la-conception">La conception</h2>
+<p>Le module <strong>Conception</strong> montre, à droite, les écrans dessinés pour le ticket. Il lit un fichier
+<code>conception.json</code> posé dans un dépôt du ticket ; sans lui, il dit « Rien n’est dessiné pour ce ticket ».</p>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Ce qu’elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>États de l’écran</strong></td>
+<td>un clic ouvre l’écran au centre, à la place du Code. <code>0</code> le valide, comme un nœud</td>
+</tr>
+<tr>
+<td><strong>Décisions sur cet écran</strong></td>
+<td>un clic entoure, dans l’écran, l’endroit que la décision concerne ; « lire » ouvre son texte</td>
+</tr>
+<tr>
+<td><strong>Versions précédentes</strong></td>
+<td>un clic met une ancienne version en face de l’écran ouvert</td>
+</tr>
+</tbody>
+</table>
+<p>Si les écrans viennent d’un Storybook, le bouton <strong>« Lancer le Storybook »</strong> le démarre dans un terminal
+d’Atlas, avec la commande que tu as écrite dans Config. Le format du fichier est dans
+<a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a>.</p>
+<h2 id="ce-que-lécran-montre-dabord">Ce que l’écran montre d’abord</h2>
+<p>Le Tableau, Branches &amp; repos du panneau Git et la liste de Fichiers montrent d’abord leur
+<a href="/atlas-site/manuel/le-glossaire#lecture-gardee">lecture gardée</a> : la dernière que cette machine a reçue pour ce
+projet (et cette feature). La lecture fraîche part en même temps et la remplace dès son arrivée. Le
+Code fait de même pour un fichier déjà ouvert dans la page : son code revient tout de suite, puis la
+lecture fraîche le remplace si elle diffère.</p>
+<table>
+<thead>
+<tr>
+<th>Ce que tu vois</th>
+<th>Ce que ça veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gardé de 14:02</code></td>
+<td>la lecture affichée date de 14:02 ; la fraîche est en route</td>
+</tr>
+<tr>
+<td><code>pas pu actualiser · gardé du 20/10 à 14:02</code></td>
+<td>la lecture fraîche a échoué, ou n’a rien rendu en 30 s ; l’infobulle dit pourquoi</td>
+</tr>
+<tr>
+<td>rien</td>
+<td>ce qui est affiché est à jour</td>
+</tr>
+</tbody>
+</table>
+<p>La carte d’une feature, elle, se lit toujours en direct : elle n’est jamais gardée. Fermer une
+feature, écarter un repo ou basculer une branche efface ce qu’Atlas gardait pour eux. Le tout tient au plus 1,5 million de caractères ; la lecture la plus ancienne sort d’abord.</p>
+<h2 id="retoucher-un-fichier">Retoucher un fichier</h2>
+<p>Atlas édite un fichier <strong>comme un éditeur de texte</strong>, rien de plus : changer une valeur d’un <code>.env</code>, ajouter un commentaire, déplacer des lignes. Ni refactor, ni complétion.</p>
+<p>Dans le <a href="/atlas-site/manuel/le-code">Code</a>, <code>F4</code> (ou <code>Espace ↑ e</code>, ou « éditer ce fichier » dans le menu <code>⋯</code> du Code) ouvre le fichier affiché en édition. Une barre au pied dit <strong>où ça s’écrit</strong> :</p>
+<ul>
+<li>avec une feature, dans le <strong>worktree de sa branche</strong> s’il est sorti, sinon dans le dossier principal s’il porte cette branche ;</li>
+<li>une branche lue sur refs (sortie nulle part) ne s’édite pas : Atlas le dit, et n’écrit jamais ailleurs en silence ;</li>
+<li>sans feature, dans le dossier principal, et la barre le dit en ambre.</li>
+</ul>
+<p>Rien ne part tout seul : <code>Ctrl+S</code> enregistre, <code>Échap</code> quitte (et demande si tu perds une modification). Si le fichier a changé sur le disque depuis que tu l’as ouvert (l’IA, un autre éditeur), l’enregistrement est refusé et rien n’est écrasé. Un fichier binaire ou de plus de 2 Mo ne s’édite pas.</p>
+<p>Ce que la retouche laisse :</p>
+<ul>
+<li>les lignes changées disent <code>retouchée à la main</code> dans la colonne « qui a écrit » du Code tant qu’elles ne sont pas commitées : une retouche humaine, distincte du code pas commité qu’aurait écrit l’IA ; une fois commitée, git dit son auteur ;</li>
+<li>un nœud retouché que tu avais endossé repasse <strong>à revoir</strong> : son contenu a changé, ton endossement ne le couvre plus.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Touche (en édition)</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+S</code></td>
+<td>enregistrer</td>
+</tr>
+<tr>
+<td><code>Échap</code></td>
+<td>quitter l’édition</td>
+</tr>
+<tr>
+<td><code>Ctrl+/</code></td>
+<td>commenter ⇄ décommenter les lignes sélectionnées</td>
+</tr>
+<tr>
+<td><code>Alt+Maj+↑</code> / <code>Alt+Maj+↓</code></td>
+<td>déplacer les lignes d’un cran</td>
+</tr>
+<tr>
+<td><code>Tab</code> / <code>Maj+Tab</code></td>
+<td>indenter / désindenter, avec l’indentation du fichier</td>
+</tr>
+</tbody>
+</table>
+<h3 id="écrire-un-markdown">Écrire un Markdown</h3>
+<p>Un <code>.md</code> en édition montre son <strong>texte</strong> à gauche et son <strong>aperçu</strong> à droite, à jour à chaque frappe ; l’aperçu suit le défilement. Le bouton <strong>Aperçu</strong>, au pied, masque ou remontre la colonne, et Atlas retient ton choix.</p>
+<p><code>Ctrl+V</code> y colle une <strong>image</strong> (capture d’écran ou fichier copié). Elle s’écrit <strong>à côté du Markdown, avec lui, à <code>Ctrl+S</code></strong> : quitter sans enregistrer ne laisse rien sur le disque. Une capture prend le nom du document (<code>guide-image.png</code>), un fichier garde le sien ; si le nom est pris, le suivant libre. 10 Mo au plus par image.</p>
+<h2 id="créer-renommer-déplacer-supprimer">Créer, renommer, déplacer, supprimer</h2>
+<p>Dans <a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers</a>, le clic droit propose d’abord <strong>Nouveau fichier…</strong> et <strong>Nouveau dossier…</strong>, dans le dossier cliqué (ou celui du fichier cliqué). Un nom comme <code>dto/archive.ts</code> crée aussi les dossiers manquants, jamais par-dessus ce qui existe, et toujours dans le checkout que lit la feature (son worktree), jamais en silence dans le dossier principal. Le fichier créé s’ouvre aussitôt en édition ; un dossier créé demande tout de suite son premier fichier, car git ne montre pas un dossier vide.</p>
+<p>Sur un fichier ou un dossier, <strong>Renommer / déplacer…</strong> demande le nouveau chemin dans le dépôt, prérempli : changer le nom renomme, changer le dossier déplace, et les dossiers manquants se créent. Rien ne part par-dessus un fichier qui existe déjà. Le fichier ouvert au Code suit son nouveau chemin, et ses lignes retouchées à la main le restent.</p>
+<p><strong>Supprimer…</strong>, toujours en bas du menu, montre d’abord ce que tu perds : « Tout est commité : git peut le rendre », ou le nombre de fichiers jamais commités ou modifiés que git ne pourra pas rendre. Rien n’est supprimé avant ton clic sur <strong>Supprimer</strong> ; Entrée par mégarde annule. Un fichier en cours d’édition ne se déplace ni ne se supprime : enregistre ou quitte d’abord. Ni l’un ni l’autre ne s’offre sur un repo entier.</p>
+<h2 id="raccourcis">Raccourcis</h2>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Espace</code> + flèche + chiffre</td>
+<td>montrer un module de ce panneau</td>
+</tr>
+<tr>
+<td><code>Espace</code> + deux fois la même flèche</td>
+<td>agrandir ⇄ restaurer</td>
+</tr>
+<tr>
+<td><code>Espace</code> + flèche + <code>0</code></td>
+<td>cacher ⇄ révéler</td>
+</tr>
+<tr>
+<td><code>Espace f</code> · <code>Espace d</code> · <code>Espace t</code></td>
+<td>Fichiers · Features · Terminal</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> + molette</td>
+<td>zoomer le module sous le pointeur</td>
+</tr>
+<tr>
+<td><code>F4</code></td>
+<td>éditer le fichier ouvert</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</h2>
+<ul>
+<li>Il ne te laisse pas déplacer un module ni en ouvrir deux fois le même : chaque vue a sa place.</li>
+<li>Il n’est pas un IDE : on y retouche un fichier comme dans un éditeur de texte, sans refactor ni complétion.</li>
+<li>Il ne donne pas le terminal à ton IA : aucun des outils d’Atlas n’y tape. « Copier », sur une commande, l’écrit
+dans un terminal d’Atlas, mais c’est toi qui presses <code>Entrée</code>. Seul « Lancer le Storybook » exécute, à ton
+clic, la commande que tu as réglée.</li>
+<li>Il n’écrit jamais dans une base : ni ligne, ni migration, ni requête qui modifie. Il ne lit que PostgreSQL, et
+seulement sur ton poste.</li>
+<li>Il ne partage pas ta disposition : elle reste sur ta machine.</li>
+<li>Une lecture gardée ne quitte jamais cette machine, ne passe pas d’un projet à l’autre, et n’est jamais
+présentée comme à jour.</li>
+</ul>
+<h2 id="limites-connues">Limites connues</h2>
+<ul>
+<li>Aucun bouton ne remet la disposition de départ d’un coup : tu montres, caches et retailles panneau par
+panneau.</li>
+<li>Hors de Linux, l’onglet d’un terminal garde le nom du dossier où il s’est ouvert, même après un <code>cd</code>.</li>
+</ul>
+<nav class="suite" aria-label="Page suivante et précédente"><a href="/atlas-site/manuel/deposer-une-recette"><small>← précédent</small>Déposer une recette</a><a class="droite" href="/atlas-site/manuel/le-suivi-d-un-ticket"><small>suivant →</small>Le suivi d&#39;un ticket</a></nav></article><nav class="cote toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ul><li><a href="#les-barres-dicônes">Les barres d’icônes</a></li><li><a href="#ce-que-tu-vois-dabord">Ce que tu vois d’abord</a></li><li><a href="#la-barre-dun-panneau">La barre d’un panneau</a></li><li><a href="#taille-cacher-agrandir">Taille, cacher, agrandir</a></li><li><a href="#le-zoom-module-par-module">Le zoom, module par module</a></li><li><a href="#parcourir-lire-endosser">Parcourir, lire, endosser</a></li><li><a href="#le-terminal">Le terminal</a></li><li><a href="#la-base-de-données">La base de données</a></li><li><a href="#la-conception">La conception</a></li><li><a href="#ce-que-lécran-montre-dabord">Ce que l’écran montre d’abord</a></li><li><a href="#retoucher-un-fichier">Retoucher un fichier</a></li><li><a class="h3" href="#écrire-un-markdown">Écrire un Markdown</a></li><li><a href="#créer-renommer-déplacer-supprimer">Créer, renommer, déplacer, supprimer</a></li><li><a href="#raccourcis">Raccourcis</a></li><li><a href="#ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</a></li><li><a href="#limites-connues">Limites connues</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — relire et valider le code que ton IA écrit.</span><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main">Manuel</a><a href="/atlas-site/articles">Écrits</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

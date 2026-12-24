@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Le Code · Atlas</title><meta name="description" content="Le panneau du centre : le code réel de ta feature, relu dans git, tous ses changements l'un sous l'autre ou un fichier à la fois, avec ses liens, ses fils et ce que tu as déjà relu."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/manuel/le-code"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/le-code"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-code"><meta property="og:title" content="Le Code · Atlas"><meta property="og:description" content="Le panneau du centre : le code réel de ta feature, relu dans git, tous ses changements l'un sous l'autre ou un fichier à la fois, avec ses liens, ses fils et ce que tu as déjà relu."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/manuel/le-code"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site">🗺️ Atlas</a><nav><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main" aria-current="page">Manuel</a><a href="/atlas-site/articles" class="large">Écrits</a><a class="langue" href="/atlas-site/en/manual/the-code" hreflang="en" lang="en" title="Read this page in English">English</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Changer de thème">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="Le manuel"><h2>Le manuel</h2><ol><li><a href="/atlas-site/manuel/prise-en-main">Prise en main</a></li><li><a href="/atlas-site/manuel/lire-une-feature">Lire une feature</a></li><li><a href="/atlas-site/manuel/ce-qui-depend-de-quoi">Ce qui dépend de quoi</a></li><li><a href="/atlas-site/manuel/le-code" aria-current="page">Le Code</a></li><li><a href="/atlas-site/manuel/relire-et-endosser">Relire et endosser</a></li><li><a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers et inventaire</a></li><li><a href="/atlas-site/manuel/le-panneau-git">L&#39;onglet Git</a></li><li><a href="/atlas-site/manuel/le-tableau">Le Tableau</a></li><li><a href="/atlas-site/manuel/ticket-fils-et-journal">Ticket, fils et Journal</a></li><li><a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a></li><li><a href="/atlas-site/manuel/les-stacks-et-project-json">Les stacks et project.json</a></li><li><a href="/atlas-site/manuel/brancher-l-ia">Brancher l&#39;IA</a></li><li><a href="/atlas-site/manuel/ce-que-l-ia-lit-et-ecrit">Ce que l&#39;IA lit et écrit</a></li><li><a href="/atlas-site/manuel/quand-atlas-ne-voit-pas">Quand Atlas ne voit pas</a></li><li><a href="/atlas-site/manuel/la-ligne-de-commande">La ligne de commande</a></li><li><a href="/atlas-site/manuel/gitlab-et-github">GitLab et GitHub</a></li><li><a href="/atlas-site/manuel/le-clavier">Le clavier</a></li><li><a href="/atlas-site/manuel/les-decisions-metier">Les décisions métier</a></li><li><a href="/atlas-site/manuel/le-glossaire">Le glossaire</a></li><li><a href="/atlas-site/manuel/la-recette">La recette</a></li><li><a href="/atlas-site/manuel/deposer-une-recette">Déposer une recette</a></li><li><a href="/atlas-site/manuel/les-panneaux-et-les-modules">Les panneaux et les modules</a></li><li><a href="/atlas-site/manuel/le-suivi-d-un-ticket">Le suivi d&#39;un ticket</a></li></ol></nav><article class="corps"><h1>Le Code</h1><p class="chapo">Le panneau du centre : le code réel de ta feature, relu dans git, tous ses changements l&#39;un sous l&#39;autre ou un fichier à la fois, avec ses liens, ses fils et ce que tu as déjà relu.</p><h2 id="tous-les-changements-à-la-suite">Tous les changements, à la suite</h2>
+<p>Quand tu ouvres une <a href="/atlas-site/manuel/le-glossaire#feature">feature</a> (un ticket et ses branches), le Code montre la <strong>Lecture</strong> : tous les
+<a href="/atlas-site/manuel/le-glossaire#noeud">nœuds</a> à relire, l’un sous l’autre. Un nœud est une méthode, un type ou un fichier touché par le
+<a href="/atlas-site/manuel/le-glossaire#diff">diff</a>, l’écart entre ta branche et sa base. Tu défiles, tu lis, tu endosses, sans rien ouvrir.</p>
+<p>L’ordre est celui d’une exécution. D’abord les <strong><a href="/atlas-site/manuel/le-glossaire#contrat">contrats</a></strong> (ce dont d’autres dépendent), puis une
+entrée, puis chaque appelant avant ce qu’il appelle ; enfin ce qu’aucun appel prouvé ne relie, marqué « sans appel prouvé ». Si tu as
+choisi une étape du <a href="/atlas-site/manuel/le-glossaire#parcours">Parcours</a> ou un critère, la Lecture ne montre que ses nœuds ;
+sinon elle montre « Toute la feature ».</p>
+<table>
+<thead>
+<tr>
+<th>Où</th>
+<th>Ce que tu lis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>en tête</td>
+<td>le nombre de nœuds, les lignes à relire, « 4/27 relus » et une jauge</td>
+</tr>
+<tr>
+<td>en-tête de chaque nœud</td>
+<td>son numéro, son nom, son chemin, ses lignes ajoutées et retirées, « Ouvrir seul », et les boutons <code>1</code> à <code>4</code></td>
+</tr>
+<tr>
+<td>dans le code</td>
+<td>les changements, avec trois lignes autour</td>
+</tr>
+<tr>
+<td>entre deux changements</td>
+<td><code>⋯ 40 lignes inchangées · déplier</code>, ou <code>⋯ 12 lignes d'autres nœuds · déplier</code> : un clic les ouvre</td>
+</tr>
+</tbody>
+</table>
+<p>L’en-tête d’un nœud reste collé en haut pendant que tu lis ce nœud. C’est <strong>lui</strong> que visent <code>0</code>, <code>1</code>-<code>4</code> et <code>?</code>
+(<a href="/atlas-site/manuel/relire-et-endosser">Relire et endosser</a>) ; ses boutons font la même chose à la souris. La ligne choisie dans Fichiers suit
+ton défilement. <code>n</code> passe au changement suivant, d’un nœud à l’autre.</p>
+<p>Les <a href="/atlas-site/manuel/le-glossaire#fil">fils</a>, les conversations ancrées dans le code, s’y lisent et s’y ouvrent comme ailleurs.
+L’édition, le côte à côte et la colonne « qui a écrit » demandent le fichier seul.</p>
+<h3 id="lecture-ou-fichier">Lecture ou Fichier</h3>
+<p>Deux icônes, dans la barre du panneau, choisissent ce que montre le Code :</p>
+<table>
+<thead>
+<tr>
+<th>Vue</th>
+<th>Accord</th>
+<th>Ce qu’elle montre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lecture</strong></td>
+<td><code>Espace ↑ l</code></td>
+<td>tous les changements à la suite</td>
+</tr>
+<tr>
+<td><strong>Fichier</strong></td>
+<td><code>Espace ↑ o</code></td>
+<td>le nœud en cours, seul, avec toutes les options de cette page</td>
+</tr>
+</tbody>
+</table>
+<p>« Ouvrir seul », un onglet, un lien du code ou une recherche mènent aussi au fichier seul. <code>Échap</code> ramène à la Lecture. Dans
+<a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers</a>, cliquer un fichier de la Lecture la fait défiler jusqu’à lui. Sans feature, ou si elle n’a aucun
+changement, il n’y a pas de Lecture : le Code s’ouvre fichier par fichier.</p>
+<p>Les sections suivantes décrivent le fichier seul.</p>
+<h2 id="les-onglets">Les onglets</h2>
+<p>Chaque fichier ouvert seul prend un <strong>onglet</strong>, en haut du Code.</p>
+<table>
+<thead>
+<tr>
+<th>Geste</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clic sur un onglet</td>
+<td>revenir au fichier, là où tu l’avais laissé, avec ses plis</td>
+</tr>
+<tr>
+<td>double-clic</td>
+<td>garder l’onglet ; sinon, c’est un aperçu, que la prochaine ouverture remplace</td>
+</tr>
+<tr>
+<td><code>×</code>, ou clic du milieu</td>
+<td>fermer</td>
+</tr>
+<tr>
+<td>glisser</td>
+<td>changer l’ordre ; <code>Échap</code> annule</td>
+</tr>
+<tr>
+<td>clic droit</td>
+<td><strong>Fractionner à droite</strong>, ou copier le chemin</td>
+</tr>
+<tr>
+<td><code>Ctrl+Tab</code></td>
+<td>revenir à l’onglet visité juste avant ; garde <code>Ctrl</code> pour en choisir un autre dans la liste, <code>Échap</code> annule</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fractionner à droite</strong> donne deux groupes d’onglets côte à côte, jamais plus. Un seul est actif ; un clic dans l’autre le passe devant.</p>
+<p><code>Ctrl+Tab</code> marche quand Atlas est ouvert dans sa propre fenêtre d’application. Dans un onglet ordinaire, le navigateur garde cette touche pour lui.</p>
+<h2 id="len-tête">L’en-tête</h2>
+<p>La ligne des onglets dit aussi, à droite, l’<strong>état</strong> du nœud : <code>modifié +12 −3</code>, <code>codé +4</code> (pas encore commité), <code>non modifié</code> ou
+<code>prévu</code>, puis <code>· à revoir</code> si le code a changé depuis que tu l’as endossé. L’infobulle ajoute <code>relu</code> ou <code>à relire</code>.</p>
+<p>La seconde ligne dit où tu es : le chemin <code>dépôt › dossier › fichier</code>, puis la classe, le nom et la
+<a href="/atlas-site/manuel/le-glossaire#signature">signature</a> (paramètres et retour). Un clic sur un morceau du chemin le montre dans Fichiers › Projet. Viennent ensuite
+les faits connus ; ceux qui n’ont pas la place passent dans le menu <code>⋯</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Ce qu’il dit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>⇄ comparé à master</code></td>
+<td>le diff part d’une autre base que celle du <a href="/atlas-site/manuel/le-glossaire#projet">projet</a></td>
+</tr>
+<tr>
+<td><code>⇄ sur le disque, comparé au dernier commit</code></td>
+<td>tu lis un fichier du disque : le diff est ce qui n’est pas commité</td>
+</tr>
+<tr>
+<td><code>gardé de 14:02</code></td>
+<td>la <a href="/atlas-site/manuel/le-glossaire#lecture-gardee">lecture gardée</a> s’affiche en attendant la fraîche</td>
+</tr>
+<tr>
+<td><code>▶ POST …/orders/create</code></td>
+<td>le point d’entrée, ou l’appel réseau <code>⇄</code></td>
+</tr>
+<tr>
+<td><code>neuf</code></td>
+<td>rien de ce code n’existait avant la feature</td>
+</tr>
+<tr>
+<td><code>Atlas propose 4 — migre la base</code></td>
+<td>la <a href="/atlas-site/manuel/le-glossaire#criticite-proposee">criticité proposée</a> et sa raison</td>
+</tr>
+<tr>
+<td><code>criticité · toi 3 · alice 4</code></td>
+<td>les notes posées en endossant</td>
+</tr>
+<tr>
+<td><code>? pas compris · toi · carol</code></td>
+<td>qui a dit ne pas comprendre ce code</td>
+</tr>
+<tr>
+<td><code>relu aussi · alice</code></td>
+<td>qui d’autre l’a endossé</td>
+</tr>
+<tr>
+<td><code>atteint par 3 tests</code></td>
+<td>un clic déplie les phrases de ces tests</td>
+</tr>
+</tbody>
+</table>
+<p>Le menu <code>⋯</code> range le reste : <code>↑ usages</code>, copier le chemin ou le lien, ouvrir dans l’explorateur du système, montrer dans
+Fichiers › Projet, éditer, exporter en PDF un Markdown, les options d’affichage et la taille du texte (aussi <code>Ctrl</code> + molette).</p>
+<p>Dessous vient ce que l’IA a compris, si elle l’a écrit : <code>Ce que ça faisait :</code>, <code>Ce que ça fait :</code> ou <code>Pourquoi :</code>. Un <code>~</code> prévient que
+le texte est plus ancien que le code. Au pied, tu trouves le dernier commit du fichier et son message.</p>
+<h3 id="létiquette-dun-endpoint">L’étiquette d’un endpoint</h3>
+<p><code>▶ POST …/orders/create · v2</code> décrit une route HTTP que ce code sert ; <code>⇄ PATCH /*/customers/*</code>, un appel vers un autre service. Tout ce
+qui est écrit sans marque est prouvé. Le reste est un <strong><a href="/atlas-site/manuel/le-glossaire#aveu">aveu</a></strong>, un manque dit clairement :</p>
+<ul>
+<li><code>…/</code> : Atlas ne connaît pas le préfixe global des routes ; la clé <code>routePrefix</code> le déclare
+(<a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a>) ;</li>
+<li><code>*</code> : un morceau du chemin est calculé à l’exécution.</li>
+</ul>
+<h2 id="diff-code-et-lecture-dun-document">Diff, Code et Lecture d’un document</h2>
+<p>Une barre, en haut du fichier, choisit comment il se lit :</p>
+<table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Ce que tu vois</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Diff</strong></td>
+<td>les lignes ajoutées, modifiées et retirées</td>
+</tr>
+<tr>
+<td><strong>Code</strong></td>
+<td>la version lue, sans couleur de diff ni ligne retirée</td>
+</tr>
+<tr>
+<td><strong>Lecture</strong></td>
+<td>le document mis en forme, pour un Markdown, une page HTML ou un fichier SQL</td>
+</tr>
+</tbody>
+</table>
+<p><code>Espace ↑ d</code> alterne Diff et Code, et ton choix est retenu. Diff est grisé quand il n’y a rien à comparer. Un <code>.md</code>, un <code>.html</code> ou un
+<code>.sql</code> s’ouvre d’office en Lecture. Les lignes changées et les fils ne s’y voient pas : passe en Diff pour les relire.</p>
+<blockquote>
+<p>⚠️ Deux boutons s’appellent « Lecture ». Celui de la barre du <strong>panneau</strong> met toute la feature à la suite. Celui du <strong>fichier</strong> met un
+document en forme.</p>
+</blockquote>
+<p><strong>Markdown.</strong> Le document s’affiche avec ses titres, ses tableaux et ses images. <code>⋯</code>, puis « exporter en PDF », ouvre l’impression du navigateur : choisis
+« Enregistrer au format PDF ». Le PDF contient le document entier et ses images ; s’il en manque, Atlas dit combien.</p>
+<p><strong>Page HTML.</strong> La page s’affiche telle qu’un navigateur la montre, avec les styles, scripts et images voisins du dépôt. Elle est enfermée : pas de réseau,
+pas d’accès à Atlas, des liens et des formulaires sans effet. Ce qui vient d’Internet n’est pas chargé, et Atlas le compte.</p>
+<p><strong>Migration SQL.</strong> Chaque table créée ou modifiée a sa section : colonnes, types, valeurs nulles, défauts, clés. Une étiquette dit ce qui est ajouté,
+modifié ou supprimé. Contraintes, index, déclencheurs et commentaires se déplient dessous. La bascule <strong>Tableau · JSON</strong> montre les mêmes faits en JSON.</p>
+<p><strong>Image.</strong> Un svg, png, jpg, webp ou gif s’affiche directement, jusqu’à 10 Mo.</p>
+<h2 id="lire-le-diff">Lire le diff</h2>
+<p>Par défaut, le diff est <strong>unifié</strong> : les lignes retirées en rouge au-dessus des ajoutées en vert, les mots qui changent soulignés. Un
+cadre entoure le nœud ouvert : c’est ce que tu endosses.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Accord</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="/atlas-site/manuel/le-glossaire#cote-a-cote">Côte à côte</a></strong></td>
+<td><code>Espace ↑ s</code></td>
+<td>l’avant à gauche, l’après à droite, fichier entier ; un ruban relie chaque changement à sa place en face</td>
+</tr>
+<tr>
+<td><strong>Nouveau seul</strong></td>
+<td><code>Espace ↑ h</code></td>
+<td>le code d’aujourd’hui, sans les lignes retirées ; un trait rouge fin marque leur place</td>
+</tr>
+<tr>
+<td><strong>Qui a écrit</strong></td>
+<td><code>Espace ↑ b</code></td>
+<td>une colonne avec l’auteur et la date de chaque ligne</td>
+</tr>
+<tr>
+<td><strong>Plier</strong></td>
+<td><code>Espace ↑ p</code> ou <code>Ctrl+Alt+P</code></td>
+<td>plier ou déplier tous les blocs</td>
+</tr>
+</tbody>
+</table>
+<p>Quand tu agrandis le panneau du Code à tout l’écran, il passe de lui-même en côte à côte, puis reprend ton choix quand tu le restaures.
+« Nouveau seul » et la vue Code n’ont qu’une colonne : le côte à côte attend que tu en sortes.</p>
+<p>Une fonction s’ouvre dépliée. Le chevron de la marge la plie ; sa première ligne dit alors ce qu’elle cache (<code>⋯ 3 modifiées</code>) et s’il
+reste à relire dedans. Un fichier où Atlas ne lit aucun symbole, une feuille de style par exemple, se lit autour de ses changements.</p>
+<p>Dans la marge, un trait de couleur dit à quel nœud appartient chaque ligne et où en est ta relecture ; il est plus épais pour le nœud
+ouvert. Pas de trait : Atlas ne sait pas à qui est la ligne.</p>
+<p>La colonne « qui a écrit » dit aussi <code>pas encore commité</code>, <code>retouchée à la main</code> (<a href="/atlas-site/manuel/les-panneaux-et-les-modules#retoucher-un-fichier">ta retouche</a>),
+<code>avant l'historique du clone</code> ou <code>pas pu lire</code>.</p>
+<p>Le nom d’une fonction, d’une classe ou d’une constante devient gris à sa déclaration quand il n’est écrit nulle part ailleurs dans le dépôt :
+son infobulle dit « jamais utilisé dans ce dépôt ».</p>
+<h3 id="de-changement-en-changement">De changement en changement</h3>
+<p><code>n</code> amène au changement suivant, <code>Shift+n</code> au précédent. Au bout du fichier, <code>n</code> ouvre le nœud touché suivant. S’il n’y en a plus, ou
+si la vue Code est active, Atlas le dit. Un changement dans un bloc plié est sauté.</p>
+<h3 id="--depuis-ton-endossement-">« ⟲ depuis ton endossement »</h3>
+<p>Sur un nœud <a href="/atlas-site/manuel/le-glossaire#a-revoir">à revoir</a> (son code a changé depuis que tu l’as endossé), un bloc au-dessus du diff montre ce qui a changé
+<strong>depuis ta relecture</strong>. Le diff de la feature reste dessous.</p>
+<table>
+<thead>
+<tr>
+<th>Ce qu’Atlas trouve</th>
+<th>Ce que tu vois</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>le commit que tu avais relu, et des changements depuis</td>
+<td>le diff exact entre les deux</td>
+</tr>
+<tr>
+<td>ce commit, mais ce fichier n’a pas bougé</td>
+<td>il le dit : le changement est ailleurs, dans un gabarit par exemple</td>
+</tr>
+<tr>
+<td>aucun commit (tu avais endossé du code pas commité)</td>
+<td>« pas de point de comparaison » : relis le diff de la feature</td>
+</tr>
+</tbody>
+</table>
+<h3 id="un-fichier-de-test">Un fichier de test</h3>
+<p>Il s’ouvre avec ses titres seuls ; un chevron montre le corps d’un cas. Si tu viens d’un nœud, les cas qui l’atteignent restent à pleine encre.
+Un test désactivé est barré.</p>
+<h2 id="les-liens-et-les-usages">Les liens et les usages</h2>
+<p>Un <a href="/atlas-site/manuel/le-glossaire#lien">lien</a> est un mot sur fond coloré : un appel, un type ou une constante dont Atlas a prouvé la définition. Un clic y va. Un mot
+sans fond n’est pas prouvé ; <code>Ctrl</code> (<code>⌘</code> sur Mac) + clic tente alors sa définition avec le moteur TypeScript, et ne fait rien s’il n’est
+pas sûr. Un clic simple dans le code ne lance jamais une recherche.</p>
+<p>Les <strong><a href="/atlas-site/manuel/le-glossaire#usages">usages</a></strong> répondent à « où ce nom apparaît-il dans ce dépôt ? ». Ouvre-les par <code>Espace s d</code>, par <code>Alt+clic</code> sur un mot, ou par
+<code>⋯</code>, puis <code>↑ usages</code>. C’est une recherche du <strong>texte</strong> : chaque résultat reste à juger, et un appel venu d’un autre service n’y est pas. « Aucune
+occurrence » ne prouve pas que personne ne s’en sert.</p>
+<p>Sélectionne un texte sur une ligne : ses autres <a href="/atlas-site/manuel/le-glossaire#occurrence">occurrences</a> s’allument, et la tête les compte. <code>Échap</code> les éteint.</p>
+<h2 id="chercher-et-ouvrir-un-fichier">Chercher et ouvrir un fichier</h2>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Ce qu’elle cherche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+F</code> (<code>⌘+F</code>)</td>
+<td>un texte dans le fichier ouvert : <code>Entrée</code> suivant, <code>Maj+Entrée</code> précédent</td>
+</tr>
+<tr>
+<td><code>Espace s f</code></td>
+<td>un fichier, par son nom</td>
+</tr>
+<tr>
+<td><code>Espace s g</code> ou <code>Ctrl+Maj+F</code></td>
+<td>un texte dans tous les dépôts, ouvert à la ligne trouvée</td>
+</tr>
+</tbody>
+</table>
+<p><code>Espace s f</code> permet aussi de choisir la <a href="/atlas-site/manuel/le-glossaire#base-de-comparaison">base de comparaison</a>, le point d’où part le diff. Par défaut, c’est la
+<a href="/atlas-site/manuel/le-glossaire#ligne-de-base">ligne de base</a> déclarée du projet ; tu peux prendre une autre branche d’intégration (<code>develop</code>, <code>master</code>, <code>main</code>).
+La tête le dit alors : <code>⇄ comparé à master</code>. Ce choix vaut pour cette ouverture et ne change pas la configuration.</p>
+<p>Ces recherches sont décrites dans <a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers et inventaire</a>.</p>
+<h2 id="revenir-partager">Revenir, partager</h2>
+<p><code>Alt+←</code> rouvre ce que tu lisais avant, <code>Alt+→</code> ce que tu lisais après. Atlas retient 50 vues par feature sur cette machine, même après un rechargement.</p>
+<p>L’adresse du navigateur suit le Code. « copier le lien », dans <code>⋯</code>, donne une adresse qui rouvre la feature sur ce nœud ; chaque fil a la sienne.</p>
+<p>Quel que soit le chemin par lequel tu ouvres un fichier, Fichiers le montre dans sa liste, dossiers dépliés. Si un nœud de la feature lui correspond, tu
+peux l’<a href="/atlas-site/manuel/le-glossaire#endossement">endosser</a> sur place. Sinon, aucune ligne n’est choisie et les touches d’endossement ne font rien.</p>
+<h2 id="éditer-sur-place--f4">Éditer sur place : <code>F4</code></h2>
+<p><code>F4</code> (ou <code>Espace ↑ e</code>, ou « éditer ce fichier » dans <code>⋯</code>) ouvre le fichier entier en édition. Une barre au pied dit <strong>où</strong> tu écris et sur quelle
+branche, puis <code>● pas enregistré</code> ou <code>enregistré</code>. <code>Ctrl+S</code> enregistre, <code>Échap</code> quitte et demande confirmation s’il reste des changements. Si
+tu ouvres un autre fichier entre-temps, ton brouillon t’attend.</p>
+<p>Atlas refuse d’enregistrer si le fichier a changé sur le disque entre-temps, et n’édite ni une image, ni un fichier binaire ou de plus de 2 Mo, ni une branche
+qui n’est sortie dans aucun dossier.</p>
+<p>Un <strong>Markdown</strong> s’édite avec son aperçu à droite, à jour à chaque frappe. <code>Ctrl+V</code> y colle une image : elle s’écrit à côté du document quand
+tu enregistres. Les règles et les touches sont dans <a href="/atlas-site/manuel/les-panneaux-et-les-modules#retoucher-un-fichier">Retoucher un fichier</a>.</p>
+<h2 id="les-fils-ancrés-dans-le-code">Les fils ancrés dans le Code</h2>
+<p>Un fil est ancré sur une ligne ou sur un symbole entier. Celui d’une ligne s’affiche dessous ; celui d’un symbole, en tête du code,
+marqué « ◌ sur le symbole ». Pour en ouvrir un, clique un numéro de ligne, écris, puis <code>Commenter</code>.</p>
+<p>Un fil de l’IA que tu n’as pas lu porte « pas encore ouvert ». Il ne t’empêche pas d’endosser.</p>
+<table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Répondre</code></td>
+<td>ajouter un message</td>
+</tr>
+<tr>
+<td><code>Modifier</code></td>
+<td>changer ton dernier message, s’il n’est pas publié</td>
+</tr>
+<tr>
+<td><code>Résoudre</code> / <code>Rouvrir</code></td>
+<td>la question a une réponse, ou n’en a plus</td>
+</tr>
+<tr>
+<td><code>Ranger</code> / <code>Remettre</code></td>
+<td>le fil ne s’applique plus ; rien n’est effacé</td>
+</tr>
+<tr>
+<td><code>Supprimer</code></td>
+<td>effacer le fil</td>
+</tr>
+<tr>
+<td><code>Copier le lien</code></td>
+<td>une adresse qui ouvre la feature sur ce fil</td>
+</tr>
+<tr>
+<td><code>↗ Publier…</code></td>
+<td>l’envoyer sur la <a href="/atlas-site/manuel/le-glossaire#merge-request">merge request</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>↗ Publier…</code> ne part pas tout de suite. Atlas montre d’abord la merge request visée, tes droits et le nombre de messages, dont ceux de l’IA ;
+tu confirmes ensuite. Un fil venu de l’<a href="/atlas-site/manuel/le-glossaire#hebergeur">hébergeur</a> (GitLab, GitHub) se lit ici, avec un lien <code>↗</code> vers sa conversation.</p>
+<p>« ⚠ à revoir » sur un fil veut dire que le code a changé sous lui. La suite est dans
+<a href="/atlas-site/manuel/ticket-fils-et-journal">Ticket, fils et Journal</a>.</p>
+<h2 id="raccourcis">Raccourcis</h2>
+<p><code>Espace</code> ouvre la boîte des touches ; <code>↑</code> y désigne le module du centre, ici le Code (<a href="/atlas-site/manuel/le-clavier">Le clavier</a>). Si tu l’as déplacé, prends la
+flèche de son panneau.</p>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Espace ↑ l</code> / <code>Espace ↑ o</code></td>
+<td>Lecture / Fichier</td>
+</tr>
+<tr>
+<td><code>Espace ↑ d</code></td>
+<td>Diff ⇄ Code</td>
+</tr>
+<tr>
+<td><code>Espace ↑ s</code></td>
+<td>unifié ⇄ côte à côte</td>
+</tr>
+<tr>
+<td><code>Espace ↑ h</code></td>
+<td>tout le diff ⇄ nouveau seul</td>
+</tr>
+<tr>
+<td><code>Espace ↑ b</code></td>
+<td>montrer ⇄ masquer « qui a écrit »</td>
+</tr>
+<tr>
+<td><code>Espace ↑ p</code> ou <code>Ctrl+Alt+P</code></td>
+<td>tout plier ⇄ déplier</td>
+</tr>
+<tr>
+<td><code>F4</code> ou <code>Espace ↑ e</code></td>
+<td>éditer le fichier</td>
+</tr>
+<tr>
+<td><code>n</code> / <code>Shift+n</code></td>
+<td>changement suivant / précédent</td>
+</tr>
+<tr>
+<td><code>Alt+↑</code> / <code>Alt+↓</code></td>
+<td>faire défiler le Code sans quitter la liste</td>
+</tr>
+<tr>
+<td><code>Alt+←</code> / <code>Alt+→</code></td>
+<td>vue précédente / suivante</td>
+</tr>
+<tr>
+<td><code>Ctrl+Tab</code></td>
+<td>onglet visité juste avant</td>
+</tr>
+<tr>
+<td><code>Ctrl+F</code></td>
+<td>chercher dans le fichier</td>
+</tr>
+<tr>
+<td><code>Espace s d</code> ou <code>Alt+clic</code></td>
+<td>usages d’un nom</td>
+</tr>
+<tr>
+<td><code>Échap</code></td>
+<td>dans l’ordre : éteindre les occurrences, quitter le plein écran ou le côte à côte, revenir à la Lecture ; sans Lecture, fermer le Code</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</h2>
+<ul>
+<li>Il ne remplace pas ton éditeur : ni refactor, ni complétion.</li>
+<li>Il n’exécute aucun test.</li>
+<li>Il ne pose aucun lien sur un nom qu’il n’a pas prouvé.</li>
+<li>Il ne retire pas un message déjà <a href="/atlas-site/manuel/le-glossaire#publier">publié</a> sur une merge request.</li>
+</ul>
+<h2 id="limites-connues">Limites connues</h2>
+<ul>
+<li>Sur un gros bloc réécrit, le diff peut associer deux lignes qui se ressemblent sans que l’une remplace l’autre. Le côte à côte aide à trancher.</li>
+<li>La base de comparaison ne se choisit que dans <code>Espace s f</code>. Un fichier ouvert depuis Fichiers part toujours de la base déclarée.</li>
+<li>Les couleurs qui distinguent types, fonctions et propriétés demandent le moteur TypeScript ; un nom incertain reste sans couleur.</li>
+</ul>
+<nav class="suite" aria-label="Page suivante et précédente"><a href="/atlas-site/manuel/ce-qui-depend-de-quoi"><small>← précédent</small>Ce qui dépend de quoi</a><a class="droite" href="/atlas-site/manuel/relire-et-endosser"><small>suivant →</small>Relire et endosser</a></nav></article><nav class="cote toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ul><li><a href="#tous-les-changements-à-la-suite">Tous les changements, à la suite</a></li><li><a class="h3" href="#lecture-ou-fichier">Lecture ou Fichier</a></li><li><a href="#les-onglets">Les onglets</a></li><li><a href="#len-tête">L’en-tête</a></li><li><a class="h3" href="#létiquette-dun-endpoint">L’étiquette d’un endpoint</a></li><li><a href="#diff-code-et-lecture-dun-document">Diff, Code et Lecture d’un document</a></li><li><a href="#lire-le-diff">Lire le diff</a></li><li><a class="h3" href="#de-changement-en-changement">De changement en changement</a></li><li><a class="h3" href="#--depuis-ton-endossement-">« ⟲ depuis ton endossement »</a></li><li><a class="h3" href="#un-fichier-de-test">Un fichier de test</a></li><li><a href="#les-liens-et-les-usages">Les liens et les usages</a></li><li><a href="#chercher-et-ouvrir-un-fichier">Chercher et ouvrir un fichier</a></li><li><a href="#revenir-partager">Revenir, partager</a></li><li><a href="#éditer-sur-place--f4">Éditer sur place : F4</a></li><li><a href="#les-fils-ancrés-dans-le-code">Les fils ancrés dans le Code</a></li><li><a href="#raccourcis">Raccourcis</a></li><li><a href="#ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</a></li><li><a href="#limites-connues">Limites connues</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — relire et valider le code que ton IA écrit.</span><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main">Manuel</a><a href="/atlas-site/articles">Écrits</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

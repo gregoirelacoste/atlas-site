@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GitLab and GitHub · Atlas</title><meta name="description" content="Connect Atlas to the host of your repos, the service they are pushed to and where your reviews live. Where Atlas finds the host, which token it needs, how to check that it worked, and what differs between the two."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/gitlab-and-github"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/gitlab-and-github"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/gitlab-et-github"><meta property="og:title" content="GitLab and GitHub · Atlas"><meta property="og:description" content="Connect Atlas to the host of your repos, the service they are pushed to and where your reviews live. Where Atlas finds the host, which token it needs, how to check that it worked, and what differs between the two."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/gitlab-and-github"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/gitlab-et-github" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github" aria-current="page">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>GitLab and GitHub</h1><p class="chapo">Connect Atlas to the host of your repos, the service they are pushed to and where your reviews live. Where Atlas finds the host, which token it needs, how to check that it worked, and what differs between the two.</p><p>Atlas reads your code from disk, with git: to draw a <a href="/atlas-site/en/manual/the-glossary#carte">map</a>, it needs nobody. The
+<a href="/atlas-site/en/manual/the-glossary#hebergeur">host</a> is for something else: the conversation of a review, the “In review”
+state of a <a href="/atlas-site/en/manual/the-glossary#feature">feature</a>, publishing a <a href="/atlas-site/en/manual/the-glossary#fil">thread</a>. Without a
+<a href="/atlas-site/en/manual/the-glossary#jeton">token</a>, everything else in Atlas works; those things do not, and the screen says so
+instead of staying empty.</p>
+<h2 id="what-atlas-does-with-the-host">What Atlas does with the host</h2>
+<table>
+<thead>
+<tr>
+<th>what it does</th>
+<th>where you see it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reads the conversation of a review and shows it in the order it happened</td>
+<td>the <a href="/atlas-site/en/manual/the-git-tab">Review</a> tool, in the left panel</td>
+</tr>
+<tr>
+<td>says which features have an open review, who is reviewer, who approved, which labels</td>
+<td>the columns and chips of the <a href="/atlas-site/en/manual/the-board">Board</a></td>
+</tr>
+<tr>
+<td>publishes a thread you wrote in Atlas: a confirmed click, or your AI after your YES, never on its own</td>
+<td><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></td>
+</tr>
+<tr>
+<td>says <strong>who you are</strong> at the host, to tell your messages from other people’s</td>
+<td><a href="/atlas-site/en/manual/the-glossary#revue">Review</a>, which without this could no longer say “your call”</td>
+</tr>
+<tr>
+<td>merges a review, on your confirmed click</td>
+<td><a href="#merging-the-merge-request">below</a></td>
+</tr>
+<tr>
+<td>checks what your token has the <strong>right</strong> to write, before <a href="/atlas-site/en/manual/the-glossary#publier">publishing</a></td>
+<td>the confirmation, before publishing or merging</td>
+</tr>
+</tbody>
+</table>
+<p>Everything else (changed files, the Code, the read-through, Local, branches) comes from git on your disk and
+depends on no token. And the integration state (<code>merged</code>) <strong>always</strong> comes from git, never from the status the
+host displays: the two must be able to contradict each other on screen.</p>
+<h2 id="where-atlas-finds-the-host-the-origin-remote">Where Atlas finds the host: the <code>origin</code> remote</h2>
+<p><strong>There is nothing to declare.</strong> For each <a href="/atlas-site/en/manual/the-glossary#repo-membre">member repo</a> of the
+<a href="/atlas-site/en/manual/the-glossary#chapeau">umbrella</a> (the folder that holds your repos,
+<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>), Atlas reads the URL of the <code>origin</code> remote and derives
+two things: the <strong>host</strong> and the <strong>path of the <a href="/atlas-site/en/manual/the-glossary#projet">project</a></strong>. Both forms work,
+<code>git@host:group/project.git</code> as well as <code>https://host/group/project.git</code>. A
+<a href="/atlas-site/en/manual/the-glossary#repo">repo</a> without <code>origin</code> has no host, and Atlas counts it apart: that is normal for a
+local folder.</p>
+<p>An umbrella can mix both hosting services and several hosts: the token is looked up <strong>per host</strong>, and only goes
+to the host it was found for. Without this, a clone that points elsewhere, dropped into the umbrella, would be
+enough to send a token to a third party.</p>
+<p><strong>The hosting service is inferred from what authenticated this host, never from its domain name.</strong> An
+<a href="/atlas-site/en/manual/the-glossary#instance">instance</a> named <code>gitlab.my-company.com</code> or <code>github.my-company.com</code> proves
+nothing: those are names people choose. The only exception is <code>github.com</code>, which is not a self-hosted instance. Without a
+token, Atlas therefore does not know who it would be talking to, and writes no hosting service name rather than
+guess.</p>
+<h2 id="the-easiest-way-paste-the-token-into-atlas">The easiest way: paste the token into Atlas</h2>
+<p>In ⚙️ Config › Atlas › Host, each host has a field. Paste the token, save, and the line says
+<code>✓ token found · entered in Atlas</code>. Review picks it up without a restart, and so do the other projects open on
+the machine.</p>
+<ul>
+<li><strong>Where it is stored</strong>: <code>~/.config/atlas/jetons.json</code> (or under <code>XDG_CONFIG_HOME</code>), a file apart from the
+registry, that only you can read. The token is <strong>in plain text</strong> there, protected by the file permissions,
+like <code>glab</code>’s. It is never written into a repo or the workspace, and never comes back to the screen: the line
+says <code>entered in Atlas</code>, with a <strong>Remove</strong> button.</li>
+<li><strong>A file open to others is not read</strong>: the screen says so, with the command that closes it (<code>chmod 600 …</code>).</li>
+<li><strong>A token is valid for one host</strong>, across the machine, and only goes to that exact host. Outside
+<code>github.com</code>, the form asks whether it is a GitHub or a GitLab: the name does not prove it.</li>
+<li><strong>It takes precedence over everything else</strong> (the environment, the <code>glab</code> and <code>gh</code> configuration), and the
+line says which one it overrides. Once removed, Atlas falls back to them.</li>
+<li>Atlas does not read the <strong>system keychain</strong>: it would have to run <code>gh</code>, <code>glab</code> or the keychain tool, and it
+runs none of them.</li>
+</ul>
+<h2 id="the-gitlab-token">The GitLab token</h2>
+<p>Two ways, in this order.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">glab</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> auth</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> login</span><span style="color:#6A737D;--shiki-dark:#6A737D">          # the easiest: Atlas READS glab's configuration</span></span></code></pre>
+<p>Atlas <strong>never</strong> runs <code>glab</code>: it reads its file, <code>~/.config/glab-cli/config.yml</code> (or the path set by
+<code>XDG_CONFIG_HOME</code>; and if <code>glab</code> is installed as a snap, the copy from its latest revision). <code>glab auth login</code>
+is what writes the token there.</p>
+<p>Otherwise, the environment:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ATLAS_GITLAB_TOKEN</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">…                        </span><span style="color:#6A737D;--shiki-dark:#6A737D"># or GITLAB_TOKEN, or GLAB_TOKEN</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ATLAS_GITLAB_HOST</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">gitlab.my-company.com     </span><span style="color:#6A737D;--shiki-dark:#6A737D"># a self-hosted instance</span></span></code></pre>
+<p>The environment <strong>takes precedence</strong> over the <code>glab</code> configuration: it is an explicit declaration. Only a token
+entered in Atlas comes before it. But it is scoped: without <code>ATLAS_GITLAB_HOST</code>, an environment token only goes
+to a host that <code>glab</code> already knows.</p>
+<p>For rights: <code>read_api</code> is enough for everything that <strong>reads</strong> (Review, the “In review” column). Publishing a
+thread or merging requires <code>api</code>.</p>
+<h2 id="the-github-token">The GitHub token</h2>
+<blockquote>
+<p>⚠️ <strong><code>gh auth login</code> is not always enough, and this is the trap that costs an hour.</strong> <code>gh</code> stores its token in
+the <strong>system keychain</strong> as soon as it finds one: its file <code>~/.config/gh/hosts.yml</code> then holds only your user
+name, with no token. Atlas does not run <code>gh</code>: it reads that file and sees nothing in it. A successful
+<code>gh auth login</code> then changes nothing at all. Atlas does read the file when the token is written there in plain
+text (continuous integration, a machine without a keychain), but that is not the common case.</p>
+</blockquote>
+<p>The safe way is therefore a token pasted into Atlas, which Atlas’s messages name first, or the environment:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ATLAS_GITHUB_TOKEN</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">…                            </span><span style="color:#6A737D;--shiki-dark:#6A737D"># or GH_TOKEN, or GITHUB_TOKEN</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ATLAS_GITHUB_HOST</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">github.my-company.com         </span><span style="color:#6A737D;--shiki-dark:#6A737D"># GitHub Enterprise</span></span></code></pre>
+<p>A <strong>classic personal token</strong> with the <code>repo</code> scope is what Atlas knows how to judge: it says yes. A
+<strong>fine-grained</strong> token, or an App token, does not state its rights in that form: GitHub then returns an
+<strong>empty</strong> list of rights, which does not prove a read-only token. So Atlas answers <em>I could not check</em>, saying
+what it saw, and lets you try.</p>
+<p>The environment token only goes to <code>github.com</code> or to the host declared by <code>ATLAS_GITHUB_HOST</code>. A GitHub
+Enterprise must therefore be declared, <strong>even if <code>gh</code> already knows it</strong>: otherwise the token that any
+continuous integration runner sets by default would be sent there. Once declared, it also gets the GitHub
+message when no token is found, never <code>glab auth login</code>.</p>
+<h2 id="check-️-config--atlas--host">Check: ⚙️ Config › Atlas › Host</h2>
+<p>This section says where each token comes from, and it is where you paste your own. It shows one line per
+<strong>host</strong>, not per repo: twenty repos on the same GitLab would give twenty identical lines.</p>
+<table>
+<thead>
+<tr>
+<th>what is shown</th>
+<th>what it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>✓ token found</code>, then <code>GitLab</code> or <code>GitHub</code>, then <code>entered in Atlas</code> / <code>via glab’s config</code> / <code>via gh’s config</code> / <code>via the environment</code>, then <code>N repos</code></td>
+<td>the host is reachable, and <strong>where</strong> the token comes from</td>
+</tr>
+<tr>
+<td><code>✗ no token</code> followed by its reason</td>
+<td>the same sentence, word for word, as the one Review will show</td>
+</tr>
+</tbody>
+</table>
+<p>Below the list: the time of the last read of the reviews (<code>review read at 14:02</code>, done in the background every
+5 min, or the failure of the last one), the path of the configuration file read for <code>glab</code> and for <code>gh</code> (or,
+failing that, <em>no <code>gh</code> config found — run <code>gh auth login</code> once, and Atlas will read it</em>), the number of repos
+without an <code>origin</code> remote, and the keychain reminder.</p>
+<blockquote>
+<p>⚠️ <strong>“token found” does not mean “token valid”.</strong> This screen makes no network call, and the token never
+leaves it, neither its value nor a prefix. An expired or revoked token, or one set for another service, is
+therefore shown as found here; Review is what will report the failure, with the host’s code
+(<code>401 Unauthorized</code>), and never “no thread”.</p>
+</blockquote>
+<p>You do not need to restart the daemon after setting a token: as long as Atlas has found none, it looks again on
+each call. A token already found, however, stays in memory until restart, except when a token is entered or
+removed in Atlas, from any project on the machine: the memory then starts from scratch.</p>
+<h2 id="the-right-to-write-in-three-states">The right to write, in three states</h2>
+<p>Publishing a thread and <a href="#merging-the-merge-request">merging a review</a> are the only things Atlas writes at the
+host. The right to do so is <strong>probed</strong> at the host at the moment of the click, never assumed, and it has three
+answers.</p>
+<table>
+<thead>
+<tr>
+<th>verdict</th>
+<th>GitLab side</th>
+<th>GitHub side</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>yes</strong></td>
+<td>the <code>api</code> scope</td>
+<td>the <code>repo</code> scope</td>
+</tr>
+<tr>
+<td><strong>no</strong></td>
+<td>token revoked, no longer active, or read-only (<code>read_api</code> alone)</td>
+<td>rights were read, and none allows writing</td>
+</tr>
+<tr>
+<td><strong>I could not check</strong></td>
+<td>the instance does not state the token’s rights (OAuth token, job token, old instance); or <code>write_repository</code> without <code>api</code></td>
+<td><strong>empty</strong> list of rights (fine-grained, App) or missing; or <code>public_repo</code> alone, which only allows public repos</td>
+</tr>
+</tbody>
+</table>
+<p>The third state <strong>lets you try</strong>: the API will decide, and its refusal is shown as is. What the confirmation
+dialog shows is detailed in <a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>. An <strong>anchored</strong>
+note is proven the same way on both sides: the line must be located in the <a href="/atlas-site/en/manual/the-glossary#diff">diff</a> of
+the review (the version read on GitLab, the comparison of its two commits on GitHub), number and text, on the
+base side for a deleted line; otherwise nothing is sent.</p>
+<h2 id="merging-the-merge-request">Merging the merge request</h2>
+<p>An open review is merged from Atlas, <strong>at the host</strong>: through the <strong>Merge…</strong> button of its block in Review, or
+by right-clicking its branch in the Git tab (<code>Merge MR !12 into develop…</code>). The confirmation reads the review
+again at that moment and shows its title, the repo, <code>source → target</code> and the commit to be merged. It warns you if
+you have unpushed commits, or if a check that is not required has failed.</p>
+<ul>
+<li><strong>On GitHub</strong>, you choose how to merge, among the methods the repo allows: merge commit, squash (a single
+commit) or rebase.</li>
+<li><strong>On GitLab</strong>, there is nothing to choose: the MR settings apply. If the project has a merge queue, the MR may
+be accepted without being merged right away, and Atlas says so.</li>
+</ul>
+<p>Atlas <strong>refuses</strong> upfront, with the reason, a review that is already merged, closed or in draft, a conflict, a
+blocking pipeline or unresolved threads, a missing approval, a protected branch, a read-only token. If a push
+arrives or the target changes in the meantime, nothing is sent: click <strong>↻ Read again</strong>. A merge cannot be undone
+from Atlas. Once it is done, Atlas runs a fetch on the repo.</p>
+<h2 id="who-wrote-what-goes-out">Who wrote what goes out</h2>
+<p>The token is yours: at the host, the whole thread appears <strong>under your name</strong>. But the
+<a href="/atlas-site/en/manual/the-glossary#workspace">workspace</a> is shared, and a thread you publish may carry a colleague’s reply, or
+what their session’s AI put there. A message that is not yours therefore goes out with <strong>its author’s name at the
+top</strong>, in italics, before its text:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>*Bob wrote:*</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>I limit it to a single retry</span></span></code></pre>
+<ul>
+<li>the name is the git name their session picked up when writing, or else their address, never a guessed name; it
+does not say whether they or their session’s AI wrote it, as for your own messages;</li>
+<li>your messages, and those of your session’s AI, go out <strong>as is</strong>;</li>
+<li>a message whose author Atlas does not know (written before sharing, or by a session with no git identity) also
+goes out as is: Atlas does not sign with a name it has not read;</li>
+<li>if your own session does not know itself, nothing is “yours”: every known author is named, yours included.</li>
+</ul>
+<p>The confirmation dialog says it before the click, <strong>message by message</strong>: who wrote it (<em>“you”</em>, <em>“Bob”</em>,
+<em>“AI · Bob”</em>) and how it goes out: <em>“goes under your name”</em>, or <em>“goes with “Bob wrote:” at the top”</em>, with
+<em>“with no mention of the AI”</em> on what the AI drafted. If the screen could not read who you are, it <strong>says so</strong>.</p>
+<h2 id="what-differs-between-the-two">What differs between the two</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>GitLab</th>
+<th>GitHub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the word, and the short reference</td>
+<td><a href="/atlas-site/en/manual/the-glossary#merge-request">merge request</a>, <code>!12</code></td>
+<td>pull request, <code>#12</code></td>
+</tr>
+<tr>
+<td>versions of the diff</td>
+<td>the host numbers them: v1, v2, v3</td>
+<td>it has none: <strong>each commit is shown as a push</strong>, and the tooltip says so</td>
+</tr>
+<tr>
+<td>who remains reviewer</td>
+<td>reviewers stay listed after their review</td>
+<td>the <strong>requested</strong> reviews: you drop off once you have submitted yours</td>
+</tr>
+<tr>
+<td>replying to a general comment</td>
+<td>a real reply, in the thread</td>
+<td>GitHub has no thread on these comments: the message goes out as a separate comment, and Atlas says so instead of suggesting a conversation</td>
+</tr>
+<tr>
+<td>reading a general discussion again</td>
+<td>its replies come back under the thread Atlas published</td>
+<td>each general comment is <strong>its own thread</strong>, at its date: GitHub does not say who replies to whom, so Atlas does not group them. Its own replies, sent separately, do not take a second line in the Journal. The text of a submitted <strong>review</strong> can be read too, with its verdict (<code>review: changes requested</code>)</td>
+</tr>
+<tr>
+<td>merging</td>
+<td>the MR settings apply</td>
+<td>you choose: merge commit, squash or rebase</td>
+</tr>
+<tr>
+<td>a bot</td>
+<td>nothing: GitLab does not say so in what Atlas reads, so its message counts like any other</td>
+<td>GitHub says so: the message is marked <code>bot</code>, can be read, and never counts as unread</td>
+</tr>
+</tbody>
+</table>
+<p>The word comes from the <strong>host of the repo</strong>, never from the name of its domain. When a feature spans both, or
+when a repo’s host could not be read, the screen uses the neutral word, <strong>review</strong>. What the Board does with
+reviewers, labels and approvals is described in <a href="/atlas-site/en/manual/the-board">The Board</a>.</p>
+<h2 id="try-it-on-a-github-repo">Try it on a GitHub repo</h2>
+<p>You can set up a trial umbrella around any repo cloned from GitHub.</p>
+<p>The umbrella is the <strong>parent</strong> folder: it contains the repos, it is not one of them.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">mkdir</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -p</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ~/dev/my-project</span><span style="color:#6A737D;--shiki-dark:#6A737D">                               # the umbrella</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> clone</span><span style="color:#D73A49;--shiki-dark:#F97583"> &lt;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">repo-ur</span><span style="color:#24292E;--shiki-dark:#E1E4E8">l</span><span style="color:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ~/dev/my-project/projet-api</span><span style="color:#6A737D;--shiki-dark:#6A737D">        # the member repo, inside</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ~/dev/my-project/projet-api</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> &amp;&amp; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fetch</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> origin</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> master</span><span style="color:#6A737D;--shiki-dark:#6A737D">  # the base must be there</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ~/dev/my-project</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> &amp;&amp; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> init</span></span></code></pre>
+<p>The output, on an umbrella with a single repo:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>✓ stacks DETECTED in 1 repo(s): fastify, typescript  (declared dependencies)</span></span>
+<span class="line"><span>✓ LEADING numbers: no ticket token in 4 branch(es) — workspace tickets are numbered 1-…, 2-… (`formeDuNumero: "entete"`, editable in project.json)</span></span>
+<span class="line"><span>✓ base line: `master` — detected in 1 repo(s) (`base` in project.json, editable in project.json)</span></span>
+<span class="line"><span>✓ ~/dev/my-project/.atlas-workspace created (project.json + features/ + .gitignore + ESPACES.md)</span></span></code></pre>
+<p>Three things were decided there:</p>
+<ul>
+<li><strong>the <a href="/atlas-site/en/manual/the-glossary#ligne-de-base">base line</a></strong> is <code>master</code>, not <code>develop</code>: it is GitHub’s default, and
+without this detection the diff would start from nowhere. The setting is detailed in
+<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>;</li>
+<li><strong>each <a href="/atlas-site/en/manual/the-glossary#branche">branch</a> is a feature</strong>, named after its last segment (<code>feat/login-bug</code> →
+<code>login-bug</code>), since no branch carries a ticket token;</li>
+<li>the <strong>stacks</strong> are proven by the declared dependencies, including those of the sub-packages of a repo with
+workspaces, since the root <code>package.json</code> does not always list them.</li>
+</ul>
+<p>Set the token and open the map:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ATLAS_GITHUB_TOKEN</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">…</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ~/dev/my-project</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> &amp;&amp; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span></span></code></pre>
+<p>Check in ⚙️ Config › Atlas that the host shows as <code>✓ token found · GitHub</code>, then choose the feature on the
+<a href="/atlas-site/en/manual/the-board">Board</a> and open the <strong>Review</strong> tool in the left panel: the conversation of this branch’s pull
+request shows there.</p>
+<h2 id="pr-stacks-and-land">PR stacks and land</h2>
+<p>A <strong>PR stack</strong> targets the branch of another ticket. The host only retargets it if that branch is deleted at
+merge: Atlas flags the review to be <strong>retargeted</strong> and shows <code>gh pr edit</code> or <code>glab mr update</code>. The
+<strong><a href="/atlas-site/en/manual/the-glossary#land">land</a></strong> of an epic (all its PRs merged together, to see the result) is simulated,
+never pushed; its conflicts are listed in the epic’s sheet, on the Board.</p>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>It runs neither <code>glab</code> nor <code>gh</code>.</strong> It reads their configuration file, and nothing else. That is why a token
+stored in the system keychain is invisible to it.</li>
+<li><strong>It does not create a review, give an approval, resolve a thread, or set a label or a reviewer.</strong> You
+do all of that at the host itself; the link is at the top of each block of Review. Two exceptions:
+publishing a thread (your confirmed click, or your AI session after a YES for each publication,
+<a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>) and <a href="#merging-the-merge-request">merging a
+review</a>, on your confirmed click only.</li>
+<li><strong>It never deletes a published note</strong>: it cannot, and that is deliberate.</li>
+<li><strong>It never shows your token</strong>: the screen only says <em>found or not</em>, and <em>from where</em>.</li>
+<li><strong>It only sends an environment token to a recognized host</strong>: <code>github.com</code>, a host declared by
+<code>ATLAS_GITHUB_HOST</code> or <code>ATLAS_GITLAB_HOST</code>, or a host already configured in <code>glab</code>. Never anywhere else,
+whatever remote is found in the umbrella.</li>
+<li><strong>It does not query the host to draw a map</strong>: the conversation is only read when you open Review, the Journal
+or History.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>Publishing has only been used for real with GitLab</strong>: threads went there, anchored and as general
+discussions. Never with GitHub: it would write there in public, to real people, with no way back.</li>
+<li><strong>A general discussion can be read, but is never placed on a node</strong>: sent from Atlas, it comes back under its
+thread (Code, Journal), even a filed-away one; opened at the host, it is read in the Journal and in Review. It
+counts neither among <strong>unresolved</strong> nor among open ones, not even a GitLab general discussion opened as a
+thread, which is resolved over there: Atlas does not read that difference yet. A comment on a whole file reads
+<code>on the file</code>, without being placed on its node.</li>
+<li><strong>A message edited at the host after publication comes back separately</strong>: Atlas recognizes its text as it was
+sent, not a revised version.</li>
+<li><strong>The conversation of a pull request has never received a reply from a real server.</strong> It goes through a path
+distinct from GitLab’s, the only one that carries a thread’s “resolved” state. On failure, the repo block shows
+the host’s message, never “no thread”.</li>
+<li><strong>A pull request coming from a fork is not found.</strong> Atlas looks for the review by the branch of the repo
+itself; a branch from elsewhere has another owner, and guessing it would be a gamble. The screen then says
+there is no pull request for this branch: accurate from this repo’s point of view, incomplete from yours.</li>
+<li><strong>GitHub Enterprise has never been reached.</strong> Its API lives at a different address from <code>github.com</code>’s; the
+path is written, it has never received a reply.</li>
+<li><strong>Reading is capped.</strong> Beyond about a hundred threads or commits on one review, the rest is not read. On
+GitHub, Review says so (<code>plafond de lecture atteint</code>, shown in French); on GitLab, it does not say so yet.</li>
+<li><strong>A found token is not verified on the configuration screen.</strong> The first network call is that of Review or of
+the background read (when the instance starts): the failure appears in Review and on the Board’s review clock.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/the-command-line"><small>← previous</small>The command line</a><a class="droite" href="/atlas-site/en/manual/the-keyboard"><small>next →</small>The keyboard</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-atlas-does-with-the-host">What Atlas does with the host</a></li><li><a href="#where-atlas-finds-the-host-the-origin-remote">Where Atlas finds the host: the origin remote</a></li><li><a href="#the-easiest-way-paste-the-token-into-atlas">The easiest way: paste the token into Atlas</a></li><li><a href="#the-gitlab-token">The GitLab token</a></li><li><a href="#the-github-token">The GitHub token</a></li><li><a href="#check-️-config--atlas--host">Check: ⚙️ Config › Atlas › Host</a></li><li><a href="#the-right-to-write-in-three-states">The right to write, in three states</a></li><li><a href="#merging-the-merge-request">Merging the merge request</a></li><li><a href="#who-wrote-what-goes-out">Who wrote what goes out</a></li><li><a href="#what-differs-between-the-two">What differs between the two</a></li><li><a href="#try-it-on-a-github-repo">Try it on a GitHub repo</a></li><li><a href="#pr-stacks-and-land">PR stacks and land</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

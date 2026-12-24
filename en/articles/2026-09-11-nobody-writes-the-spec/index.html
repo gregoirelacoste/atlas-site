@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nobody writes the spec · Atlas</title><meta name="description" content="Linking the ticket, the acceptance criteria, the tests, and the code: thirty years of research say it pays. My own numbers say I do not do it. What I found while looking for why."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-09-11-nobody-writes-the-spec"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-09-11-nobody-writes-the-spec"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/articles/2026-09-11-personne-necrit-la-spec"><meta property="og:title" content="Nobody writes the spec · Atlas"><meta property="og:description" content="Linking the ticket, the acceptance criteria, the tests, and the code: thirty years of research say it pays. My own numbers say I do not do it. What I found while looking for why."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-09-11-nobody-writes-the-spec"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles" aria-current="page" class="large">Writing</a><a class="langue" href="/atlas-site/articles/2026-09-11-personne-necrit-la-spec" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class><article class="corps corps-seul"><div style="color: var(--encre-2); font-size: .85rem;">September 11, 2026</div><h1 id="nobody-writes-the-spec">Nobody writes the spec</h1>
+<p>An investigation always ends the same way. We look for why a process does not give the same result
+twice, we find the root cause, we ship the fix on three repos, we open two merge requests. And then,
+nothing. On September 10, the question was put in these terms:</p>
+<blockquote>
+<p>“I’d like to think about setting up (written) ticket management in Atlas. The goal, when we
+investigate with the AI. […] Where can we store these findings?? Same for the acceptance
+criteria, same for the definition of the base ticket, its changes over time…”</p>
+</blockquote>
+<p>The honest answer, that day, was: nowhere. The reasoning existed in a conversation, the fix existed
+in three repos, and there was no place where the two met.</p>
+<h2 id="what-the-chain-promises">What the chain promises</h2>
+<p>The idea of linking intent to code is nothing new, and it is better supported than most things we
+believe in development.</p>
+<p>The study that matters is by Patrick Mäder and Alexander Egyed, published in 2012 and extended in a
+journal in 2015. Developers of varied experience, two third-party projects they did not know (a
+planning tool, a medical application), and real maintenance tasks replayed identically. Half the
+subjects had the links between requirements and code, the other half did not. Those who had them
+worked 21% faster and produced 60% more correct solutions. Not an opinion poll, not vendor
+telemetry: a controlled experiment, on people doing the work.</p>
+<p>A second study, in 2016, on twenty-four open-source projects, linked the <em>completeness</em> of this
+traceability to the defect rate. And in the fields where you are not allowed to be wrong (embedded
+aircraft software, medical devices) the chain is a condition of certification: each requirement must
+trace to the code and the tests, and each line of code must be justified by a requirement.</p>
+<p>One detail remains. As early as 1994, the founding paper by Orlena Gotel and Anthony Finkelstein
+explained why no all-encompassing solution would ever arrive, and observed that most of the problems
+came from upstream, from what happens before the spec is written. Thirty years later, a study on
+barriers in practice (55 practitioners surveyed, 14 interviews) still finds the same thing:
+unanimous agreement on the value, and almost nobody who traces.</p>
+<h2 id="my-numbers">My numbers</h2>
+<p>Atlas is built using itself, which has the drawback of leaving me nobody
+else to blame.</p>
+<p>The ticket that makes the spec a file of the project, versioned next to the code, is dated July 8.
+It is still open. On September 10, I counted on my real working repo: 72 declared features, 20 with a
+written spec. In two months, the file that carries the specs was modified twice. Over the same
+period, the one that carries the discussion threads, where the AI and I answer each other as the
+code goes: thirty times.</p>
+<p>The chain is not useless; it just does not get written. And the reason comes
+down to an asymmetry: the one who pays for the link is not the one who benefits. I write the spec
+now, someone may read it in six months, and that someone may not exist. Work whose benefit is
+deferred and externalized does not survive any busy week. That is also the diagnosis of a 2025
+proposal on traceability links, which seeks to make them useful to the person who sets them, at the
+moment they set them; otherwise they are not set at all.</p>
+<h2 id="what-changes-when-the-human-no-longer-codes">What changes when the human no longer codes</h2>
+<p>No new discipline fixed this asymmetry. It moved on its own, the day the beneficiary changed places.</p>
+<p>When I wrote the code, I knew what this diff was supposed to do: I had just decided it. The chain was
+no use to me, it was for the auditor. When the AI writes and I approve, I am the auditor. The ticket,
+the criteria, the tests attached to the piece of code I am looking at then stop being a proof for
+later: they become the only thing that tells me what this line was supposed to accomplish. The cost
+has not moved; the benefit has changed owners, and it has become immediate.</p>
+<p>There is a second reader, and it is the one we forget. The AI that reviews behind me reads the same
+chain. The question was put to me exactly like this, on September 9:</p>
+<blockquote>
+<p>“will the presence of a test on a node be visible to the AI during review […]? it is at node level
+that we can see that, right? eventually the idea is to let the AI read that and exploit it in case
+of absence or otherwise.”</p>
+</blockquote>
+<p>That is where the chain stops being documentation and becomes working data. A piece of code that a
+human judged critical and that no test reaches: here is a fact that neither the human alone nor the
+machine alone holds, and that can only be computed by combining two links.</p>
+<p>2026 has in fact rediscovered the subject under the name of <em>spec-driven development</em>, with tools
+that posit that <em>“Specifications don’t serve code—code serves specifications.”</em>
+(<a href="https://github.com/github/spec-kit/blob/main/spec-driven.md">Spec Kit</a>).
+The instinct is good, the center of gravity is wrong: we end up with a sea of documents to maintain,
+and a waterfall reinvented. The theoretical work of January 2026 on the subject usefully
+distinguishes three degrees: spec first, spec as anchor, spec as source. I only believe in
+the second.</p>
+<h2 id="what-is-derived-what-is-declared">What is derived, what is declared</h2>
+<p>This is the distinction that decides everything, and it is made link by link, not for the whole
+chain at once.</p>
+<p>Between the ticket and the branches, the commits, the merge requests: nothing to write, it can all be
+read from the repo. Between a test and the code it exercises: nothing to write either, the body of the
+test calls a method, and the type of the receiver says which one. Between an acceptance criterion and
+the code that fulfills it: the proof is built, while the text of the criterion is written by hand.
+There remain two things no machine will ever derive: what we wanted, and what we understood.</p>
+<p>Hence the rule: <strong>a link declared by hand dies, a derived link survives</strong>. And its corollary, which is
+the real decision of September 10: for the two links that have to be declared, we write where people
+already write. What we understood from an investigation went into a discussion thread attached to the
+feature, where the hypothesis, its confirmation, and the fix stack up as dated messages, never
+rewritten, rather than into a section of a document nobody reopens. The screen puts the thread under
+the criteria. The spec file does not move.</p>
+<p>It is a counterintuitive choice and it has a precise reason. If the AI had been allowed to write a
+section in the spec file, nobody would have known anymore which line was the expectation and which
+line was a hypothesis in progress. Two owners for one rule, and the screen ends up contradicting
+itself on its own: I already paid for that once, on a status that two places computed differently.</p>
+<h2 id="what-i-ruled-out-and-what-i-got-wrong">What I ruled out, and what I got wrong</h2>
+<p>Ruled out: a central ticket folder, because a ticket lives in its feature’s space and not in a
+parallel binder. A “status” field in the spec, because it is derived from the state of the branches
+and a status written by hand is a false status. And any synchronization with the project management
+tool, stated that same day without ambiguity: “<em>I don’t want to integrate Jira into Atlas, the
+automation happens elsewhere</em>”.</p>
+<p>Got wrong, in the same batch: I named the flag that opens a feature thread with the same word as the
+feature’s identifier. The call would have overwritten the identifier at every write. A test caught
+it before I did: it had started posting garbage. In the same review: the state shown at the
+top of the panel was that of the previous feature for a fraction of a second, and a parameter left
+optional made a summary that had simply not looked say “nothing recorded”. Three different ways of
+asserting something you do not know.</p>
+<p>And an error of method, the day before, on tests: I was about to set aside mock data files by default
+based on their name, when the decision belongs to structure. Counting them, I found a production
+service that imported three: setting them aside by name would have hidden fake data served to real
+users.</p>
+<h2 id="the-grain">The grain</h2>
+<p>The most useful lesson of the month is less about the principle than about the scale at which it is
+applied. Linking one document to another is useless. The chain only pays off at the grain of the
+piece of code you are looking at.</p>
+<p>The grain of a test, then, is the sentence, placed under the method its body calls. The numbers
+require it: about eight cases per test file over three thousand three hundred measured, which makes
+two to five sentences under a method (readable), whereas attaching the whole file under each of the
+eight methods it exercises would have repeated it seven times to say nothing. The original request
+fit in one line: “<em>we don’t want to review the code, we don’t want to treat it as outside the diff,
+we just want to know what it does</em>”.</p>
+<p>And at that grain, what the chain mostly reports is absences. Over 58 features and 5,209 pieces of modified
+code, only 215 (4%) are reached by a test. Which calls for a discipline you never impose on yourself
+in a dashboard: <strong>“no test resolved” is not “untested”</strong>. There are three states, not two, and the
+third is “I could not look”. Seven disabled tests linger in the repo I analyze, and a disabled test
+looks exactly like a guarantee.</p>
+<p>The raw fact is only worth what it triggers. A piece of code that someone rated critical and to which
+no test leads now rises to the top of the automated review. It is the only combination in the batch that
+produces something neither of the two links contained.</p>
+<h2 id="what-i-do-not-know-yet">What I do not know yet</h2>
+<p>Whether one thread per feature holds up in use, or whether a two-track investigation calls for two.
+Whether the starting hypothesis should open by default: is a hypothesis anchored nowhere still a
+hypothesis? Whether the place of what was understood is really below the criteria or above. And, on
+the machine side: will serving “no test resolved” on 96% of pieces of code push the AI to repeat it
+until it no longer means anything? That will be measured over three reviews, not by thinking about
+it.</p>
+<p>Above all, I am missing the measurement that matters, and I do not have it: I have no proof that this chain
+changes what the AI finds. I have the literature, which speaks of humans and of before 2026, and I
+have two months of use. The day the spec file is modified as often as the discussion thread, I will
+know something has taken hold.</p>
+</article></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

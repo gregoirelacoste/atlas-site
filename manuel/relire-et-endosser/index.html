@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relire et endosser · Atlas</title><meta name="description" content="Le geste que tu répètes toute la journée : dire, symbole par symbole, « j'ai relu ça » et, quand ça compte, à quel point ça casse si c'est faux."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/manuel/relire-et-endosser"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/relire-et-endosser"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/reviewing-and-endorsing"><meta property="og:title" content="Relire et endosser · Atlas"><meta property="og:description" content="Le geste que tu répètes toute la journée : dire, symbole par symbole, « j'ai relu ça » et, quand ça compte, à quel point ça casse si c'est faux."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/manuel/relire-et-endosser"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site">🗺️ Atlas</a><nav><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main" aria-current="page">Manuel</a><a href="/atlas-site/articles" class="large">Écrits</a><a class="langue" href="/atlas-site/en/manual/reviewing-and-endorsing" hreflang="en" lang="en" title="Read this page in English">English</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Changer de thème">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="Le manuel"><h2>Le manuel</h2><ol><li><a href="/atlas-site/manuel/prise-en-main">Prise en main</a></li><li><a href="/atlas-site/manuel/lire-une-feature">Lire une feature</a></li><li><a href="/atlas-site/manuel/ce-qui-depend-de-quoi">Ce qui dépend de quoi</a></li><li><a href="/atlas-site/manuel/le-code">Le Code</a></li><li><a href="/atlas-site/manuel/relire-et-endosser" aria-current="page">Relire et endosser</a></li><li><a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers et inventaire</a></li><li><a href="/atlas-site/manuel/le-panneau-git">L&#39;onglet Git</a></li><li><a href="/atlas-site/manuel/le-tableau">Le Tableau</a></li><li><a href="/atlas-site/manuel/ticket-fils-et-journal">Ticket, fils et Journal</a></li><li><a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a></li><li><a href="/atlas-site/manuel/les-stacks-et-project-json">Les stacks et project.json</a></li><li><a href="/atlas-site/manuel/brancher-l-ia">Brancher l&#39;IA</a></li><li><a href="/atlas-site/manuel/ce-que-l-ia-lit-et-ecrit">Ce que l&#39;IA lit et écrit</a></li><li><a href="/atlas-site/manuel/quand-atlas-ne-voit-pas">Quand Atlas ne voit pas</a></li><li><a href="/atlas-site/manuel/la-ligne-de-commande">La ligne de commande</a></li><li><a href="/atlas-site/manuel/gitlab-et-github">GitLab et GitHub</a></li><li><a href="/atlas-site/manuel/le-clavier">Le clavier</a></li><li><a href="/atlas-site/manuel/les-decisions-metier">Les décisions métier</a></li><li><a href="/atlas-site/manuel/le-glossaire">Le glossaire</a></li><li><a href="/atlas-site/manuel/la-recette">La recette</a></li><li><a href="/atlas-site/manuel/deposer-une-recette">Déposer une recette</a></li><li><a href="/atlas-site/manuel/les-panneaux-et-les-modules">Les panneaux et les modules</a></li><li><a href="/atlas-site/manuel/le-suivi-d-un-ticket">Le suivi d&#39;un ticket</a></li></ol></nav><article class="corps"><h1>Relire et endosser</h1><p class="chapo">Le geste que tu répètes toute la journée : dire, symbole par symbole, « j&#39;ai relu ça » et, quand ça compte, à quel point ça casse si c&#39;est faux.</p><p>Tu n’approuves pas une <a href="/atlas-site/manuel/le-glossaire#feature">feature</a> (un ticket et ses branches) d’un seul bloc. Tu avances <strong>par symbole</strong> : une
+méthode, un type, un fichier de <a href="/atlas-site/manuel/le-glossaire#contrat">contrat</a>, c’est-à-dire du code dont d’autres dépendent. Atlas appelle chacun de ces éléments
+un <a href="/atlas-site/manuel/le-glossaire#noeud">nœud</a>.</p>
+<p>Dire « j’ai relu » pose un <strong><a href="/atlas-site/manuel/le-glossaire#endossement">endossement</a></strong> : ta signature sur ce code, à cet instant. Elle est à toi, elle se retire, et
+elle devient « à revoir » si le code change ensuite.</p>
+<h2 id="comment-ça-se-passe">Comment ça se passe</h2>
+<ol>
+<li>Ouvre la feature. Le <a href="/atlas-site/manuel/le-code">Code</a> montre ses changements à la suite, et Fichiers › Ce ticket en donne la liste.</li>
+<li>Lis un nœud. Celui que tu vises est celui dont l’en-tête est collé en haut du Code ; sa ligne est choisie dans la liste.</li>
+<li>Appuie sur <code>0</code>, ou sur un chiffre de <code>1</code> à <code>4</code>. Le rond de la ligne se remplit.</li>
+<li>Passe au suivant : <code>↓</code> dans la liste, ou continue de défiler dans le Code.</li>
+</ol>
+<p>Après <code>0</code> ou un chiffre, <strong>le clavier revient à la liste de Fichiers</strong>, même si tu avais cliqué dans le Code. <code>↓</code> passe donc tout de suite
+au nœud suivant. <code>?</code> ne déplace pas le clavier.</p>
+<p>Ces touches partent directement, sans préfixe. Elles demandent que le Code soit visible : on n’endosse pas ce qu’on ne voit pas. Dans la
+Lecture à la suite, les boutons <code>1</code> à <code>4</code> de chaque en-tête font la même chose à la souris.</p>
+<h2 id="le-rond--deux-informations-séparées">Le rond : deux informations séparées</h2>
+<p>Le <strong><a href="/atlas-site/manuel/le-glossaire#rond">rond</a></strong> est la marque à gauche d’une ligne. Sa <strong>couleur</strong> parle de git ; son <strong>remplissage</strong> parle de toi. Du code
+commité n’est pas pour autant du code relu.</p>
+<table>
+<thead>
+<tr>
+<th>Rond</th>
+<th>Côté git</th>
+<th>Côté toi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vert plein</td>
+<td>commité</td>
+<td>endossé</td>
+</tr>
+<tr>
+<td>vert creux</td>
+<td>commité</td>
+<td>pas encore relu</td>
+</tr>
+<tr>
+<td>gris plein</td>
+<td>codé, pas encore commité</td>
+<td>endossé</td>
+</tr>
+<tr>
+<td>gris creux</td>
+<td>codé, pas encore commité</td>
+<td>pas encore relu</td>
+</tr>
+<tr>
+<td>creux cerclé d’ambre</td>
+<td>commité ou codé</td>
+<td>endossé, <strong>puis</strong> le code a changé : « <a href="/atlas-site/manuel/le-glossaire#a-revoir">à revoir</a> »</td>
+</tr>
+<tr>
+<td>pas de rond</td>
+<td>—</td>
+<td>rien à endosser ici</td>
+</tr>
+</tbody>
+</table>
+<p>Le rond ne se clique pas : un clic choisit la ligne, une touche endosse.</p>
+<h3 id="où-tu-vois-des-ronds">Où tu vois des ronds</h3>
+<table>
+<thead>
+<tr>
+<th>Endroit</th>
+<th>Ce que dit le rond</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fichiers › Ce ticket</strong></td>
+<td>l’état de chaque symbole ; sur un fichier, un dossier ou un dépôt, plein quand <strong>tout</strong> est endossé dessous</td>
+</tr>
+<tr>
+<td><strong>Fichiers › Projet</strong></td>
+<td>creux, rempli en partie avec un pourcentage, ou plein ; cerclé d’ambre si quelque chose est à revoir. Rien sur ce que la feature ne touche pas</td>
+</tr>
+<tr>
+<td><strong><a href="/atlas-site/manuel/le-glossaire#parcours">Parcours</a></strong> (l’ordre de lecture)</td>
+<td>où en est chaque étape, avec son compte</td>
+</tr>
+<tr>
+<td><strong>Conception</strong></td>
+<td>où en est la relecture du code de chaque décision</td>
+</tr>
+<tr>
+<td><strong>Features</strong></td>
+<td>creux : pas commencée ; à moitié : en cours ; plein : tout est endossé et rien n’a bougé ; en tirets : pas pu lire</td>
+</tr>
+</tbody>
+</table>
+<p>La Lecture du Code n’a pas de rond : l’en-tête d’un nœud garde allumé le chiffre que tu as posé, et dit « à revoir ».</p>
+<p>Un dossier qui ne contient rien à endosser n’a pas de rond, plutôt qu’un rond plein qui laisserait croire que tu l’as relu.</p>
+<h2 id="endosser--0">Endosser : <code>0</code></h2>
+<p><code>0</code> endosse le nœud choisi, sans le noter. Le rond se remplit, le nom devient plus discret, et ses lignes sortent du compte de ce qui reste.
+Son infobulle dit « relu, non jugé — 1 à 4 pour noter la criticité ».</p>
+<p><code>0</code> à nouveau retire l’endossement. Sur un « à revoir », il endosse la nouvelle version au lieu de retirer l’ancienne.</p>
+<p>L’endossement est attaché à l’<strong>identité</strong> du symbole : son dépôt, son fichier et son nom. Où que ce symbole s’affiche, il est relu. Tu ne relis donc jamais
+deux fois la même chose.</p>
+<p>Atlas ajoute deux faits :</p>
+<ul>
+<li><strong>quand</strong> : la date du geste ;</li>
+<li><strong>contre quoi</strong> : le dernier commit de la <a href="/atlas-site/manuel/le-glossaire#branche">branche</a> à cet instant. Si le fichier n’est pas entièrement commité,
+Atlas ne retient aucun commit, plutôt qu’un repère faux.</li>
+</ul>
+<h2 id="noter-la-criticité--1-à-4">Noter la criticité : <code>1</code> à <code>4</code></h2>
+<p>Un chiffre endosse <strong>et</strong> note la <a href="/atlas-site/manuel/le-glossaire#note-de-criticite">criticité</a>. La question est toujours la même : <em>si c’est faux, qu’est-ce que ça casse ?</em></p>
+<p>Chaque note dit à l’IA combien d’attention y mettre quand elle relit :</p>
+<table>
+<thead>
+<tr>
+<th>Note</th>
+<th>Ce qu’elle déclenche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>rien à craindre : l’IA relit normalement, et conteste si elle n’est pas d’accord</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>ordinaire : l’IA relit normalement</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>à creuser : l’IA cherche comment ce code peut échouer, et ce qui l’en protège</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td>critique : l’IA remonte jusqu’au point d’entrée, et répond toujours</td>
+</tr>
+</tbody>
+</table>
+<p>Un <code>1</code> ne veut pas dire « saute-moi » : l’IA relit quand même. Il n’y a pas de note du milieu ; si tu doutes parce que tu n’as pas compris, utilise <code>?</code>.</p>
+<p><code>1</code> et <code>2</code> ne changent pas le rond : la note se lit dans son infobulle. <code>3</code> l’entoure d’un anneau fin, <code>4</code> d’un anneau épais. Un fichier ou un
+dossier porte l’anneau si l’une de <strong>tes</strong> notes dessous est un 3 ou un 4.</p>
+<table>
+<thead>
+<tr>
+<th>Tu appuies sur</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>le même chiffre</td>
+<td>retire l’endossement et la note</td>
+</tr>
+<tr>
+<td>un autre chiffre</td>
+<td>change la note</td>
+</tr>
+<tr>
+<td><code>0</code> sur un nœud noté</td>
+<td>retire tout</td>
+</tr>
+<tr>
+<td>un chiffre sur un « à revoir »</td>
+<td>endosse la nouvelle version avec cette note ; l’infobulle rappelle l’ancienne (« tu avais mis 3 — rejuge : 1 à 4 »)</td>
+</tr>
+</tbody>
+</table>
+<p>Les chiffres se lisent à leur <strong>place</strong> sur le clavier : pas besoin de Maj sur un AZERTY, et le pavé numérique marche aussi.</p>
+<p><strong>Un chiffre parle à l’IA, <code>0</code> non.</strong> Seuls les endossements notés lui sont transmis, avec le nom de leur auteur
+(<a href="/atlas-site/manuel/ce-que-l-ia-lit-et-ecrit">Ce que l’IA lit et écrit</a>).</p>
+<h2 id="la-criticité-que-la-carte-propose">La criticité que la carte propose</h2>
+<p>Avant ta relecture, Atlas peut proposer un 3 ou un 4 : la <strong><a href="/atlas-site/manuel/le-glossaire#criticite-proposee">criticité proposée</a></strong>. La ligne prend un fond rouge dans
+Fichiers › Ce ticket, clair pour 3, plus soutenu pour 4. L’infobulle et la tête du Code donnent la raison : « Atlas propose 4 — migre la base ».</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Note proposée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 lignes changées dans un symbole, ou 10 dans un symbole neuf</td>
+<td>3</td>
+</tr>
+<tr>
+<td>le double de ces tailles</td>
+<td>4</td>
+</tr>
+<tr>
+<td>un domaine que ton projet déclare sensible (<a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a>)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>une migration de la base de données</td>
+<td>4</td>
+</tr>
+<tr>
+<td>deux signaux à la fois</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>Atlas ne propose jamais 1 ni 2. <strong>Ta note l’emporte</strong> : quand tu endosses, le fond s’efface, et l’écart se dit (« Atlas proposait 3, toi 1 »). Si le nœud
+devient « à revoir », la proposition revient. Sur une feature d’au moins dix nœuds, un signal présent sur plus d’un tiers d’entre eux ne colore plus rien : il
+ne distinguerait plus rien.</p>
+<h2 id="---je-nai-pas-compris-ce-que-ça-fait-"><code>?</code> : « je n’ai pas compris ce que ça fait »</h2>
+<p><code>?</code> dit que tu as lu et que tu n’as pas compris : c’est le « <a href="/atlas-site/manuel/le-glossaire#pas-compris">pas compris</a> ». Tape le caractère <code>?</code> comme d’habitude ; la même touche le retire.</p>
+<p><code>?</code> et l’endossement s’excluent. Poser <code>?</code> retire l’endossement et sa note ; endosser retire ton <code>?</code>.</p>
+<p>La marque <code>?</code> s’affiche à droite de la ligne, et la tête du Code nomme qui l’a posée (« pas compris · toi · carol »). La tienne est à
+pleine encre, celles des autres plus discrètes. Si deux personnes l’ont posée, ce code mérite sans doute d’être réécrit.</p>
+<p>Pour l’IA, <code>?</code> est une demande d’explication. Elle répond dans un <strong><a href="/atlas-site/manuel/le-glossaire#fil">fil</a></strong>, une conversation ancrée sur le code. Elle ne retire
+jamais ton <code>?</code> : c’est toi qui dis « compris », en endossant.</p>
+<blockquote>
+<p>⚠️ Un <code>?</code> collé au <strong>nom</strong> d’un nœud vient de l’IA : elle n’a pas pu vérifier ce qu’elle en dit. Le tien est une marque à droite de la ligne.</p>
+</blockquote>
+<h2 id="-à-revoir---quand-le-code-change-après-ta-relecture">« À revoir » : quand le code change après ta relecture</h2>
+<p>En endossant, Atlas retient l’<strong><a href="/atlas-site/manuel/le-glossaire#empreinte">empreinte</a></strong> de ce que tu as relu, une signature de son contenu :</p>
+<table>
+<thead>
+<tr>
+<th>Tu as endossé</th>
+<th>Atlas compare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>une méthode, une fonction</td>
+<td>son texte, de la première à la dernière ligne</td>
+</tr>
+<tr>
+<td>un fichier ou un contrat (type, DTO, entité)</td>
+<td>le fichier entier</td>
+</tr>
+<tr>
+<td>un composant d’interface</td>
+<td>son fichier de code et ses gabarits</td>
+</tr>
+</tbody>
+</table>
+<p>Si le contenu a changé quand Atlas relit la feature, le rond devient creux cerclé d’ambre et le nœud revient dans ce qui reste à
+relire. L’infobulle dit « validé, mais le code a changé depuis ta review — à revoir ». Si quelqu’un modifie puis annule, le contenu redevient le même et
+l’alerte disparaît.</p>
+<p>Quand Atlas connaît le commit que tu avais relu, le Code montre <strong>ce qui a changé depuis</strong> au-dessus du <a href="/atlas-site/manuel/le-glossaire#diff">diff</a>, l’écart entre
+ta branche et sa base. Tu n’as que cela à relire (<a href="/atlas-site/manuel/le-code">Le Code</a>).</p>
+<p>Un fichier supprimé, ou un endossement sans empreinte, ne passe jamais « à revoir » : Atlas n’a rien à comparer.</p>
+<h2 id="endosser-un-fichier-dun-appui">Endosser un fichier, d’un appui</h2>
+<p>Dans Fichiers › Ce ticket, choisis la ligne d’un fichier. S’il est lui-même un nœud (un gabarit, une feuille de style), le geste porte sur lui. Sinon, <code>0</code>,
+<code>1</code>-<code>4</code> ou <code>?</code> portent sur <strong>tous ses symboles à endosser</strong>. Ceux qui étaient déjà à jour gardent leur date et leur note. Si tout était déjà
+endossé, le geste retire tout.</p>
+<p>Un dossier ou un dépôt ne s’endosse pas : Atlas répond « un dossier ou un dépôt ne s’endosse pas d’un geste : ses fichiers, oui ».</p>
+<p>Un fil de l’IA que tu n’as pas ouvert ne bloque rien. Le premier appui endosse, et le fil reste marqué non lu.</p>
+<h2 id="ce-qui-ne-sendosse-pas">Ce qui ne s’endosse pas</h2>
+<p>Ces lignes n’ont pas de rond, et les touches n’y font rien :</p>
+<ul>
+<li>le code <strong>« <a href="/atlas-site/manuel/le-glossaire#de-cote">de côté</a> »</strong>, que la configuration du <a href="/atlas-site/manuel/le-glossaire#projet">projet</a>, l’IA ou git a écarté de la relecture ;</li>
+<li>les <strong>tests</strong>, qui se lisent sans s’endosser, et le <a href="/atlas-site/manuel/le-glossaire#decor-de-test">décor de test</a>, un fichier que seuls des tests utilisent ;</li>
+<li>le <strong><a href="/atlas-site/manuel/le-glossaire#contexte">contexte</a></strong>, du code que la feature ne change pas ;</li>
+<li>le code <strong>prévu</strong>, pas encore écrit.</li>
+</ul>
+<p>Ces catégories sont décrites dans <a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers et inventaire</a>.</p>
+<h2 id="qui-dautre-a-relu">Qui d’autre a relu</h2>
+<p>À droite d’une ligne, une icône de personne dit que <strong>quelqu’un d’autre</strong> l’a endossée, avec le nombre s’ils sont plusieurs. L’infobulle
+donne chaque nom, sa note, la date, et « avant un changement du code » si le code a bougé depuis. Le rond, lui, ne parle que de toi.</p>
+<table>
+<thead>
+<tr>
+<th>Ce que c’est</th>
+<th>Où c’est gardé</th>
+<th>Qui le voit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tes endossements, tes notes, tes <code>?</code></td>
+<td><code>curation/&lt;toi&gt;.json</code>, dans le dossier de la feature</td>
+<td>tout le monde, si le <a href="/atlas-site/manuel/le-glossaire#workspace">workspace</a> (le dossier des tickets) est partagé</td>
+</tr>
+<tr>
+<td>les fils que tu as ouverts</td>
+<td><code>curation/local/</code>, ignoré par git</td>
+<td>toi seul, sur cette machine</td>
+</tr>
+</tbody>
+</table>
+<p>Ton nom vient de <code>git config user.email</code>. Sans lui, tu ne vois pas la relecture des autres, et l’IA reçoit tes notes sous le nom <code>moi</code>. Le partage se règle dans
+<a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a>.</p>
+<h2 id="ce-qui-reste--longlet-todo">Ce qui reste : l’onglet Todo</h2>
+<p><code>Espace → t</code> montre l’onglet <strong>Todo</strong> de Résolution : la <a href="/atlas-site/manuel/le-glossaire#touche-maitresse">touche maîtresse</a>, la flèche du panneau de droite, puis <code>t</code>.</p>
+<p>En grand, les <strong><a href="/atlas-site/manuel/le-glossaire#lignes-a-relire">lignes à relire</a></strong> : celles des symboles que tu n’as pas endossés. Dessous, le total, puis une
+<a href="/atlas-site/manuel/le-glossaire#jauge">jauge</a> qui sépare le relu du reste, dépôt par dépôt. Un trait y marque la fin de chaque <a href="/atlas-site/manuel/le-glossaire#seance">séance</a>, une
+portion d’environ 400 lignes : au-delà, on repère beaucoup moins bien les défauts. À la fin, le chiffre laisse place à « Tout est relu ».</p>
+<p><strong>« Commencer la lecture »</strong>, puis <strong>« Reprendre la lecture »</strong>, ouvre le premier symbole pas encore relu, dans l’ordre de lecture.</p>
+<p>« Ce qui reste » compte ensuite le code à relire ou à revoir, les fils, les critères, les merge requests et ce qui n’est pas pushé. Ces
+<a href="/atlas-site/manuel/le-glossaire#restes">restes</a> et la suite de l’onglet sont dans <a href="/atlas-site/manuel/le-suivi-d-un-ticket">Le suivi d’un ticket</a>.</p>
+<h2 id="quand-un-endossement-perd-son-code">Quand un endossement perd son code</h2>
+<p>Il arrive qu’un symbole endossé ne soit plus dans la <a href="/atlas-site/manuel/le-glossaire#carte">carte</a>, la vue qu’Atlas calcule de ta feature. Atlas ne
+l’efface pas en silence. Il le range dans les <a href="/atlas-site/manuel/le-glossaire#angle-mort">angles morts</a>, ce qu’il n’a pas pu voir ou relier, sous le nom
+<strong>« <a href="/atlas-site/manuel/le-glossaire#endosse-sans-noeud">endossé sans nœud</a> »</strong>, avec la cause constatée :</p>
+<table>
+<thead>
+<tr>
+<th>Ce qu’il constate</th>
+<th>Ce que ça veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>aucun nœud de ce repo</td>
+<td>pas de branche pour cette feature dans ce dépôt (jamais créée, ou supprimée depuis), ou un diff vide</td>
+</tr>
+<tr>
+<td>aucun nœud de ce fichier</td>
+<td>le fichier a quitté le diff — changement annulé, ou déjà mergé dans la base</td>
+</tr>
+<tr>
+<td>fichier présent, symbole absent</td>
+<td>changement annulé, symbole renommé ou supprimé</td>
+</tr>
+<tr>
+<td>plusieurs classes du fichier portent ce nom</td>
+<td>Atlas ne sait pas laquelle tu avais relue : endosse chacune à nouveau</td>
+</tr>
+</tbody>
+</table>
+<p>Le détail se lit dans le <a href="/atlas-site/manuel/le-glossaire#brief">brief</a>, le résumé en texte de la feature :</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> brief</span><span style="color:#D73A49;--shiki-dark:#F97583"> &lt;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">id-de-la-featur</span><span style="color:#24292E;--shiki-dark:#E1E4E8">e</span><span style="color:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # le brief en clair, angles morts compris</span></span></code></pre>
+<p>Si la carte est entièrement vide, Atlas se tait plutôt que de tout déclarer perdu.</p>
+<blockquote>
+<p>⚠️ La cause la plus courante : <strong>deux dossiers nommés autrement</strong> (<code>api</code> chez ton collègue,
+<code>projet-api</code> chez toi). Atlas le signale comme « repo absent ici » ; il ne renomme rien.</p>
+</blockquote>
+<h2 id="raccourcis">Raccourcis</h2>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>endosser sans noter, ou retirer l’endossement. Sur un « à revoir » : endosser à nouveau</td>
+</tr>
+<tr>
+<td><code>1</code> <code>2</code> <code>3</code> <code>4</code></td>
+<td>endosser <strong>en notant</strong> la criticité. Même chiffre : retirer ; autre chiffre : changer la note</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>« je n’ai <a href="/atlas-site/manuel/le-glossaire#pas-compris">pas compris</a> ce que ça fait » — bascule, et retire l’endossement</td>
+</tr>
+<tr>
+<td><code>↑</code> <code>↓</code></td>
+<td>dans la liste : ligne précédente / suivante ; <code>→</code> <code>←</code> déplient et replient</td>
+</tr>
+<tr>
+<td><code>Espace → t</code></td>
+<td>afficher le Todo, quand Résolution est à droite</td>
+</tr>
+</tbody>
+</table>
+<p><code>0</code> à <code>4</code> et <code>?</code> demandent que le Code soit visible. Aucune touche ne part d’un champ de saisie ni derrière une fenêtre ouverte
+(<a href="/atlas-site/manuel/le-clavier">Le clavier</a>).</p>
+<h2 id="ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</h2>
+<ul>
+<li><strong>Il n’endosse jamais à ta place.</strong> Aucun geste automatique ne remplit un rond : ni un merge, ni un
+passage de l’IA, ni le fait que quelqu’un d’autre ait relu.</li>
+<li><strong>L’IA n’écrit jamais tes endossements.</strong> Elle n’a aucun outil pour endosser, noter ou retirer
+un <code>?</code>.</li>
+<li><strong>Il n’agrège jamais deux endossements.</strong> Pas de « 2/3 validé », pas de note moyenne, pas de
+pourcentage d’équipe. Des personnes nommées, ou rien.</li>
+<li><strong>Il ne mesure pas ta productivité.</strong> Le Todo compte le travail restant : pas de série, pas de
+« X cette semaine ». L’Historique de Résolution dit quand chacun a endossé, et combien, sans total ni classement.</li>
+<li><strong>Il n’envoie rien chez ton <a href="/atlas-site/manuel/le-glossaire#hebergeur">hébergeur</a> de dépôt.</strong> Endosser ne donne aucun approved à une <a href="/atlas-site/manuel/le-glossaire#merge-request">merge request</a> et ne
+résout aucun fil public. La seule chose qu’Atlas y publie est un fil que tu lui demandes
+explicitement de <a href="/atlas-site/manuel/le-glossaire#publier">publier</a>, confirmation à l’appui.</li>
+<li><strong>Il ne publie jamais les fils que tu as ouverts.</strong> Les dates d’ouverture ne quittent pas ta machine :
+elles vivent dans un dossier que git ignore.</li>
+</ul>
+<h2 id="limites-connues">Limites connues</h2>
+<ul>
+<li><strong>Le <code>?</code> n’est pas un reste.</strong> Il ne figure pas dans les comptes du Todo : un
+nœud incompris se voit sur sa ligne, en tête du Code, dans ce qui part vers l’IA, et dans la ligne
+« relecture » de l’historique (« 1 pas compris »).</li>
+<li><strong>Un endossement sans empreinte ne se périme pas</strong> : il reste plein quoi qu’il arrive au code.</li>
+<li><strong>Pas de point de comparaison sur du non commité.</strong> Si tu endosses un fichier modifié dans ton
+working tree, Atlas n’enregistre aucun sommet de branche : le « à revoir » fonctionnera, mais le
+panneau Code ne pourra pas te montrer <em>ce qui a changé depuis ton endossement</em>.</li>
+<li><strong>L’empreinte d’un contrat est celle du fichier entier.</strong> Sur une surface pure (DTO, entité,
+<code>.sql</code>), toucher n’importe quelle ligne du fichier fait repasser tous ses endossements en « à
+revoir ».</li>
+<li><strong>Une identité par machine, pas par dépôt.</strong> Atlas lit <code>user.email</code> depuis la racine du
+workspace, donc la configuration globale de git. Un <code>user.email</code> posé repo par repo n’est pas vu.</li>
+</ul>
+<nav class="suite" aria-label="Page suivante et précédente"><a href="/atlas-site/manuel/le-code"><small>← précédent</small>Le Code</a><a class="droite" href="/atlas-site/manuel/fichiers-et-inventaire"><small>suivant →</small>Fichiers et inventaire</a></nav></article><nav class="cote toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ul><li><a href="#comment-ça-se-passe">Comment ça se passe</a></li><li><a href="#le-rond--deux-informations-séparées">Le rond : deux informations séparées</a></li><li><a class="h3" href="#où-tu-vois-des-ronds">Où tu vois des ronds</a></li><li><a href="#endosser--0">Endosser : 0</a></li><li><a href="#noter-la-criticité--1-à-4">Noter la criticité : 1 à 4</a></li><li><a href="#la-criticité-que-la-carte-propose">La criticité que la carte propose</a></li><li><a href="#---je-nai-pas-compris-ce-que-ça-fait-">? : « je n’ai pas compris ce que ça fait »</a></li><li><a href="#-à-revoir---quand-le-code-change-après-ta-relecture">« À revoir » : quand le code change après ta relecture</a></li><li><a href="#endosser-un-fichier-dun-appui">Endosser un fichier, d’un appui</a></li><li><a href="#ce-qui-ne-sendosse-pas">Ce qui ne s’endosse pas</a></li><li><a href="#qui-dautre-a-relu">Qui d’autre a relu</a></li><li><a href="#ce-qui-reste--longlet-todo">Ce qui reste : l’onglet Todo</a></li><li><a href="#quand-un-endossement-perd-son-code">Quand un endossement perd son code</a></li><li><a href="#raccourcis">Raccourcis</a></li><li><a href="#ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</a></li><li><a href="#limites-connues">Limites connues</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — relire et valider le code que ton IA écrit.</span><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main">Manuel</a><a href="/atlas-site/articles">Écrits</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Files and inventory · Atlas</title><meta name="description" content="Find a file, search for a string, and check that you've seen everything: the umbrella explorer, the search window, and the count of what the feature touched."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/files-and-inventory"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/files-and-inventory"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/fichiers-et-inventaire"><meta property="og:title" content="Files and inventory · Atlas"><meta property="og:description" content="Find a file, search for a string, and check that you've seen everything: the umbrella explorer, the search window, and the count of what the feature touched."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/files-and-inventory"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/fichiers-et-inventaire" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory" aria-current="page">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>Files and inventory</h1><p class="chapo">Find a file, search for a string, and check that you&#39;ve seen everything: the umbrella explorer, the search window, and the count of what the feature touched.</p><p>The <a href="/atlas-site/en/manual/the-glossary#volet-fichiers">Files module</a> and the searches answer “where is this file?”. This ticket and the inventory answer “have I seen the whole <a href="/atlas-site/en/manual/the-glossary#diff">diff</a>?”, that is, all the code changed by the <a href="/atlas-site/en/manual/the-glossary#feature">feature</a>.</p>
+<h2 id="files-two-scopes-in-one-module">Files: two scopes in one module</h2>
+<p>Files lives in the left <a href="/atlas-site/en/manual/panels-and-modules">panel</a>; <code>Space f</code> shows it. Two icons in its header choose what it lists:</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>What it shows</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project</strong> (the folder)</td>
+<td>all the files of all your repos</td>
+<td><code>Space ← p</code></td>
+</tr>
+<tr>
+<td><strong>This ticket</strong> (the ticket)</td>
+<td>only the touched files, with their symbols, to review</td>
+<td><code>Space ← t</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>When a feature opens, Files switches to This ticket</strong>, and the Code shows its changes in sequence. If you choose Project, it stays there as long as you keep this feature. Without a feature, it is on Project: This ticket is disabled and says so.</p>
+<h2 id="this-ticket-the-diff-sorted-by-folder">This ticket: the diff, sorted by folder</h2>
+<p>The list goes from the repo to the folder, then to the file, then to its symbols. Folders and files are in alphabetical order; a chain of folders with a single child fits on one line (<code>src/domains/order/dto</code>). Repos and folders are open; a file is <strong>folded</strong> to its name, and the chevron or <code>→</code> opens it. A symbol selected elsewhere opens its file. Atlas remembers your folds for this feature, on this machine; <code>Ctrl+Alt+P</code> folds or unfolds everything.</p>
+<p>The number in front of a symbol is its place in the reading order: <a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a> explains this order, the marker at the top, the <code>contracts</code> and <code>entry points</code> filters, and the signs on a line.</p>
+<p><strong>The counts.</strong> Each file, folder and repo says where you stand:</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3/7 · 128 l.</code></td>
+<td>3 symbols out of 7 endorsed, 128 lines still to read</td>
+</tr>
+<tr>
+<td><code>✓</code></td>
+<td>everything is endorsed and up to date</td>
+</tr>
+<tr>
+<td><code>—</code></td>
+<td>nothing to endorse here</td>
+</tr>
+<tr>
+<td><code>? 3</code></td>
+<td>3 symbols to read whose number of lines Atlas doesn’t know: neither counted nor forgotten</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The <a href="/atlas-site/en/manual/the-glossary#rond">dot</a></strong> of a folder, repo or file sums up what it contains: hollow as long as something is left, filled when everything is endorsed, ringed if one of your ratings below it is 3 or 4.</p>
+<p><strong>The stages.</strong> A bar at the top sorts the code by progress: <code>① not committed</code>, <code>② committed, not pushed</code>, <code>③ on origin</code>, <code>④ merged</code>, with the number of files. One click keeps a single stage, a second click brings everything back. An empty stage doesn’t appear. Project has the same bar.</p>
+<p><strong>The words on a file.</strong> <code>⊘ deleted</code>: its code is read at the base. <code>outside any flow</code>: no method of this file appears in a <a href="/atlas-site/en/manual/the-glossary#flux">flow</a>, a complete chain of calls. Code that hasn’t moved isn’t in this list: <a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a> says where to find it.</p>
+<h2 id="project-all-your-files">Project: all your files</h2>
+<p>The <strong><a href="/atlas-site/en/manual/the-glossary#chapeau">umbrella</a></strong> is the folder that holds your repos. Project shows them <strong>all</strong>, whether a feature is open or not, with the diff marked on them. The repos <strong>of the feature</strong> come first, open down to their modified files; the others stay folded. Your folds are remembered on this machine, per <a href="/atlas-site/en/manual/the-glossary#projet">project</a>. Each repo of the feature has a square in its <a href="/atlas-site/en/manual/the-glossary#territoire">territory</a> color, gray for the others.</p>
+<p>The list appears right away from its last <a href="/atlas-site/en/manual/the-glossary#lecture-gardee">kept read</a>, and Atlas reads it again behind the scenes. If that fails, it says so instead of showing an empty list.</p>
+<p>With the keyboard, after a click in the list:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>↑</code> <code>↓</code></td>
+<td>move the cursor; the <a href="/atlas-site/en/manual/the-glossary#panneau-code">Code</a> follows when you stop on a file</td>
+</tr>
+<tr>
+<td><code>→</code> <code>←</code></td>
+<td>unfold then go down, fold then go up</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>open the file right away; fold or unfold a folder</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-a-line-says">What a line says</h3>
+<p><strong>The color of the name</strong> says what the feature did to the file: <strong>green</strong>, it created it; <strong>struck through</strong>, it deleted it, and its code is read at the <a href="/atlas-site/en/manual/the-glossary#ligne-de-base">base line</a>, the earlier version. Hovering gives the path, the repo and the state spelled out.</p>
+<p><strong>On the right</strong>, a mark says where the file stands in git. It is the same as in ● Local (<a href="/atlas-site/en/manual/the-git-tab">The Git tab</a>):</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M</code>, <code>?</code>, <code>D</code>…</td>
+<td>not committed: git’s letter, its word on hover</td>
+</tr>
+<tr>
+<td><code>↑</code></td>
+<td>committed, not pushed (in the repos of the feature)</td>
+</tr>
+<tr>
+<td>nothing</td>
+<td>nothing pending; for a file of the feature, the tooltip says whether it is pushed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="which-version-is-read">Which version is read</h3>
+<p>A repo’s line shows its <strong><a href="/atlas-site/en/manual/the-glossary#branche">branch</a></strong>, or <code>detached HEAD</code>. Hovering says where it is read from:</p>
+<ul>
+<li>a repo <strong>of the feature</strong>, where its branch is checked out: main folder or <a href="/atlas-site/en/manual/the-glossary#worktree">worktree</a>;</li>
+<li>a repo <strong>outside the feature</strong>, and every repo when no feature is open, in its <strong>main folder</strong>, as it is on disk. Its modified files open compared with the last commit.</li>
+</ul>
+<p>When Atlas can’t read, it writes so in red in place of the branch, with the reason on hover: <code>could not check</code>, <code>marks: could not read</code> or <code>local: could not read</code>. It then shows no letter: an unread file never passes for a clean one.</p>
+<p>Files ignored by git, the root of the umbrella and folders without <code>.git</code> don’t appear.</p>
+<h3 id="files-and-code-follow-each-other">Files and Code follow each other</h3>
+<p>The file open in the Code is always marked here, and scrolled into view if needed. In This ticket, the selection also follows your scrolling: when you move to the next <a href="/atlas-site/en/manual/the-glossary#noeud">node</a>, its line gets marked.</p>
+<p><strong>A click</strong> opens in the Code:</p>
+<ul>
+<li>in <strong>Project</strong>, the file, alone;</li>
+<li>in <strong>This ticket</strong>, a symbol or a file of the reading order: Reading scrolls to it. A file outside the order (a test, for instance) opens alone.</li>
+</ul>
+<p><strong>A double-click</strong> keeps the tab: the next file opens next to it instead of taking its place.</p>
+<p><strong>From the Code</strong>, <code>Shift</code>+click on the folder icon in the header shows the file in Project, ready for the arrow keys.</p>
+<p>Project and This ticket give a file the same icon, the icon of its type: the most specific suffix wins (<code>C</code> controller, <code>D</code> DTO, a flask for a test…), drawn from the stacks and from <code>project.json</code>. An unknown name gets the generic icon.</p>
+<h3 id="right-click">Right-click</h3>
+<p>The same menu opens in both scopes, on a repo, a folder or a file:</p>
+<ul>
+<li><strong>New file…</strong>, <strong>New folder…</strong>, <strong>Rename / move…</strong> and <strong>Delete…</strong>: details in <a href="/atlas-site/en/manual/panels-and-modules#creating-renaming-moving-deleting">Creating, renaming, moving, deleting</a>. A repo can’t be renamed or deleted from here;</li>
+<li><strong>Open in the file manager</strong>;</li>
+<li><strong>Open in Atlas’s terminal</strong>, <strong>Open in a terminal</strong>: on a repo or a folder;</li>
+<li><strong>Copy path</strong>, <strong>Copy relative path</strong> (to the repo);</li>
+<li><strong>Reload the list</strong> (<code>Space ← r</code>) and <strong>The rules of the game</strong>.</li>
+</ul>
+<h2 id="searching-one-window-four-tabs">Searching: one window, four tabs</h2>
+<p>The search opens on top of the screen, across the whole umbrella. <code>Tab</code> moves from one tab to the next and keeps what you typed. The tab names are shown in French.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Key</th>
+<th>What it searches for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fichier</strong> (File)</td>
+<td><code>Space s f</code></td>
+<td>a file, by name</td>
+</tr>
+<tr>
+<td><strong>Contenu</strong> (Content)</td>
+<td><code>Space s g</code> or <code>Ctrl+Shift+F</code></td>
+<td>some text, in all files</td>
+</tr>
+<tr>
+<td><strong>Usages</strong></td>
+<td><code>Space s d</code></td>
+<td>the places where a name appears, in its repo</td>
+</tr>
+<tr>
+<td><strong>Symbole</strong> (Symbol)</td>
+<td><code>Space s s</code></td>
+<td>a class, a method or a function, by name</td>
+</tr>
+</tbody>
+</table>
+<p><code>↑</code> <code>↓</code> or a click selects, <code>Enter</code> or a second click opens in the Code, at the right line. Next to the list, a <strong>preview</strong> shows what <code>Enter</code> will open; <code>PageDown</code> and <code>PageUp</code> scroll it. <code>Esc</code> closes. You can move and resize the window, and Atlas remembers where it was.</p>
+<p>Two groupings apply to all tabs:</p>
+<ul>
+<li>results from tests and <a href="/atlas-site/en/manual/the-glossary#de-cote">set aside</a> files go into a folded group at the bottom, <code>12 in tests and marginal files</code>;</li>
+<li>when several repos answer, each has its own title, which folds with one click. <code>other repo</code> flags any repo that isn’t the one of the open file.</li>
+</ul>
+<p>None of these tabs proves a link between two pieces of code: they search for words. Proven calls are elsewhere, see <a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a>.</p>
+<h3 id="file-and-the-comparison-base">File, and the comparison base</h3>
+<p>With a feature open, a row below the field chooses the <strong><a href="/atlas-site/en/manual/the-glossary#base-de-comparaison">comparison base</a></strong>: the version the Code will compare the file with.</p>
+<ul>
+<li>By default, <code>courante</code> (shown in French), meaning current: the project’s declared base line, the one used for the whole feature.</li>
+<li>The others are the known integration branches (<code>develop</code>, <code>master</code>, <code>main</code>). <code>Alt+B</code> moves to the next one, <code>Shift+Alt+B</code> to the previous one. A base that is missing from all the repos of the feature is grayed out, with the reason on hover.</li>
+</ul>
+<p>This choice only changes the <strong>comparison</strong>, never the version read, and it is forgotten when the window closes. The Code recalls it in its header: <code>⇄ compared to master</code> (<a href="/atlas-site/en/manual/the-code">The Code</a>). A repo outside the feature isn’t compared.</p>
+<h3 id="content">Content</h3>
+<p>The text is searched <strong>as is</strong>, from two characters on. Two buttons change the rule, and are remembered on this machine:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Aa</code></td>
+<td><code>Alt+C</code></td>
+<td>on, matches case: <code>user</code> doesn’t find <code>User</code></td>
+</tr>
+<tr>
+<td><code>Whole word</code></td>
+<td><code>Alt+W</code></td>
+<td>on, <code>order</code> doesn’t find <code>orderLine</code></td>
+</tr>
+</tbody>
+</table>
+<p>The counter says <code>12 occurrences</code>, <code>no occurrence</code>, or <code>first 200 of 3412 — narrow it down</code> when the list is cut off. If a repo couldn’t be read, the counter says so too (<code>1 repo could not be checked</code>), and the footer gives the reason.</p>
+<h3 id="symbol">Symbol</h3>
+<p>It finds what is <strong>declared</strong>: classes, methods, functions. Not variables, constants or types. The exact name comes first, then names that start the same way, then names that contain it. While Atlas is still reading the umbrella, the tab says how many files are left, and the list grows on its own.</p>
+<h2 id="the-inventory-in-the-brief">The inventory, in the brief</h2>
+<p>The <strong><a href="/atlas-site/en/manual/the-glossary#inventaire">inventory</a></strong> counts what the feature touched. You read it in the <a href="/atlas-site/en/manual/the-glossary#brief">brief</a>, in the “WHAT IT IS MADE OF” section.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> brief</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # the map as one page of text, inventory included</span></span></code></pre>
+<p>Each line is a <strong><a href="/atlas-site/en/manual/the-glossary#seau">bucket</a></strong>, a named pile with its size:</p>
+<ul>
+<li><strong>the total</strong>: touched files and symbols; a symbol counts <strong>by identity</strong> (<code>repo::file::symbol</code>), never by occurrence, even if three places call it;</li>
+<li><strong>families</strong>: the <a href="/atlas-site/en/manual/the-glossary#famille">family</a> of each touched file (service, component, DTO…);</li>
+<li><strong>layers</strong>: the <a href="/atlas-site/en/manual/the-glossary#couche">layer</a> of each symbol (controller, service, repo, inter-service, helper, <a href="/atlas-site/en/manual/the-glossary#contrat">contract</a>);</li>
+<li><strong>at a glance</strong>: files outside the flow, touched methods with no caller found (<code>not reached</code>), nodes <code>set aside</code>;</li>
+<li><strong>unclassified</strong>: what is left to declare (below).</li>
+</ul>
+<h3 id="the-unclassified-bucket">The “unclassified” bucket</h3>
+<p>It is the only line you can act on: it says what is left to declare. A file lands there when no rule, from a framework or from the project, recognizes its name or location.</p>
+<p>Atlas names <strong>recurring structural suffixes</strong> on its own (a repeated <code>.analyzer.ts</code> gives the <code>analyzer</code> family), without writing anything. The bucket keeps the rest, and the brief lists the most frequent patterns (<code>.module.ts 14</code>) after “to declare in stack/*.json → “. The configuration is described in <a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a>.</p>
+<p><strong>The total number of symbols = “to endorse” + “set aside”</strong>, with no hidden third pile. Tests and their fixtures are in neither. The number of files is that of <strong>This ticket</strong>, not that of Project.</p>
+<h2 id="set-aside">Set aside</h2>
+<p>A file or symbol <strong><a href="/atlas-site/en/manual/the-glossary#de-cote">set aside</a></strong> is seen, but isn’t reviewed. Atlas puts it there for one of these reasons:</p>
+<ul>
+<li>a pattern declared in the configuration (<code>defaultSetAside</code>, for instance <code>*.json</code> files);</li>
+<li>git says it is <strong>binary</strong>;</li>
+<li>the file is <strong>compiled</strong> (minified);</li>
+<li>the AI set it aside while annotating (see <a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>).</li>
+</ul>
+<p>Never by a click. The line stays in its place in This ticket, <strong>without a dot</strong>; it counts in nothing that is left to do.</p>
+<blockquote>
+<p>⚠️ Setting a symbol aside doesn’t set aside what it calls: each modified symbol keeps its own dot.</p>
+</blockquote>
+<h2 id="tests-you-read-them-you-dont-review-them">Tests: you read them, you don’t review them</h2>
+<p>A test never counts in what is left to validate: no dot, no weight, and the review keys (<code>0</code>, <code>1</code>-<code>4</code>, <code>?</code>) do nothing on it.</p>
+<p>A modified test file has its line in This ticket, with a flask. It opens in the Code with <strong>titles only</strong>: you read the sentence of each case first. A skipped test stays visible and is labeled as such. The symbol that tests call also carries a flask, to the right of its name. Each case is in one of four states: it reaches a node of the map · it targets a touched class but a method <a href="/atlas-site/en/manual/the-glossary#hors-du-diff">outside the diff</a> · the receiver has no declared type, so <code>could not check</code> · everything is typed but nothing matches. A test never crosses a repo boundary.</p>
+<p>Two gaps, reported by the “tests to declare” <a href="/atlas-site/en/manual/the-glossary#angle-mort">blind spot</a>: without a <code>test</code> family, the spec remains an ordinary file to review; with a <code>test</code> family but no test <a href="/atlas-site/en/manual/the-glossary#stack">stack</a>, the file loses its dot and weight, and Atlas can’t link its cases to the code.</p>
+<p><strong><a href="/atlas-site/en/manual/the-glossary#decor-de-test">Test fixtures</a></strong>: a mock data file imported <strong>only</strong> by tests or their infrastructure is labeled <code>test fixture</code>, with no dot or weight, and stays visible. <strong>Who imports it</strong> decides, never its name: if a service imports it too, or if nobody does (dead code?), it is still to be reviewed.</p>
+<h2 id="weight">Weight</h2>
+<p><strong><a href="/atlas-site/en/manual/the-glossary#poids">Weight</a></strong> is the number of <strong>added lines</strong> to read. You see it in three places: the counts in This ticket (<code>3/7 · 128 l.</code>), the header of Reading in the center, and the big number on the Todo tab of <a href="/atlas-site/en/manual/tracking-a-ticket">Resolution</a>. When git can’t answer (a failed diff), the weight is <strong>unknown</strong>, never zero: zero would read as “nothing to read”.</p>
+<h2 id="shortcuts">Shortcuts</h2>
+<p>Everything goes through the <a href="/atlas-site/en/manual/the-glossary#touche-maitresse">leader key</a> <code>Space</code>; details in <a href="/atlas-site/en/manual/the-keyboard">The keyboard</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Key / action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Space f</code></td>
+<td>Shows Files.</td>
+</tr>
+<tr>
+<td><code>Space ← p</code></td>
+<td>Shows the <strong>Project</strong> scope (same as the folder icon).</td>
+</tr>
+<tr>
+<td><code>Space ← t</code></td>
+<td>Shows the <strong>This ticket</strong> scope (same as the ticket icon). Without a feature, it refuses and says so.</td>
+</tr>
+<tr>
+<td><code>Space ← r</code></td>
+<td>Reloads the list.</td>
+</tr>
+<tr>
+<td><code>Ctrl+Alt+P</code></td>
+<td>Folds or unfolds everything.</td>
+</tr>
+<tr>
+<td><code>Space s f</code> · <code>Space s g</code> · <code>Space s d</code> · <code>Space s s</code></td>
+<td>Opens the search: Fichier · Contenu · Usages · Symbole.</td>
+</tr>
+<tr>
+<td><code>↑</code> <code>↓</code> then <code>Enter</code></td>
+<td>Select and open, in the list as in the search.</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>Closes the search window.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li>It never searches by regular expression.</li>
+<li>It doesn’t map a repo outside the feature: you can read its files, without flows or review.</li>
+<li>It never names an “<a href="/atlas-site/en/manual/the-glossary#non-classe">unclassified</a>” pattern in your configuration on its own: it suggests a likely name, you decide.</li>
+<li>It never sets anything aside from a click.</li>
+<li>It doesn’t endorse from Project: you review in This ticket and in the Code.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li>The search stops at 200 results and says how many there are in total. There is no next page: refine your query.</li>
+<li>Weight only counts <strong>added</strong> lines. A rework that removes 200 lines without adding any weighs zero.</li>
+<li>Project follows the disk: a file created, deleted or renamed shows up there without you doing anything. This ticket waits for the feature to be read again; the Atlas header tells you when it has moved, and a click reads it again.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/reviewing-and-endorsing"><small>← previous</small>Reviewing and endorsing</a><a class="droite" href="/atlas-site/en/manual/the-git-tab"><small>next →</small>The Git tab</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#files-two-scopes-in-one-module">Files: two scopes in one module</a></li><li><a href="#this-ticket-the-diff-sorted-by-folder">This ticket: the diff, sorted by folder</a></li><li><a href="#project-all-your-files">Project: all your files</a></li><li><a class="h3" href="#what-a-line-says">What a line says</a></li><li><a class="h3" href="#which-version-is-read">Which version is read</a></li><li><a class="h3" href="#files-and-code-follow-each-other">Files and Code follow each other</a></li><li><a class="h3" href="#right-click">Right-click</a></li><li><a href="#searching-one-window-four-tabs">Searching: one window, four tabs</a></li><li><a class="h3" href="#file-and-the-comparison-base">File, and the comparison base</a></li><li><a class="h3" href="#content">Content</a></li><li><a class="h3" href="#symbol">Symbol</a></li><li><a href="#the-inventory-in-the-brief">The inventory, in the brief</a></li><li><a class="h3" href="#the-unclassified-bucket">The “unclassified” bucket</a></li><li><a href="#set-aside">Set aside</a></li><li><a href="#tests-you-read-them-you-dont-review-them">Tests: you read them, you don’t review them</a></li><li><a href="#weight">Weight</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

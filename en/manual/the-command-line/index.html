@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The command line · Atlas</title><meta name="description" content="Every command of the atlas executable: what each one does, what it writes, and what it doesn't do."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-command-line"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-command-line"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/la-ligne-de-commande"><meta property="og:title" content="The command line · Atlas"><meta property="og:description" content="Every command of the atlas executable: what each one does, what it writes, and what it doesn't do."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/the-command-line"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/la-ligne-de-commande" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line" aria-current="page">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>The command line</h1><p class="chapo">Every command of the atlas executable: what each one does, what it writes, and what it doesn&#39;t do.</p><p>This page covers neither installing the package (<a href="/atlas-site/en/manual/getting-started">Getting started</a>), nor the
+<code>.atlas-workspace/</code> keys (<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>,
+<a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a>), nor what an AI does once it is
+connected (<a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a>).</p>
+<p>The vocabulary, once: a <strong><a href="/atlas-site/en/manual/the-glossary#feature">feature</a></strong> is the ticket Atlas follows one at a time, and its <strong><a href="/atlas-site/en/manual/the-glossary#carte">map</a></strong>
+is the <a href="/atlas-site/en/manual/the-glossary#flux">flow</a> of calls Atlas rebuilds from it. An <strong><a href="/atlas-site/en/manual/the-glossary#instance">instance</a></strong> runs in the background and serves the API and the
+web page of <strong>one</strong> <a href="/atlas-site/en/manual/the-glossary#projet">project</a>, on its own port. A <strong><a href="/atlas-site/en/manual/the-glossary#workspace">workspace</a></strong>, or <strong><a href="/atlas-site/en/manual/the-glossary#chapeau">umbrella</a></strong>, hosts several repos of one project, under
+<code>.atlas-workspace/</code>. The <strong><a href="/atlas-site/en/manual/the-glossary#registre">registry</a></strong> is the list of known projects. The <strong><a href="/atlas-site/en/manual/the-glossary#plugin">plugin</a></strong> installs the
+Atlas <strong>skills</strong> in Claude Code. <strong>MCP</strong> is the protocol an AI client uses to query
+Atlas.</p>
+<h2 id="all-commands-at-a-glance">All commands at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it’s for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atlas</code></td>
+<td>opens the map of the current folder’s project (starts its instance if needed)</td>
+</tr>
+<tr>
+<td><code>atlas init</code></td>
+<td>declares a folder as an Atlas project</td>
+</tr>
+<tr>
+<td><code>atlas start [project | --all]</code></td>
+<td>starts a project’s instance; with no argument, the default project; <code>--all</code>, every project in the registry</td>
+</tr>
+<tr>
+<td><code>atlas autostart [on | off]</code></td>
+<td>(Linux) starts every project’s instance when you log in</td>
+</tr>
+<tr>
+<td><code>atlas lanceurs [on | off]</code></td>
+<td>(Linux) “<project> · Atlas” in the applications menu, one launcher per project</td>
+</tr>
+<tr>
+<td><code>atlas fenetre [project]</code></td>
+<td>starts the instance if it is asleep and opens its application window (what a launcher runs)</td>
+</tr>
+<tr>
+<td><code>atlas stop [project | --all]</code></td>
+<td>stops one instance, or all of them</td>
+</tr>
+<tr>
+<td><code>atlas restart [project | --all]</code></td>
+<td>stops it, then starts it again</td>
+</tr>
+<tr>
+<td><code>atlas status</code></td>
+<td>the instances, running or busy: project, address, memory</td>
+</tr>
+<tr>
+<td><code>atlas ports [start-end]</code></td>
+<td>the port range for instances on this machine</td>
+</tr>
+<tr>
+<td><code>atlas version</code></td>
+<td>the instance’s version, as JSON</td>
+</tr>
+<tr>
+<td><code>atlas logs [project]</code></td>
+<td>follows an instance’s log</td>
+</tr>
+<tr>
+<td><code>atlas update [--version &lt;n&gt;]</code></td>
+<td>installs the latest published version (or exactly version <code>&lt;n&gt;</code>) and restarts the instances</td>
+</tr>
+<tr>
+<td><code>atlas plugin [install] [gemini|codex|cursor]</code></td>
+<td>connects the Atlas skills to your coding session (Claude Code by default)</td>
+</tr>
+<tr>
+<td><code>atlas mcp</code></td>
+<td>the server your AI queries (started by the AI)</td>
+</tr>
+<tr>
+<td><code>atlas brief &lt;TICKET&gt;</code></td>
+<td>a feature’s map as one page of text</td>
+</tr>
+<tr>
+<td><code>atlas prologue &lt;TICKET&gt;</code></td>
+<td>the Guard and the business decisions of this feature, before the first line of a moment</td>
+</tr>
+<tr>
+<td><code>atlas hygiene &lt;TICKET&gt;</code></td>
+<td>the <a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">hygiene signals</a> of the diff</td>
+</tr>
+<tr>
+<td><code>atlas photo &lt;dossier&gt; "&lt;nom&gt;"</code></td>
+<td>saves the screens of a <a href="/atlas-site/en/manual/configuring-a-project#the-screens-of-a-design">design</a> as a version</td>
+</tr>
+<tr>
+<td><code>atlas changements &lt;TICKET&gt; depuis &lt;point&gt;</code></td>
+<td>the nodes changed since that point (<a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a>)</td>
+</tr>
+<tr>
+<td><code>atlas recette …</code></td>
+<td>a feature’s acceptance run: request, open, submit, or close it (<a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a>)</td>
+</tr>
+<tr>
+<td><code>atlas numeroter [--essai]</code></td>
+<td>gives a number to declared tickets that have none; <code>--essai</code> shows without writing</td>
+</tr>
+<tr>
+<td><code>atlas bulletin [&lt;moment&gt;]</code></td>
+<td>the AI page ratings, by <a href="/atlas-site/en/manual/the-glossary#moment">moment</a>, and what each one lacks (<a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a>)</td>
+</tr>
+<tr>
+<td><code>atlas moment</code> · <code>atlas socle</code> · <code>atlas consigne</code></td>
+<td>run by the skills and their hooks, not by you (<a href="#commands-that-serve-the-ai">below</a>)</td>
+</tr>
+<tr>
+<td><code>atlas manques …</code></td>
+<td>what Atlas lacks to read your code well (<a href="#the-engine-worklist">below</a>)</td>
+</tr>
+<tr>
+<td><code>atlas claude</code> · <code>atlas promote</code></td>
+<td>for people developing Atlas itself: a session limited to its skills, installing a local clone</td>
+</tr>
+<tr>
+<td><code>atlas help</code></td>
+<td>this list</td>
+</tr>
+</tbody>
+</table>
+<p><code>-h</code> and <code>--help</code> mean <code>help</code>. An unknown command prints this help again (<code>unknown command: …</code>) and exits with an error.</p>
+<h2 id="opening-a-map">Opening a map</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # opens the current folder's project, in its own tab</span></span></code></pre>
+<p>Typed with no argument (or with <code>open</code>), <code>atlas</code> looks for an <code>.atlas-workspace/</code> by walking up from the
+current folder, starts <strong>that project’s instance</strong> if it isn’t
+running, then opens the browser at its address. Outside any project, it opens the default
+project and says so. Without a browser, it prints the URL. It writes only the pidfile, the instance log, and the registry.</p>
+<p>Nothing switches: each project has its own instance and tab. <code>atlas brief</code> and <code>atlas prologue</code> talk to the instance of the project <strong>in their folder</strong>, and only that one.
+Outside any project, they say so and stop, rather than answering about a guessed project.</p>
+<h2 id="declaring-a-project">Declaring a project</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> init</span><span style="color:#6A737D;--shiki-dark:#6A737D">                        # in a terminal: asks for the AI, the umbrella, the stack, then does everything</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> init</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> /path/to/umbrella</span><span style="color:#6A737D;--shiki-dark:#6A737D">      # declares another folder</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> init</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --stack</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> nest,angular</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # forces the stacks instead of letting them be inferred</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> init</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --ia</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> claude,gemini</span><span style="color:#6A737D;--shiki-dark:#6A737D">     # connects these AIs without asking (--yes: Claude Code)</span></span></code></pre>
+<p><code>atlas init</code> creates <code>.atlas-workspace/</code>: <code>project.json</code>, <code>features/</code>, a <code>.gitignore</code>, and
+<code>ESPACES.md</code> (who writes what). See
+<a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a>. The <code>.gitignore</code> excludes by default
+everyone’s <strong><a href="/atlas-site/en/manual/the-glossary#casier-local">local locker</a></strong> (<code>features/*/curation/local/</code>: threads opened, branch read) and
+the old <code>features/*/curation.json</code>, each with its reason. What is shared and what stays yours is covered in
+<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>. Specific to the command:</p>
+<ul>
+<li><code>DIR</code> is optional (default: the current folder) and must exist, or the command fails.</li>
+<li><code>--stack a,b</code> also accepts <code>--stack=a,b</code>. An unknown <a href="/atlas-site/en/manual/the-glossary#stack">stack</a> makes the command fail and list
+the fifteen shipped ones: <code>angular</code>, <code>axios</code>, <code>express</code>, <code>fastify</code>, <code>graphql</code>, <code>jest</code>, <code>kotlin</code>, <code>nest</code>,
+<code>nest-axios</code>, <code>react</code>, <code>spring</code>, <code>swift</code>, <code>typeorm</code>, <code>typescript</code>, <code>vapor</code>.</li>
+<li><strong>Without <code>--stack</code>, it writes no stack list at all</strong>: it prints what the dependencies
+prove, and the server derives it again on every load. With <code>--stack</code>, your choice wins: it is
+written as is, anything else detected becomes a rejection, and the difference is reported without changing
+anything.</li>
+<li>It reads the member repos’ branches to write the <strong><a href="/atlas-site/en/manual/the-glossary#forme-du-numero">number format</a></strong> (a
+<code>PROJ-412</code> token in their names, or a bare number) and the project’s <strong><a href="/atlas-site/en/manual/the-glossary#ligne-de-base">base line</a></strong>. You can change both decisions
+later: the base line in Config › Project, the number format in <code>project.json</code>
+(<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>).</li>
+<li>It refuses the Atlas <a href="/atlas-site/en/manual/the-glossary#repo">repo</a> itself. If <code>.atlas-workspace/</code> already exists, it says
+so and <strong>overwrites nothing</strong>, but it registers the project in the registry again.
+“Overwrites nothing” also covers the <code>.gitignore</code>: on an existing workspace, <code>atlas init</code> doesn’t
+complete it. “Share”, in Config › Project, is what adds the missing rules.</li>
+</ul>
+<p>Each decision is printed, one line each: <code>✓ stacks DETECTED…</code>, <code>✓ PREFIXED numbers…</code> or
+<code>✓ LEADING numbers…</code>, <code>✓ base line: …</code>, then the folder created. The base
+line is detected per repo: the <code>origin/HEAD</code> branch if it isn’t a feature,
+otherwise the first of <code>develop</code>, <code>master</code>, <code>main</code>. Two cases write nothing and say
+so, <code>⚠ mixed bases</code> and <code>⚠ no base line detected</code>. Atlas then looks for
+<code>develop</code>, and says so repo by repo. The declaration is still up to you.</p>
+<h2 id="instances">Instances</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> start</span><span style="color:#6A737D;--shiki-dark:#6A737D">              # starts the default project (★ in `atlas status`)</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> start</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> boutique</span><span style="color:#6A737D;--shiki-dark:#6A737D">     # starts this project: a name from the registry, or a path</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> stop</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --all</span><span style="color:#6A737D;--shiki-dark:#6A737D">         # stops them all; `atlas stop boutique` stops only that one</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> restart</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --all</span><span style="color:#6A737D;--shiki-dark:#6A737D">      # restarts all running ones (what `atlas update` does)</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ports</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 3130-3149</span><span style="color:#6A737D;--shiki-dark:#6A737D">    # moves this machine's port range</span></span></code></pre>
+<p>An <strong>instance</strong> serves <strong>one</strong> project, fixed when it starts, on <strong>its own</strong> port. <code>atlas start</code> does
+nothing if the project’s instance already answers, or if it holds its port without answering (<strong>busy</strong>: its
+pidfile names it and its process is alive). It says so and never starts a second one. Otherwise it
+starts it detached, then waits up to 15 seconds for it to answer <strong>for that project</strong>. With no
+argument, it starts the <strong>default project</strong>, even when run from another project’s folder; only a bare
+<code>atlas</code> follows the folder. A name shared by two projects starts neither: the refusal
+shows both paths. A namesake whose <strong>folder is not found</strong> is ruled out, and the command says so.</p>
+<p><strong>The port.</strong> Each project gets a port in the <strong>3030–3049</strong> range and keeps it from one start to
+the next. If another program has taken it, the instance says so and takes the next free one, without changing
+address. It never goes outside the range, and a full range points you to <code>atlas ports</code>. <code>ATLAS_PORT</code> forces a
+specific port.</p>
+<p><code>atlas stop</code> stops cleanly, forces after 10 seconds an instance that answers but doesn’t exit, and
+<strong>refuses to kill blindly</strong> an instance that its pidfile doesn’t cover (started by <code>npm run dev</code>).
+<code>atlas status</code> lists the instances (project, address, pid, memory on Linux, default marked ★),
+then the stopped projects, then those whose <strong>folder is not found</strong> (nothing at their path, or no more
+<code>.atlas-workspace/</code>) with their path, like Config › Project. <code>atlas version</code> answers <strong>according to what it could see</strong> (the instance, otherwise the
+installed package file, otherwise <code>{"version":"?"}</code>) and <strong>never</strong> says whether it is the latest:
+Config › Atlas tells you (<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>).</p>
+<p>A <strong>busy</strong> instance (silent for 0.6 seconds: a long computation is holding it) is never reported as stopped:
+<code>atlas status</code> and Config › Project mark it busy, and <code>atlas version</code> returns <code>"version": null</code>.
+<code>stop</code> and <code>restart</code> <strong>wait at most 90 seconds</strong> for it, saying so, then stop or restart it
+as soon as it answers, never in the middle of a computation. If it stays silent longer, it keeps running and the
+command exits with an error, showing the command that would force it (<code>kill -9 &lt;pid&gt;</code>) or restart it.
+<code>restart --all</code> handles the responsive ones first.</p>
+<p><strong>An idle instance stops on its own</strong> after an hour with no tab or session (<code>idleMinutes</code> in
+the registry, <code>0</code> = never). A session that comes back restarts it. Pidfile and log are indexed
+<strong>by port</strong> in the Atlas state folder (<code>~/.local/state/atlas/</code>, or <code>$XDG_STATE_HOME/atlas</code>).</p>
+<p><strong>One window per project.</strong> Each instance serves a manifest named after its project. In Chrome, on
+<code>http://127.0.0.1:&lt;port&gt;</code>, the install offered by the ⋮ menu (or the address bar icon) makes it
+a separate application: its own window, its name (“boutique · Atlas”), an icon with its initial on a tint drawn from its name, and a
+title bar color matching the current theme. The application lives at its <strong>port</strong>: if the project’s port
+changes, the installed application opens an empty address and you have to reinstall it. <code>atlas autostart on</code> adds a login entry (<code>~/.config/autostart/atlas.desktop</code>) that runs <code>atlas start --all</code>; <code>off</code> removes it. An entry Atlas didn’t write is never touched. An instance
+stopped for inactivity doesn’t restart when you reopen its application: <code>idleMinutes</code> set to <code>0</code> keeps
+them running for the whole session.</p>
+<p><strong>In the applications menu (Linux).</strong> <code>atlas lanceurs on</code> adds one launcher per project in the registry
+to <code>~/.local/share/applications</code>: “boutique · Atlas”, the project’s icon, and the command <code>atlas fenetre &lt;folder&gt;</code>, which starts the instance if it is asleep, then opens its window (<code>--app=</code>) in the
+first browser found (Chromium, Chrome, Brave, Edge, Vivaldi; <code>ATLAS_NAVIGATEUR</code> forces one).
+The address is never written into the launcher, so a port change doesn’t break it. This is the
+reliable path with Snap Chromium (Ubuntu), whose application install writes its launcher inside its
+sandbox, where the menu doesn’t read it. Running <code>atlas lanceurs on</code> again after an <code>atlas init</code> adds the
+new project and removes those that left the registry. <code>off</code> removes all of Atlas’s launchers. A
+launcher Atlas didn’t write is never touched.</p>
+<h2 id="updating">Updating</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="color:#6A737D;--shiki-dark:#6A737D">                        # installs the latest PUBLISHED version, restarts, connects the plugin</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --version</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0.1.70</span><span style="color:#6A737D;--shiki-dark:#6A737D">       # installs exactly that version (go back if a release breaks)</span></span></code></pre>
+<p><code>atlas update</code> runs from anywhere and installs the version published on npmjs (<code>atlas-review</code>). If npm
+fails, it passes its message through as is and tells you how to return to a specific version.</p>
+<p><code>--version</code> requires a <strong>full</strong> number (<code>0.1.70</code>): a tag such as <code>latest</code> or a range such as <code>0.1</code> is refused before any call to npm. The plugin is then reinstalled so that it follows a lower number.</p>
+<p>It <strong>writes</strong>: a globally installed npm package,
+<strong>all running instances</strong>, restarted on the new version (if none was running, the default
+project starts), and the Claude Code plugin: refreshed if present, installed if missing and it is your chosen AI, offered if you have
+never chosen, otherwise mentioned last, in a box. A busy instance that stays silent doesn’t stop the
+update: it is listed at the end, in a box, with <code>atlas restart &lt;project&gt;</code>, and the command exits with an error.</p>
+<h2 id="connecting-your-ai">Connecting your AI</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> plugin</span><span style="color:#6A737D;--shiki-dark:#6A737D">                 # shows the steps for the four clients, without running anything</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> plugin</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#6A737D;--shiki-dark:#6A737D">         # Claude Code: connects the Atlas skills to your coding session</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> plugin</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> gemini</span><span style="color:#6A737D;--shiki-dark:#6A737D">  # Gemini CLI: links the extension (same folder, same skills)</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> plugin</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> codex</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # Codex (or cursor): prints the steps for you to run (not tested)</span></span></code></pre>
+<p><code>install</code> runs the Claude Code steps:
+it writes to your global <strong>Claude Code configuration</strong>, never to this project or a repo. If
+the plugin is already there, it <strong>reinstalls it entirely</strong> instead of answering “already installed”.
+What it enables is covered in
+<a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a> and <a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>.
+An unknown client is <strong>refused</strong>; Claude Code is never used in its place.</p>
+<h2 id="commands-that-serve-the-ai">Commands that serve the AI</h2>
+<p>Your AI, or a <a href="/atlas-site/en/manual/the-glossary#skill">skill</a> you write, talks to Atlas through these commands.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> mcp</span><span style="color:#6A737D;--shiki-dark:#6A737D">                 # the MCP server: started by your AI client, not by hand</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> brief</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#6A737D;--shiki-dark:#6A737D">      # a feature's map, as one page of text</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> prologue</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # what you need to know before touching this feature</span></span></code></pre>
+<p><strong><code>atlas mcp</code></strong> starts the <strong>MCP</strong> server on standard input/output. It finds the project
+from the folder where the session was opened, and talks to <strong>that project’s instance</strong>. It
+starts the instance if needed, and restarts it if it stopped during a break. Each question names its project, and
+each answer must come from the same one: an answer from another project (a reused port, an instance
+from an earlier version) is <strong>rejected</strong> with both names. It writes nothing itself. What the tools it exposes can write
+is covered in <a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>.</p>
+<p><strong><code>atlas brief &lt;TICKET&gt;</code></strong> prints a feature’s map, reduced to text, to standard output.
+<code>--base &lt;branch&gt;</code> forces the comparison branch for this call. It talks to the instance of the project
+<strong>in the current folder</strong>, starting it if needed; outside any project, it says so and stops. It waits up to 5 minutes.</p>
+<p><strong>The skill commands.</strong> <code>atlas moment &lt;moment&gt;</code> answers which skill plays a moment (<code>ticket</code>,
+<code>resolve</code>, <code>review</code>, <code>hygiene</code>, <code>resolve-review</code>, or <code>recette</code>): the one you name, the project’s, or Atlas’s
+own. <code>atlas socle</code> prints the rules common to the skills. <code>atlas consigne --hook</code>, run before each write by
+the AI, closes <code>.atlas-workspace/</code> to it, and the code during a moment that doesn’t code. You don’t need to type them.</p>
+<h2 id="the-engine-worklist">The engine worklist</h2>
+<p>While writing the walkthrough, <code>/atlas:as-coded</code> sometimes fills in for Atlas: a link between two services that it
+didn’t find, or a <a href="/atlas-site/en/manual/the-glossary#noeud">node</a> the map didn’t have. Each case is a
+<a href="/atlas-site/en/manual/the-glossary#manque">gap</a>, noted in the feature’s report. <code>atlas manques</code> collects them across
+all the projects on your machine, most frequent pattern first. This is what is used to fix Atlas.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> manques</span><span style="color:#6A737D;--shiki-dark:#6A737D">                    # all cases, grouped by pattern</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> manques</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --projet</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> boutique</span><span style="color:#6A737D;--shiki-dark:#6A737D">  # those of one project</span></span></code></pre>
+<p>Each case says where it came up, what the AI did, and its state: to handle, handled, or set aside. The command reads
+the reports in place, without an instance; a project that can’t be read is named with the reason, never
+counted as empty. <code>atlas manques marquer</code> changes a case’s state; no case is ever deleted.</p>
+<h2 id="the-prologue-of-a-moment">The prologue of a moment</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> prologue</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#6A737D;--shiki-dark:#6A737D">          # the Guard and the business decisions of this feature</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> prologue</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --json</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # the same thing, raw</span></span></code></pre>
+<p>The <code>ticket</code>, <code>resolve</code>, <code>review</code>, <code>resolve-review</code>, and <code>answer</code> skills run it before their first line.
+It first prints a header line (how many <strong><a href="/atlas-site/en/manual/the-glossary#decision-metier">business decisions</a></strong>
+are served, over how many nodes, how many the project knows, and how many are replaced), then,
+under each node that receives them, its decisions, one per line, with their key. Next comes the
+<strong>Guard</strong>: for each touched node, the tests that reach it, what depends on it, and the baseline scenarios
+of its service, then its estimated weight in tokens.</p>
+<p>Each part has three states. An instance too old to serve the decisions or the Guard
+says so (<code>could not check</code>, with the command to run); an unreadable map
+makes the command exit with an error, and the Guard is reported as “could not check”. The prologue writes nothing: it
+reads the threads and the map on every call, with no index. For details on decisions and how to cite them, see
+<a href="/atlas-site/en/manual/business-decisions">Business decisions</a>.</p>
+<h2 id="environment-variables-and-global-options">Environment variables and global options</h2>
+<p>These change what a command on this page does. The full list (GitLab/GitHub
+tokens, debug trace…) is in <a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ATLAS_PORT</code></td>
+<td>forces the port of the instance <code>start</code> launches (<code>PORT</code> only applies to <code>npm run dev</code>)</td>
+<td>the project’s port, within the range</td>
+</tr>
+<tr>
+<td><code>ATLAS_WORKSPACE</code></td>
+<td>the project served by an instance started by hand (<code>npm run dev</code>); <code>atlas start</code> sets it itself</td>
+<td>walking up from the current folder, then the default project</td>
+</tr>
+<tr>
+<td><code>ATLAS_CLAUDE_BIN</code> · <code>ATLAS_GEMINI_BIN</code></td>
+<td>the binary that <code>atlas plugin install</code> and <code>atlas init</code> run</td>
+<td><code>claude</code> · <code>gemini</code></td>
+</tr>
+<tr>
+<td><code>ATLAS_NAVIGATEUR</code></td>
+<td>the browser for <code>atlas fenetre</code>, <code>atlas lanceurs</code>, and <code>atlas photo</code></td>
+<td>the first one found</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li>Nothing updates on its own: <code>atlas update</code> is something you type. It installs what
+npm calls “the latest version” without judging how far behind you are; Config › Atlas tells you.</li>
+<li><code>atlas init</code> doesn’t run <code>git init</code>, creates no branch, and connects only the chosen AIs.</li>
+<li>No command on this page touches an analyzed repo: not its content, its branches, or a
+remote (the git actions of <a href="/atlas-site/en/manual/the-git-tab">the Git tab</a> are done on screen, after confirmation). Nothing that writes outside Atlas goes through a command (<a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>).</li>
+<li><code>atlas mcp</code> isn’t typed by hand: it is a protocol server, started by your AI client.</li>
+<li>An instance never serves two projects, and no command makes it switch projects.</li>
+<li>Only <code>atlas init</code>, <code>atlas start</code>, “Add” in Config › Project, and a starting instance add a project to the registry.
+None leaves it without you, even if it can’t be found (an unplugged disk comes back).</li>
+<li>No command prints instructions to paste into an in-house skill: you write it.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<p><code>atlas update</code> has only been tested on Linux: the way it finds
+the freshly installed version doesn’t work on Windows yet (details in
+<a href="/atlas-site/en/manual/getting-started">Getting started</a>). <code>atlas plugin install</code> expects a
+<code>claude</code> binary in the PATH; without it, it says so and stops. It doesn’t install it.</p>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/when-atlas-cannot-see"><small>← previous</small>When Atlas cannot see</a><a class="droite" href="/atlas-site/en/manual/gitlab-and-github"><small>next →</small>GitLab and GitHub</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#all-commands-at-a-glance">All commands at a glance</a></li><li><a href="#opening-a-map">Opening a map</a></li><li><a href="#declaring-a-project">Declaring a project</a></li><li><a href="#instances">Instances</a></li><li><a href="#updating">Updating</a></li><li><a href="#connecting-your-ai">Connecting your AI</a></li><li><a href="#commands-that-serve-the-ai">Commands that serve the AI</a></li><li><a href="#the-engine-worklist">The engine worklist</a></li><li><a href="#the-prologue-of-a-moment">The prologue of a moment</a></li><li><a href="#environment-variables-and-global-options">Environment variables and global options</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

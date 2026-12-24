@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stacks and project.json · Atlas</title><meta name="description" content="Where what Atlas recognizes in your code comes from (layers, entry points, contracts, network calls, tests): what the tool ships with, and what your project.json adds, rejects, or corrects."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/stacks-and-project-json"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/stacks-and-project-json"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/les-stacks-et-project-json"><meta property="og:title" content="Stacks and project.json · Atlas"><meta property="og:description" content="Where what Atlas recognizes in your code comes from (layers, entry points, contracts, network calls, tests): what the tool ships with, and what your project.json adds, rejects, or corrects."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/stacks-and-project-json"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/les-stacks-et-project-json" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json" aria-current="page">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>Stacks and project.json</h1><p class="chapo">Where what Atlas recognizes in your code comes from (layers, entry points, contracts, network calls, tests): what the tool ships with, and what your project.json adds, rejects, or corrects.</p><p><strong><a href="/atlas-site/en/manual/the-glossary#stack">Stacks</a></strong> declare the frameworks; <code>.atlas-workspace/project.json</code>
+declares the <a href="/atlas-site/en/manual/the-glossary#projet">project’s</a> conventions (<a href="/atlas-site/en/manual/configuring-a-project">its configuration</a>).
+Together they name the <a href="/atlas-site/en/manual/the-glossary#couche">layers</a> and the entries of the <a href="/atlas-site/en/manual/the-glossary#flux">flows</a>.
+A <a href="/atlas-site/en/manual/the-glossary#angle-mort">blind spot</a> says what couldn’t be established.</p>
+<h2 id="shipped-stacks">Shipped stacks</h2>
+<p>A <strong>stack</strong> recognizes a language or a framework: layers, entries, calls. It is <strong>built into Atlas</strong>, follows
+its updates, and is proven by the Node, Gradle, or Swift manifests of the <a href="/atlas-site/en/manual/the-glossary#chapeau">umbrella</a>.</p>
+<table>
+<thead>
+<tr>
+<th>stack</th>
+<th>what proves it</th>
+<th>what it brings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>typescript</code></td>
+<td><code>typescript</code>, <strong>or the mere presence of a <code>package.json</code></strong></td>
+<td>the language: families (test, type, const, helper, config, mock…), <a href="/atlas-site/en/manual/the-glossary#enveloppe">envelopes</a> (<code>Promise</code>, <code>Partial</code>, <code>Date</code>…), <code>fetch</code> as a <a href="/atlas-site/en/manual/the-glossary#appel-reseau">network call</a>, <code>setInterval</code> (alone or <code>window.setInterval</code>) as a <code>⏱ CRON</code> entry, <code>addEventListener</code> as a <code>⚡</code> entry; <code>*.json</code> and <code>*.d.ts</code> set aside by default</td>
+</tr>
+<tr>
+<td><code>nest</code></td>
+<td><code>@nestjs/core</code></td>
+<td>decorator entries (<code>Post</code>, <code>Get</code>, <code>Cron</code>, <code>OnEvent</code>, lifecycle hooks), controller/repo layers, route prefix and version, composed decorators (<code>applyDecorators</code>), <code>HttpService.*</code> calls, modules set aside by default</td>
+</tr>
+<tr>
+<td><code>angular</code></td>
+<td><code>@angular/core</code></td>
+<td>components, directives, pipes, <code>inject(X)</code> typing a field, <code>HttpClient.*</code> calls, <code>.component.html</code> templates</td>
+</tr>
+<tr>
+<td><code>graphql</code></td>
+<td><code>graphql</code></td>
+<td><code>.graphql</code> treated as a <a href="/atlas-site/en/manual/the-glossary#contrat">contract</a>, <code>schema.graphql</code> set aside by default</td>
+</tr>
+<tr>
+<td><code>jest</code></td>
+<td><code>jest</code>, <code>vitest</code>, <code>jasmine-core</code>, or <code>mocha</code></td>
+<td>test case names (an API common to all four)</td>
+</tr>
+<tr>
+<td><code>react</code></td>
+<td><code>react</code></td>
+<td>JSX events (<code>onClick</code>), component/hook/page/context families, React envelopes</td>
+</tr>
+<tr>
+<td><code>express</code></td>
+<td><code>express</code></td>
+<td><strong>call</strong> entries (<code>app.get('/x', fn)</code>), routes/controllers/repositories layers, cross-cutting middleware</td>
+</tr>
+<tr>
+<td><code>fastify</code></td>
+<td><code>fastify</code></td>
+<td>same, with a receiver typed <code>FastifyInstance</code>, cross-cutting hooks</td>
+</tr>
+<tr>
+<td><code>axios</code></td>
+<td><code>axios</code></td>
+<td>calls on an <strong>imported module</strong> (<code>axios.patch(url)</code>) count as network calls</td>
+</tr>
+<tr>
+<td><code>nest-axios</code></td>
+<td><code>@nestjs/axios</code></td>
+<td>requests on <code>HttpService</code> 1/3/4; no proof of subscription to the Observable</td>
+</tr>
+<tr>
+<td><code>typeorm</code></td>
+<td><code>typeorm</code></td>
+<td>read and modification requests on an imported <code>Repository</code>, for the 0.3 family declared in the source’s manifest</td>
+</tr>
+<tr>
+<td><code>kotlin</code></td>
+<td>the Gradle plugin <code>kotlin("jvm")</code> (or Android, multiplatform)</td>
+<td>the Kotlin language: <code>src/test/</code> is a test, envelopes (<code>List</code>, <code>Flow</code>…), <code>*.kts</code> set aside by default</td>
+</tr>
+<tr>
+<td><code>spring</code></td>
+<td><code>spring-boot-starter-web</code> (or <code>-webflux</code>, <code>spring-web</code>)</td>
+<td><code>@GetMapping</code>… entries, <code>@Scheduled</code> as <code>⏱ CRON</code>; <code>@RequestMapping</code> is a prefix on a class, and an entry without a verb on a method; <code>@Service</code>, <code>@Component</code> mean behavior</td>
+</tr>
+<tr>
+<td><code>swift</code></td>
+<td>a <code>Package.swift</code>, a <code>.podspec</code>, or an <code>.xcodeproj</code> at the repo root</td>
+<td>the Swift language: <code>Tests/</code> is a test, envelopes (<code>Array</code>, <code>Result</code>, <code>UUID</code>…), manifests and compiled deliverables (<code>.xcframework</code>, <code>.xcarchive</code>) set aside by default</td>
+</tr>
+<tr>
+<td><code>vapor</code></td>
+<td>the <code>vapor</code> package declared in <code>Package.swift</code></td>
+<td><strong>call</strong> entries (<code>todos.patch(":id", "done", use: markDone)</code>); controllers/repositories layers</td>
+</tr>
+</tbody>
+</table>
+<h2 id="three-lists-decide-which-stacks-are-active">Three lists decide which stacks are active</h2>
+<table>
+<thead>
+<tr>
+<th>list</th>
+<th>who writes it</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>(no key)</em></td>
+<td>Atlas</td>
+<td>what the <strong>dependencies PROVE</strong>: the <code>dependencies</code> ⊕ <code>devDependencies</code> of the member <code>package.json</code> files, the plugins and dependencies of their Gradle builds (root or a git-tracked subfolder), and Swift manifests, compared with the signatures above</td>
+</tr>
+<tr>
+<td><code>recognizers</code></td>
+<td>you</td>
+<td>what the project <strong>ADDS</strong></td>
+</tr>
+<tr>
+<td><code>excludeRecognizers</code></td>
+<td>you</td>
+<td>what the project <strong>REJECTS</strong>, even if proven (a framework installed for tooling)</td>
+</tr>
+<tr>
+<td><code>recognizersActive</code></td>
+<td>Atlas</td>
+<td>the <strong>derived</strong> list: proven ⊕ added − rejected, recomputed on every load</td>
+</tr>
+</tbody>
+</table>
+<p>A rejection wins over an addition. A new Atlas stack activates on its own in an existing <a href="/atlas-site/en/manual/the-glossary#workspace">workspace</a>.
+<code>atlas init --stack nest,angular</code> is a <strong>decision</strong>: it writes <code>recognizers</code> with what you ask for
+and <code>excludeRecognizers</code> with whatever else it detected. Without <code>--stack</code>, it writes neither
+(<a href="/atlas-site/en/manual/the-command-line">the command line</a>).</p>
+<p><strong>A house copy adds to a stack; it doesn’t replace it.</strong> A <code>.atlas-workspace/stack/&lt;id&gt;.json</code> is
+<strong>merged on top of</strong> the shipped stack with the same id (<code>atlas logs</code> says so) and is read <strong>only if
+that id is active</strong>: an id unknown to the tool must appear in <code>recognizers</code>. The right place for a
+customization is still <code>project.json</code>, which merges too.</p>
+<h2 id="the-four-forms-of-an-entry-point">The four forms of an entry point</h2>
+<p>An entry is where a flow starts. Nothing is an entry without a declared rule; there is no default.
+There are four forms, plus a fifth for the route:</p>
+<table>
+<thead>
+<tr>
+<th>form</th>
+<th>what declares it</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>decorator</strong> or <strong>method name</strong></td>
+<td><code>{decorator}</code> or <code>{method}</code> + <code>kind</code></td>
+<td><code>@Post()</code>, <code>onModuleInit</code></td>
+</tr>
+<tr>
+<td><strong>call</strong></td>
+<td><code>{call: {method, recvFrom, routeArg, handlerArg}}</code></td>
+<td><code>app.get('/x', fn)</code></td>
+</tr>
+<tr>
+<td><strong>export</strong></td>
+<td><code>{export: {name, file}}</code></td>
+<td><code>export async function PATCH</code> in <code>route.ts</code></td>
+</tr>
+<tr>
+<td><strong>wrapper</strong></td>
+<td><code>{wrapper}</code>: a call with no receiver</td>
+<td><code>export default defineEventHandler(fn)</code></td>
+</tr>
+<tr>
+<td><em>(the route)</em></td>
+<td><code>{routeFromPath: {root, strip, param, verbInName, prefix}}</code></td>
+<td><code>app/api/todos/[id]/route.ts</code> → <code>/api/todos/:id</code></td>
+</tr>
+<tr>
+<td><em>(the framework)</em></td>
+<td><code>slashFinal</code> · <code>optionsSlash</code> · <code>verbeUniversel: "all"</code></td>
+<td><code>retire</code>, <code>ignore</code>, <code>garde</code>, otherwise unknown; <code>app.all</code>, any verb</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The receiver must be the one the rule requires.</strong> In the call form, <code>recvFrom</code> has three shapes:</p>
+<table>
+<thead>
+<tr>
+<th><code>recvFrom</code></th>
+<th>what it requires</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a list of names</td>
+<td>a receiver <strong>typed</strong> by one of these factories (<code>const app = express()</code>) or by an annotated parameter (<code>app: FastifyInstance</code>)</td>
+<td><code>app.get('/x', fn)</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><strong>no</strong> receiver: a global function</td>
+<td><code>setInterval(purge, ms)</code></td>
+</tr>
+<tr>
+<td><code>["*"]</code></td>
+<td><strong>any</strong> receiver, but there must be one: the method name is enough, because it belongs to the platform</td>
+<td><code>btn.addEventListener('click', onSave)</code>, <code>window.setInterval(sync, ms)</code></td>
+</tr>
+</tbody>
+</table>
+<p>In the first shape, an untyped receiver gives <strong>no entry</strong>: the “entry without a
+type” blind spot says so (<a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a>). A <code>["*"]</code> rule that also declares <code>routeArg</code> is <strong>rejected at load time</strong>:
+<code>[atlas] entry refused: …</code> (<code>atlas logs</code>).</p>
+<p><strong>A route is read from a written string.</strong> When the rule declares <code>routeArg</code> (<code>express</code>,
+<code>fastify</code>), that argument must be written in the call: a literal (<code>'/todos'</code>),
+a template (<code>`${prefix}/todos`</code>), or a concatenation that contains a string. <code>byId.get(id)</code> is neither
+an entry nor a blind spot. Vapor writes its route in pieces (<code>routeArgs: "chaines"</code>): <code>patch(":id", "done", …)</code> → <code>/:id/done</code>.</p>
+<p><strong>An inline handler has a <a href="/atlas-site/en/manual/the-glossary#noeud">node</a> only if a name identifies it</strong>: its route, or its wrapper.
+<code>el.addEventListener('click', () =&gt; …)</code> only has <code>addEventListener</code>, shared across the file, so there is no node
+(“inline handler” blind spot if the <a href="/atlas-site/en/manual/the-glossary#diff">diff</a> touches it); name the function. A handler node
+owns its calls: <code>todosRoutes(app)</code> doesn’t carry its <code>⇄</code>. Without a node, its calls
+stay with the enclosing function.
+<code>handlerArg</code> is the last argument by default (an inline middleware is skipped).</p>
+<p><strong>A handler passed through a wrapper reads like a bare one</strong>, with nothing to declare:
+<code>app.post('/x', journalise(async (req) =&gt; …))</code> has its node, named after its route. One level, one function;
+beyond that, you get a “wrapper not read” blind spot. A stack <code>wrapper</code> stays with its rule.</p>
+<p><strong>A route taken from the path is complete</strong>: it never gets a <code>…/</code> admission, and there is no <code>routePrefix</code> to declare.</p>
+<h2 id="the-projectjson-keys">The <code>project.json</code> keys</h2>
+<h3 id="identity-and-scope">Identity and scope</h3>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>what it changes</th>
+<th>default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>the name shown in the <a href="/atlas-site/en/manual/the-glossary#registre">registry</a> and in the config header</td>
+<td>the folder name</td>
+</tr>
+<tr>
+<td><code>stack</code></td>
+<td>a free label shown under the name (<code>nest · angular</code>)</td>
+<td>what <code>atlas init</code> detected</td>
+</tr>
+<tr>
+<td><code>formeDuNumero</code></td>
+<td><a href="/atlas-site/en/manual/the-glossary#forme-du-numero">number format</a>: <code>"prefixe"</code> (<code>PROJ-412</code>) or <code>"entete"</code> (<code>#469</code>)</td>
+<td><code>"prefixe"</code></td>
+</tr>
+<tr>
+<td><code>prefixe</code></td>
+<td>the prefix of the numbers Atlas gives this project’s tickets</td>
+<td><code>AT</code></td>
+</tr>
+<tr>
+<td><code>commitTypes</code></td>
+<td>commit types <strong>added</strong> to the conventional ones (<code>["hotfix"]</code>)</td>
+<td>absent: the conventional ones</td>
+</tr>
+<tr>
+<td><code>domainesSensibles</code></td>
+<td>the <a href="/atlas-site/en/manual/the-glossary#domaine-sensible">sensitive domains</a> (<code>nom</code>, <code>mots</code>)</td>
+<td>absent</td>
+</tr>
+<tr>
+<td><code>vocabulaire</code></td>
+<td>the <a href="/atlas-site/en/manual/the-glossary#vocabulaire-du-projet">project vocabulary</a> (<code>mot</code>, <code>definition</code>, <code>noms</code>)</td>
+<td>absent</td>
+</tr>
+<tr>
+<td><code>frontRepos</code></td>
+<td>a regular expression tested against a repo’s name. <strong>No effect on the <a href="/atlas-site/en/manual/the-glossary#carte">map</a></strong>: see below</td>
+<td><code>front|web|app|pwa|-ui|admin</code>, or the repos where a dependency proves a front end</td>
+</tr>
+<tr>
+<td><code>exclude</code></td>
+<td>the repos removed from discovery (<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>)</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>repos[]</code></td>
+<td>per-repo overrides (<code>branch</code>, <code>routePrefix</code>, <code>productionBase</code>; see <a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>)</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>recognizers</code> · <code>excludeRecognizers</code></td>
+<td>stacks added / rejected</td>
+<td>absent</td>
+</tr>
+<tr>
+<td><code>repoAffix</code></td>
+<td>the <a href="/atlas-site/en/manual/the-glossary#affixe-des-depots">repo affix</a> (<code>"acme"</code>)</td>
+<td>inferred</td>
+</tr>
+<tr>
+<td><code>base</code></td>
+<td>the <a href="/atlas-site/en/manual/the-glossary#ligne-de-base">base line</a> a <a href="/atlas-site/en/manual/the-glossary#feature">feature</a> is compared with (<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>)</td>
+<td><code>develop</code>, or <code>BASE</code> from the environment</td>
+</tr>
+<tr>
+<td><code>storybook</code></td>
+<td>the Storybook that the Design panel shows and starts (<code>repo</code>, <code>commande</code>, <code>port</code>)</td>
+<td>absent; <code>npm run storybook</code>, port 6006</td>
+</tr>
+<tr>
+<td><code>skillsDuProjet</code></td>
+<td>the <a href="/atlas-site/en/manual/the-glossary#skill">skill</a> that plays each <a href="/atlas-site/en/manual/the-glossary#moment">moment</a>, written by the AI page</td>
+<td>Atlas’s method</td>
+</tr>
+<tr>
+<td><code>recette.sensibles</code></td>
+<td>field names to mask in an <a href="/atlas-site/en/manual/the-acceptance-run">acceptance run</a>, in addition to those Atlas masks</td>
+<td>absent</td>
+</tr>
+</tbody>
+</table>
+<p><code>repoAffixActive</code>, <code>recognizersActive</code>, and <code>baseActive</code>, served to the screen, are
+<strong>derived</strong>: writing them does nothing.</p>
+<h3 id="front-end-is-judged-file-by-file">“Front end” is judged file by file</h3>
+<p>A single repo can hold both front-end and back-end code. A file is front end if it is a <strong>carrier</strong> (none ships today), if it has a <strong>sibling template</strong>
+(<code>user.component.html</code> next to the <code>.ts</code>), or if it has a <code>⚡</code> entry read from JSX or markup.
+Otherwise it reads as back end.</p>
+<h3 id="palette-taste">Palette (taste)</h3>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>what it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layers[]</code></td>
+<td>the layers: <code>key</code> (<code>ctrl</code>, <code>svc</code>, <code>repo</code>, <code>m2m</code>, <code>help</code>, <code>contract</code>), <code>label</code>, <code>color</code> (only its <strong>hue</strong> counts), <code>icon</code>, <code>default: true</code> if nothing matches. They give a row its pill (<a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a>)</td>
+</tr>
+<tr>
+<td><code>fileTypes[]</code></td>
+<td>the icon by suffix (<code>match</code>, <code>icon</code>, <code>teinte</code> from the theme, <code>default: true</code> otherwise); json, html, css, and md are served by default; <code>color</code> and <code>bg</code> are ignored</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recognition-project--stacks">Recognition (project ⊕ stacks)</h3>
+<p>Each key combines what your <code>project.json</code> writes <strong>and</strong> what the active stacks bring,
+concatenated and deduplicated, yours first.</p>
+<table>
+<thead>
+<tr>
+<th>key (project)</th>
+<th>its stack equivalent</th>
+<th>what it changes on screen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layers[].match</code></td>
+<td><code>layers[]</code> (<code>{match, layer}</code>)</td>
+<td>puts a symbol in a layer → the <strong>color</strong> of its pill</td>
+</tr>
+<tr>
+<td><code>entries[]</code></td>
+<td><code>entries[]</code></td>
+<td>the four forms above, with their <code>kind</code> (<code>http</code>, <code>cron</code>, <code>hook</code>, <code>ui</code>, <code>m2m</code>): what makes a method an <strong>entry point</strong>, and so the start of a flow, with its <a href="/atlas-site/en/manual/the-glossary#declencheur">trigger</a> (<code>▶ HTTP</code>, <code>⏱ CRON</code>)</td>
+</tr>
+<tr>
+<td><code>families[]</code></td>
+<td><code>families[]</code></td>
+<td><code>{key, match}</code>: the name counted in the Inventory. A <a href="/atlas-site/en/manual/the-glossary#famille">family</a> carries no layer, so no color. Two keys change the map itself, <code>test</code> and <code>mock</code> (see below)</td>
+</tr>
+<tr>
+<td><code>contractFiles[]</code></td>
+<td><code>contractFiles[]</code></td>
+<td>files <strong>not read as code</strong> and treated as public surface by their suffix (<code>.graphql</code>) → a <a href="/atlas-site/en/manual/the-glossary#contrat">contract</a>, with the <code>c</code> pill. Code, by contrast, is judged by its <strong>content</strong></td>
+</tr>
+<tr>
+<td><code>crossCutting[]</code></td>
+<td><code>crossCuttingFiles[]</code></td>
+<td>cross-cutting infrastructure (guards, interceptors, pipes, filters, middleware, hooks): it doesn’t start a flow and sits under the entry it protects; family <code>transverse</code></td>
+</tr>
+<tr>
+<td><code>m2mCalls[]</code></td>
+<td><code>m2mCalls[]</code></td>
+<td>a network call is recognized by the <strong>receiver’s type</strong>, as <code>&lt;InjectedType&gt;.&lt;verb&gt;</code> (<code>HttpService.post</code>, or <code>*.post</code> for any receiver): the dependency injection pattern</td>
+</tr>
+<tr>
+<td><code>m2mModules[]</code></td>
+<td><code>m2mModules[]</code></td>
+<td>a network call is recognized by the <strong>imported module</strong>: <code>[{ "module": "axios", "methods": ["get","post"] }]</code>. A subpath of the same package counts; a package whose name merely starts the same doesn’t</td>
+</tr>
+<tr>
+<td><code>m2mFunctions[]</code></td>
+<td><code>m2mFunctions[]</code></td>
+<td>a network call is a <strong>free function</strong>: <code>["fetch"]</code>, <code>["$fetch"]</code>. The verb comes from the <code>method</code> option of the second argument; without it, <code>GET</code>, the platform default</td>
+</tr>
+<tr>
+<td><code>modelesEffets[]</code></td>
+<td><code>modelesEffets[]</code></td>
+<td><code>id</code>, <code>module</code>, <code>export</code>, <code>forme</code>, <code>methodes</code>, numeric <code>versions</code> families, <code>nature</code>: <strong>request</strong>, no dot. Source manifest at the same ref; unknown version or conflict reported. <a href="/atlas-site/en/manual/when-atlas-cannot-see#an-effect-request-is-not-its-completion">Limits</a></td>
+</tr>
+<tr>
+<td><code>uiEvents</code></td>
+<td><code>uiEvents</code></td>
+<td>which attributes of a tag are an <strong>event</strong>: <code>{attrPrefix: "on"}</code> (<code>onClick</code> → <code>click</code>) or <code>{attrs: [...]}</code>. If not declared, no <code>⚡</code> entry comes from an attribute</td>
+</tr>
+<tr>
+<td><code>carriers[]</code></td>
+<td><code>carrier</code></td>
+<td>the <strong>carriers</strong>: <code>{id, match}</code>, files that embed their script (none ships today)</td>
+</tr>
+<tr>
+<td><code>fieldInjectors[]</code></td>
+<td>same</td>
+<td>injection functions whose argument <strong>names the type</strong> of a field (<code>private x = inject(Service)</code>): without them, no call starting from that field is resolved</td>
+</tr>
+<tr>
+<td><code>routePrefixDecorators[]</code></td>
+<td>same</td>
+<td><strong>class</strong> decorators whose 1st argument carries a route prefix (<code>Controller</code>): this is what rebuilds an endpoint’s URL</td>
+</tr>
+<tr>
+<td><code>routeVersionDecorators[]</code></td>
+<td>same</td>
+<td>decorators carrying an endpoint’s <strong>version</strong> (<code>Version</code>): it shows as a qualifier (<code>· v5</code>), never as a URL segment</td>
+</tr>
+<tr>
+<td><code>behaviorDecorators[]</code></td>
+<td>same</td>
+<td>class decorators that mean “<strong>behavior</strong>” (<code>Component</code>, <code>Injectable</code>, <code>Module</code>…): such a class is never a data class. Nothing declared → “stack to declare” blind spot</td>
+</tr>
+<tr>
+<td><code>selectorDecorators[]</code></td>
+<td>same</td>
+<td>class decorators carrying a rendered <code>selector</code> (<code>Component</code>, <code>Directive</code>): without them, no front-end component is linked to its tag (“selectors to declare” blind spot)</td>
+</tr>
+<tr>
+<td><code>componentSuffixes[]</code></td>
+<td>same</td>
+<td>suffixes removed from a component’s <strong>label</strong> (<code>user.component.ts</code> → <code>user</code>)</td>
+</tr>
+<tr>
+<td><code>tests</code></td>
+<td><code>tests</code></td>
+<td>the test framework’s names: <code>case</code>, <code>group</code>, <code>caseSkipped</code>, <code>groupSkipped</code>, <code>globals</code> (<code>jest</code>, <code>expect</code>, <code>vi</code>), and <code>testInfra</code> (<code>jest.config</code>, <code>setup-jest</code>…). This is what files tests under the method their body calls. Nothing declared → “tests to declare” blind spot</td>
+</tr>
+<tr>
+<td><code>builtinTypes[]</code></td>
+<td>same</td>
+<td>the <strong>envelopes</strong>, which surround data without being data (<code>Promise</code>, <code>Partial</code>, <code>Observable</code>, <code>NextResponse</code>): without them, <code>Promise&lt;OrderDto&gt;</code> would name two pieces of data. Nothing declared → signature types aren’t read, “wrappers to declare” blind spot</td>
+</tr>
+<tr>
+<td><code>plugins[]</code></td>
+<td><code>templateParser</code></td>
+<td>a framework <a href="/atlas-site/en/manual/the-glossary#plugin">plugin</a>: <code>{id, match}</code>; see below</td>
+</tr>
+<tr>
+<td><code>defaultSetAside[]</code></td>
+<td><code>defaultSetAside[]</code></td>
+<td>files <strong>set aside by default</strong>: <a href="/atlas-site/en/manual/the-glossary#de-cote">set aside</a>, they drop out of what you have left to read</td>
+</tr>
+<tr>
+<td><code>erreursHttp[]</code> · <code>reponseHttp</code> · <code>composeursDeDecorateurs[]</code> · <code>paquetsDeDecorateurs[]</code></td>
+<td>same</td>
+<td>an endpoint’s response codes and composed decorators: carried by the <code>nest</code> stack, you rarely need to write them</td>
+</tr>
+</tbody>
+</table>
+<h3 id="declaring-tests-setting-a-folder-aside">Declaring tests, setting a folder aside</h3>
+<p><strong>Test files your stack doesn’t see.</strong> In <code>projet-api</code>, declare the <code>scripts/verify-*.ts</code> scripts as tests:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">{ </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"families"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [{ </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"key"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"test"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">"match"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"scripts/verify-"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">] }] }</span></span></code></pre>
+<p>These files are no longer read as
+code (no symbols, no edges, no roots, no weight in the Todo) and no longer count in the
+search for callers <a href="/atlas-site/en/manual/the-glossary#hors-du-diff">outside the diff</a>, capped at 24 files (“files (cap)” blind spot).</p>
+<p>Without an active test framework (<code>jest</code> stack), Atlas doesn’t know the case names (<code>it</code>, <code>describe</code>):
+each file remains a <a href="/atlas-site/en/manual/the-glossary#noeud-fichier">file node</a> outside any flow, with no cases and no <a href="/atlas-site/en/manual/the-glossary#rond">dot</a>, and the
+“tests to declare” blind spot says so. With a test framework, each case sits under the method it tests
+(<a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a>).</p>
+<p><strong>A whole folder set aside.</strong> <code>defaultSetAside: ["fixtures/"]</code> sets aside everything the folder contains, at
+any depth, at the start of a path or further down (<code>src/fixtures/…</code>), but never a <code>fixtures.ts</code> file. A binary needs no pattern.
+A set-aside file <strong>isn’t read</strong>: it keeps its place in Files › This ticket, with no dot,
+no symbols, and no entry, and the map is faster.</p>
+<blockquote>
+<p>⚠️ Two similar spellings match <strong>nothing</strong>, without a word: <code>fixtures</code> without the trailing <code>/</code> (read as
+a file name) and <code>./fixtures/</code> (a path seen by Atlas never starts with <code>./</code>). A lone <code>/</code>
+is ignored.</p>
+</blockquote>
+<h2 id="which-pattern-wins">Which pattern wins</h2>
+<table>
+<thead>
+<tr>
+<th>list</th>
+<th>pattern form</th>
+<th>who wins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layers[].match</code></td>
+<td>substring of <em>path + class name</em>, case-insensitive</td>
+<td>the <strong>first declared layer</strong> with a matching pattern; otherwise the <code>default</code> layer. With no layer configured at all, a fallback recognizes <code>.controller.ts</code> / <code>…Controller</code> and <code>/repositories/</code> / <code>.repo.ts</code>, and the rest goes to <code>svc</code></td>
+</tr>
+<tr>
+<td><code>families[].match</code></td>
+<td>suffix (<code>.module.ts</code>) or path substring (<code>/migrations/</code>), case-insensitive</td>
+<td>the <strong>suffix</strong> first, then the <strong>longest</strong>. <code>-routing.module.ts</code> beats <code>.module.ts</code>; <code>foo.service.spec.ts</code> is a test, not a service. Declaration order decides nothing</td>
+</tr>
+<tr>
+<td><code>entries[]</code></td>
+<td>decorator, method, call, export, or wrapper</td>
+<td>the <strong>first pattern that answers</strong>, so a house rule wins over the framework’s</td>
+</tr>
+<tr>
+<td><code>contractFiles</code> · <code>crossCutting</code></td>
+<td>suffix</td>
+<td>the first match</td>
+</tr>
+<tr>
+<td><code>fileTypes[].match</code></td>
+<td>suffix</td>
+<td>the <strong>longest</strong>, project or stack; on a tie, the project; the <code>default</code> entry is the fallback</td>
+</tr>
+<tr>
+<td><code>plugins[].match</code> · <code>carriers[].match</code></td>
+<td>suffix</td>
+<td><strong>every</strong> plugin with a pattern covering the file parses it, hence the merge by <code>id</code>, which guarantees a parser appears only once</td>
+</tr>
+<tr>
+<td><code>defaultSetAside</code></td>
+<td><code>*.module.ts</code> = suffix; <code>fixtures/</code> = a folder; <code>*.xcframework/</code> = a folder by its ending; otherwise an exact path, a path ending, or an exact file name. A star anywhere but the start (<code>vite.config.*</code>) matches <strong>nothing</strong></td>
+<td>the first match</td>
+</tr>
+<tr>
+<td><code>testInfra</code></td>
+<td>file name without extension: equal, or followed by a dot (<code>jest.config</code> covers <code>jest.config.ts</code>)</td>
+<td>the first match</td>
+</tr>
+</tbody>
+</table>
+<p>An empty pattern in a family is ignored (it would match everything). A stack declared twice yields
+what it yields once.</p>
+<h2 id="framework-plugins">Framework plugins</h2>
+<p>A plugin reads a particular syntax: <strong><code>angular-template</code></strong> (events in a <code>.component.html</code>).</p>
+<p>The plugin knows how to <strong>parse</strong>; the config says <strong>which files</strong>: the stack (<code>templateParser</code>, <code>carrier</code>) or
+your <code>project.json</code> (<code>plugins: [{ "id": "angular-template", "match": [".component.html"] }]</code>, or
+<code>carriers: [...]</code>). The two merge <strong>by <code>id</code></strong>, with their patterns combined: a parser never runs twice
+on a file. An unknown <code>id</code> is ignored; a plugin that can’t extract a script is never a
+carrier. Custom element tags (with a hyphen) are read without a plugin.</p>
+<h2 id="before-you-add-a-rule">Before you add a rule</h2>
+<p><strong>Why doesn’t the engine know this on its own?</strong> Structure comes first: injected type before file
+name. A framework rule goes in its stack; a project rule goes in <code>project.json</code>.
+The Inventory in the <a href="/atlas-site/en/manual/the-glossary#brief">brief</a> and its blind spots name what is missing: the <strong><code>unclassified</code></strong> <a href="/atlas-site/en/manual/the-glossary#seau">bucket</a>, “prefix to declare”, “entry without a type”.</p>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li>It doesn’t <strong>copy</strong> the stacks into your workspace, and never overwrites a <code>stack/&lt;id&gt;.json</code> you placed there.</li>
+<li><code>project.json</code> isn’t validated against a schema: a misspelled key is ignored.</li>
+<li>It doesn’t <strong>version your <a href="/atlas-site/en/manual/the-glossary#casier-local">local locker</a></strong> (the threads you opened and the <a href="/atlas-site/en/manual/the-glossary#branche">branch</a> you read, yours alone): the
+<code>.gitignore</code> written by <code>atlas init</code> excludes it (<a href="/atlas-site/en/manual/configuring-a-project">Configuring
+a project</a>).</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<h3 id="service-surfaces-and-third-parties">Service surfaces and third parties</h3>
+<p>A call can join a <strong>member outside the feature</strong> that uses a proven stack (<code>jointureHorsFeature</code>: Nest, Express,
+Fastify; any other rule stops the join), at its base (otherwise its only integration line, or the <code>origin/HEAD</code> line if more
+recent): full path, verb, uniqueness; line and date are reported. Only a <strong>candidate service</strong> stops it, with
+the reason given: an HTTP entry, an unread decorator (composed, or from a package outside <code>paquetsDeDecorateurs</code>),
+a slash option (<code>optionsSlash</code>), unread code that may carry one (Python declaring Flask…, never shell).
+No base proves a shared deployment; the feature’s own join stays.</p>
+<p><code>networkClients: [{"repo":"front","host":"https://api.example","service":"api"}]</code> optionally
+breaks ties; <code>external: "Courrier"</code> names a third party, <code>client</code> a network type, module, or function,
+<code>baseUrl</code> the prefix of a relative URL (<code>null</code>: unknown). Unreadable or contradictory: “network declaration”
+blind spot. The third party remains a <strong>request with no dot</strong>.</p>
+<h3 id="what-is-still-limited">What is still limited</h3>
+<ul>
+<li><strong>A route stored in a constant isn’t read.</strong> <code>app.get(ROUTES.list, fn)</code> has no written
+string, so there is no entry; on a typed receiver, the “route not written” blind spot says so (regex or
+array: “non-literal route”).</li>
+<li><strong>Unreadable <code>project.json</code></strong>: minimal config; only Config reports it, when you save.</li>
+<li><strong>Languages read</strong>: TS/JS, Kotlin, Swift; no compiler required. A <code>.java</code> file is recognized but not read.</li>
+<li><strong>Kotlin/Swift</strong>: no type inference. Kotlin requires the package folder; Swift reads <code>Package.swift</code>.
+Gradle catalogs, multi-module, JUnit, Vapor prefixes, and XCTest remain unread.</li>
+<li><strong>An unreadable decorator route</strong> (<code>@GetMapping(path = ["/a", "/b"])</code>, <code>@Get(ROUTES.list)</code>) leaves
+a root with no label; the “route unreadable” blind spot says so.</li>
+<li><strong>The <code>m2m</code> layer is up to you.</strong> No stack defines it: it depends on the names of your internal
+clients. Without a <code>layers[].match</code> rule, the inter-service color is never assigned.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/configuring-a-project"><small>← previous</small>Configuring a project</a><a class="droite" href="/atlas-site/en/manual/connecting-your-ai"><small>next →</small>Connecting your AI</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#shipped-stacks">Shipped stacks</a></li><li><a href="#three-lists-decide-which-stacks-are-active">Three lists decide which stacks are active</a></li><li><a href="#the-four-forms-of-an-entry-point">The four forms of an entry point</a></li><li><a href="#the-projectjson-keys">The project.json keys</a></li><li><a class="h3" href="#identity-and-scope">Identity and scope</a></li><li><a class="h3" href="#front-end-is-judged-file-by-file">“Front end” is judged file by file</a></li><li><a class="h3" href="#palette-taste">Palette (taste)</a></li><li><a class="h3" href="#recognition-project--stacks">Recognition (project ⊕ stacks)</a></li><li><a class="h3" href="#declaring-tests-setting-a-folder-aside">Declaring tests, setting a folder aside</a></li><li><a href="#which-pattern-wins">Which pattern wins</a></li><li><a href="#framework-plugins">Framework plugins</a></li><li><a href="#before-you-add-a-rule">Before you add a rule</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li><li><a class="h3" href="#service-surfaces-and-third-parties">Service surfaces and third parties</a></li><li><a class="h3" href="#what-is-still-limited">What is still limited</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

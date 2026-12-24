@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>When Atlas cannot see · Atlas</title><meta name="description" content="The page about trust: what Atlas proved, what it couldn't prove, and where it tells you, so you know what you are signing when you endorse."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/when-atlas-cannot-see"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/when-atlas-cannot-see"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/quand-atlas-ne-voit-pas"><meta property="og:title" content="When Atlas cannot see · Atlas"><meta property="og:description" content="The page about trust: what Atlas proved, what it couldn't prove, and where it tells you, so you know what you are signing when you endorse."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/when-atlas-cannot-see"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/quand-atlas-ne-voit-pas" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see" aria-current="page">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>When Atlas cannot see</h1><p class="chapo">The page about trust: what Atlas proved, what it couldn&#39;t prove, and where it tells you, so you know what you are signing when you endorse.</p><h2 id="yes-no-i-could-not-check">Yes, no, I could not check</h2>
+<p>Atlas distinguishes <em>yes</em>, <em>no</em>, and <em>I could not check</em>. A counter doesn’t drop to zero
+because nobody looked, and two similar names don’t prove a link.</p>
+<p>Example: in <strong>Files › This ticket</strong>, the row of a method that makes an HTTP call carries <code>⇄ PATCH</code>.
+If Atlas can’t find the route being called, the mark stays, dotted, and its tooltip says
+“unmatched endpoint”: the call is a fact, only its destination is missing.</p>
+<p>A <strong><a href="/atlas-site/en/manual/the-glossary#angle-mort">blind spot</a></strong> says where Atlas stopped, and why.</p>
+<h2 id="where-the-admissions-are-gathered">Where the admissions are gathered</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What you read there</th>
+<th>What it’s for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atlas brief &lt;feature-id&gt;</code></td>
+<td>the <code>WHAT I COULD NOT PROVE   (to check by hand)</code> section: one line per kind, then <strong>up to five</strong> named entries with their repo, file, and line, then “… and N others”</td>
+<td>going to see <strong>which ones</strong>, or pasting the text into a <a href="/atlas-site/en/manual/the-glossary#merge-request">merge request</a></td>
+</tr>
+</tbody>
+</table>
+<p>With no blind spot, the <a href="/atlas-site/en/manual/the-glossary#brief">brief</a> says: <code>(nothing — every edge of this map is proven)</code>.</p>
+<p>The screen doesn’t list them; the brief is what
+gathers them. A blind spot never counts toward what is left to read, because it isn’t a task. See
+<a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a> and <a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a>.</p>
+<blockquote>
+<p>⚠️ The labels below are the <strong>short</strong> names of the kinds. The brief names the same kinds
+in longer sentences.</p>
+</blockquote>
+<h2 id="the-blind-spots-one-by-one">The blind spots, one by one</h2>
+<h3 id="the-reading-report">The reading report</h3>
+<p>For each repo, the brief counts the code calls and references that Atlas <strong>read</strong>, those it
+linked to their target (<strong>resolved</strong>), and those the map keeps (<strong>kept</strong>). A read that didn’t
+happen is reported as “could not check”, never as zero.</p>
+<p>Four kinds name what wasn’t read: <strong>language not read</strong>, <strong>grammar unavailable</strong>,
+<strong>source unreadable</strong>, and <strong>capability not supported</strong>. A document, a binary, or a set-aside file
+isn’t a missing language.</p>
+<h3 id="an-effect-request-is-not-its-completion">An effect request is not its completion</h3>
+<p>When your code calls TypeORM <code>Repository</code> 0.3, Axios 1, or <code>HttpService</code> from <code>@nestjs/axios</code> 1/3/4, the
+map places a <strong>request</strong> (read, modification, or HTTP call) under the calling method. It has no
+<a href="/atlas-site/en/manual/the-glossary#rond">dot</a>. Hovering it shows the import, the manifest, the version, and the rule
+that prove it. An unknown or contradictory version gives the <strong>effect not established</strong> blind spot.</p>
+<p>The call proves neither success, nor delivery, nor a database commit. Atlas follows direct
+imports, simple types, and objects built on the spot, in TypeScript. It doesn’t follow re-exports,
+chained factories, or injection tokens. See <a href="/atlas-site/en/manual/stacks-and-project-json"><code>modelesEffets</code></a>.</p>
+<h3 id="a-declaration-is-missing-and-you-can-fix-it">A declaration is missing, and you can fix it</h3>
+<p>These aren’t failed inferences but <strong>empty slots</strong> in the <a href="/atlas-site/en/manual/the-glossary#projet">project’s</a> configuration. A capability that
+defaults to empty looks like a missing capability, so Atlas tells you which one to fill in. Put the keys in <code>.atlas-workspace/project.json</code> or in an
+<code>.atlas-workspace/stack/*.json</code>. See <a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>What it says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>base missing</strong></td>
+<td>this repo carries the <a href="/atlas-site/en/manual/the-glossary#feature">feature</a>, and the <strong><a href="/atlas-site/en/manual/the-glossary#ligne-de-base">base line</a></strong> Atlas is looking for doesn’t exist in it, nor do <code>develop</code>, <code>master</code>, or <code>main</code>. With no starting point for the <a href="/atlas-site/en/manual/the-glossary#diff">diff</a>, the repo <strong>leaves the map</strong> rather than taking the feature as its own base</td>
+<td>declare the project’s base line, or this feature’s (<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>)</td>
+</tr>
+<tr>
+<td><strong>tests to declare</strong></td>
+<td>a <code>test</code> family is recognized without a test <a href="/atlas-site/en/manual/the-glossary#stack">stack</a>: specs stay out of review, with no dot, and their cases aren’t read. With no <code>test</code> <a href="/atlas-site/en/manual/the-glossary#famille">family</a>, every spec goes back to being an ordinary file to read</td>
+<td>enable the test stack (<code>jest</code> also covers Vitest, Jasmine, and Mocha) and the language stack, through a dependency in a member <code>package.json</code> or through <code>recognizers</code></td>
+</tr>
+<tr>
+<td><strong>wrappers to declare</strong></td>
+<td><code>builtinTypes</code> isn’t declared anywhere: Atlas doesn’t know which names <strong>wrap</strong> data without being data (<code>Promise</code>, <code>Observable</code>…), so it doesn’t read the types of a signature</td>
+<td>declare <code>builtinTypes</code>; the language stack carries it</td>
+</tr>
+<tr>
+<td><strong>prefix to declare</strong></td>
+<td>some endpoints of this repo show a <strong>relative</strong> route, with a leading <code>…/</code>: the module’s mount prefix isn’t read. A route taken from the <strong>file path</strong> (Next, Nuxt, SvelteKit) never triggers it, because it is complete by construction</td>
+<td>declare <code>routePrefix</code> on the repo. The <code>…</code> disappears: its absence says <em>“this route is exact”</em></td>
+</tr>
+<tr>
+<td><strong>stack to declare</strong></td>
+<td>no <code>behaviorDecorators</code>: every decorated class counts as a <strong>data</strong> class, so files are judged “surface” when they aren’t. Reported only where the verdict <strong>could</strong> have changed</td>
+<td>add the project’s stack to <code>recognizers</code> (<code>["nest"]</code>), or the key in a <code>stack/*.json</code></td>
+</tr>
+<tr>
+<td><strong>selectors to declare</strong></td>
+<td>component tags are written in templates, with no <code>selectorDecorators</code> declared: no component is linked to its tag, and its children show up as roots</td>
+<td>same, with the project’s front-end stack</td>
+</tr>
+<tr>
+<td><strong>network declaration</strong></td>
+<td>a <code>networkClients</code> entry that is malformed, contradictory, has an unknown base, or contradicts a proven join: it isn’t applied, and the join stays</td>
+<td>fix it in <code>project.json</code></td>
+</tr>
+<tr>
+<td><strong>entry to declare</strong></td>
+<td>a file in the controller <a href="/atlas-site/en/manual/the-glossary#couche">layer</a> exposes <strong>no</strong> entry point: either it exposes nothing, or its entry decorator isn’t declared, and then those methods carry no <a href="/atlas-site/en/manual/the-glossary#flux">flow</a></td>
+<td>open the named file, look at the decorator on its methods, and add it to <code>entries</code> if it is missing</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-cap-was-reached-an-engine-limit">A cap was reached: an engine limit</h3>
+<p>Atlas limits its cost, and <strong>says so</strong>: a cap left unsaid would read as a fact (“these are the only
+callers”).</p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>What it says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>climb (cap)</strong></td>
+<td>the climb to the callers stopped at the maximum depth: the root you see may only be a step on the way</td>
+<td>go up by hand from the symbol named in the brief</td>
+</tr>
+<tr>
+<td><strong>descent (cap)</strong></td>
+<td>the descent to the network boundary stopped. Reported only where a call may exit further down</td>
+<td>open that symbol and follow what it calls</td>
+</tr>
+<tr>
+<td><strong>files (cap)</strong></td>
+<td>a climb found more candidate files than the read cap: some weren’t opened</td>
+<td>don’t read the list of callers as complete</td>
+</tr>
+<tr>
+<td><strong>boundary dropped (far)</strong></td>
+<td>the opposite of a failure: a call to another service <strong>is</strong> proven, but too much context separates it from what the feature touches, and the map doesn’t keep it</td>
+<td>find the named symbol in the brief, and follow the call by hand from there</td>
+</tr>
+<tr>
+<td><strong>cross-cutting (cap)</strong></td>
+<td>a cross-cutting element (guard, interceptor) is grafted under only <strong>part</strong> of its sites: the list shown isn’t complete</td>
+<td>read “these entries, <strong>and others</strong>”, never “these entries, not the others”</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-call-or-an-entry-atlas-refuses-to-place">A call or an entry Atlas refuses to place</h3>
+<p>To follow a call, Atlas opens the imported file when needed, even outside the diff, at the same
+version. When nothing proves the target, it places no link and says so.</p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>What it says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ambiguous call</strong></td>
+<td>several symbols in the repo bear the called name, and the receiver doesn’t settle it</td>
+<td>follow the call by hand; in the code, typing the receiver removes the doubt</td>
+</tr>
+<tr>
+<td><strong>call not carried by the type</strong></td>
+<td>a target is named but not established: missing read, overload, cycle, or limit reached, even with no other symbol of the same name</td>
+<td>follow the place and reason where it stopped</td>
+</tr>
+<tr>
+<td><strong>receiver without a type</strong></td>
+<td>the receiver has no declared type (local variable, parameter, field with no annotation or known injector), or the function called <strong>without a receiver</strong> is neither declared here nor imported, and a symbol in the repo bears that name</td>
+<td>annotate the field or import the function; declare an injection function in <code>fieldInjectors</code></td>
+</tr>
+<tr>
+<td><strong>type from a package</strong></td>
+<td>a touched type is written in the signature of a method whose file imports that name from a <strong>package</strong> that Atlas links to no file (another package in a monorepo): neither proof nor disproof, so the type isn’t placed under the method</td>
+<td>check by hand; a relative import or a <code>tsconfig</code> alias makes it recognized</td>
+</tr>
+<tr>
+<td><strong>entry without a type</strong></td>
+<td>a call has the <strong>shape</strong> of a declared entry (right method name, a function as the handler, a route <strong>written as a string</strong> if the rule expects one, as in <code>app.get('/x', fn)</code>), but its receiver has neither a known factory nor a declared type; or the handler passed by <strong>name</strong> is neither declared here nor imported. <code>cache.get(key)</code> doesn’t have that shape: no entry, no <a href="/atlas-site/en/manual/the-glossary#aveu">admission</a></td>
+<td>type the receiver in the code (<code>app: FastifyInstance</code>), or add its factory’s name to the stack’s <code>recvFrom</code></td>
+</tr>
+<tr>
+<td><strong>route not written</strong></td>
+<td>the receiver is typed, but the route isn’t a written string (<code>app.get(ROUTES.list, fn)</code>, a regular expression, an array): <a href="/atlas-site/en/manual/the-glossary#entree">entry</a> refused</td>
+<td>write the route as a string or template: it becomes a root</td>
+</tr>
+<tr>
+<td><strong>route unreadable</strong></td>
+<td>an entry decorator whose route can’t be read in full (a constant, several paths): the method stays a root, with no label, and no call joins it</td>
+<td>write it as a string</td>
+</tr>
+<tr>
+<td><strong>inline handler</strong></td>
+<td>a <strong>recognized</strong> entry with no route, such as a listener (<code>addEventListener</code>) or a timer (<code>setInterval</code>), whose function is written inline: its only name would be the method’s, which all such calls in the file share, so there is no <a href="/atlas-site/en/manual/the-glossary#noeud">node</a>. Reported only when the feature touches that handler</td>
+<td>name the function and pass it by name (<code>setInterval(purger, ms)</code>): it becomes a root</td>
+</tr>
+<tr>
+<td><strong>wrapper not read</strong></td>
+<td>a <strong>recognized</strong> entry whose function goes through a <a href="/atlas-site/en/manual/the-glossary#wrapper">wrapper</a> inside a wrapper (<code>journalise(retente(async () =&gt; …))</code>), or through a wrapper that takes several functions. A <strong>single</strong> wrapper reads like a bare route; beyond that there is no node, and the admission carries the route it would have had</td>
+<td>compose the wrappers into one: the route becomes a root</td>
+</tr>
+<tr>
+<td><strong><a href="/atlas-site/en/manual/the-glossary#appel-reseau">network call</a> ⇄ ?</strong></td>
+<td>a request with no proven destination: no candidate, ambiguity, incomplete list of candidates, missing base, unread path or verb. Outside the feature, Atlas compares the <strong>candidate services</strong> at their base, on the path following the origin; the blind spot says why the comparison didn’t run, or why it was inconclusive. An entry that emits keeps its <code>▶</code> and its <code>⇄</code>: the blind spot is about the <code>⇄</code>.</td>
+<td>read the reason; declare the <code>routePrefix</code> mount or the optional <code>networkClients</code> mapping (<a href="/atlas-site/en/manual/stacks-and-project-json">Stacks</a>); a third party requires an explicit declaration</td>
+</tr>
+<tr>
+<td><strong>older line read</strong></td>
+<td>a service outside the feature was read on one integration line while another of its lines is more recent: the link stays, but the base may be frozen</td>
+<td>check the named line, and declare <code>base</code> if it isn’t the right one</td>
+</tr>
+<tr>
+<td><strong>no link proven</strong></td>
+<td>two or more repos carry code in this map and <strong>no</strong> boundary between them was proven.</td>
+<td>look for the link by hand: it may go through a queue, an event, or a non-literal URL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-marker-that-lands-nowhere">A marker that lands nowhere</h3>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>What it says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="/atlas-site/en/manual/the-glossary#fil">thread</a> without a node</strong></td>
+<td>a conversation thread names a symbol that has no node on the map: it attaches to no row</td>
+<td>open it from the <a href="/atlas-site/en/manual/the-glossary#journal">Journal</a>, which says <code>outside the diff</code> or <code>no node</code>: you get its file at its line, or else the thread alone. See <a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></td>
+</tr>
+<tr>
+<td><strong>ambiguous <a href="/atlas-site/en/manual/the-glossary#ancre">anchor</a></strong></td>
+<td>a <strong>hypothesis</strong> thread, placed before the code existed, whose symbol has since been written, but under a name that several symbols in the repo bear. The thread stays on the hypothesis rather than attaching to the wrong code</td>
+<td>reopen the thread on the right reference, or rename the symbol</td>
+</tr>
+<tr>
+<td><strong><a href="/atlas-site/en/manual/the-glossary#endosse-sans-noeud">endorsed without a node</a></strong></td>
+<td>code you had <strong>endorsed</strong> no longer has any node on the map. The cause is <strong>observed</strong>, never assumed: <em>no node of this repo</em> · <em>of this file</em> · <em>file present, symbol absent</em> · <em>two symbols of this name, we cannot tell which</em></td>
+<td>see <a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a>: your review no longer has a row to sit on</td>
+</tr>
+<tr>
+<td><strong>repo missing here</strong></td>
+<td>something <strong>shared</strong> (a thread, a colleague’s review) cites a repo, and no folder in your <a href="/atlas-site/en/manual/the-glossary#chapeau">umbrella</a> has that name</td>
+<td>clone the missing repo, or rename your folder: an anchor starts with the <strong>folder name</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-modified-line-without-a-node">A modified line without a node</h3>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>What it says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>lines without a node</strong></td>
+<td>modified lines in a code file belong to <strong>no</strong> <a href="/atlas-site/en/manual/the-glossary#noeud">node</a>: no function, method, class header, touched type, or handler named by its route, nor a <a href="/atlas-site/en/manual/the-glossary#noeud-fichier">file node</a>. One per file, with what they are: <code>of code</code> (constant, table, module call), <code>in a handler with no node</code>, <code>in a type with no node</code>, <code>of imports</code>, <code>of comments</code>. A blank line doesn’t count; a comment attached above a symbol belongs to it. Tests, set-aside files, and deleted files don’t count</td>
+<td>read them in the file, at the line given: they don’t count in the lines to read</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-read-that-failed-or-is-out-of-reach">A read that failed, or is out of reach</h3>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>What it says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>search failed</strong></td>
+<td>a search in the repository failed: the one for a symbol’s callers, or the one for files that import a test mock. So Atlas does <strong>not</strong> conclude that “nobody calls it”</td>
+<td>reload the map; if it persists, the repository or its ref is unreadable (see <a href="/atlas-site/en/manual/the-git-tab">The Git tab</a>)</td>
+</tr>
+<tr>
+<td><strong>diff unreadable</strong></td>
+<td>git couldn’t produce this repo’s diff: its files aren’t on the map</td>
+<td>check that git responds in this repo, then reload the map</td>
+</tr>
+<tr>
+<td><strong>fork point not found</strong></td>
+<td>the feature was merged <strong>without a merge commit</strong> (fast-forward), and its commits don’t cite it consecutively on the line: none cites it, or another one sits in between. Atlas doesn’t guess where it started: the map is empty for this repo</td>
+<td>use a merge commit, or cite the ticket (the number first, for a named id) in every commit (<a href="/atlas-site/en/manual/the-git-tab">The Git tab</a>)</td>
+</tr>
+<tr>
+<td><strong>front templates</strong></td>
+<td>this repo carries at least one touched front-end <strong>file</strong>: a file with a sibling template, or a file with a <code>⚡</code> entry. Its methods are called by the markup and the framework lifecycle, which a search in the code doesn’t see: “not reached” is turned off there</td>
+<td>don’t conclude that a component with no warning is reached. Reported once per affected repo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="admissions-that-are-not-blind-spots">Admissions that are not blind spots</h2>
+<p>They are neither counted nor listed. They live <strong>on the row where the question arises</strong>: a local gap,
+not the engine giving up.</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Where</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>⌁</code></td>
+<td>in the brief, at the head of a <strong>flow</strong> (a root and everything it calls)</td>
+<td>this code contains changes, and no caller is resolved (hook, event, injection…). The flow starts there <strong>for lack of anything better</strong></td>
+</tr>
+<tr>
+<td><code>not reached</code></td>
+<td>on a row in Files › This ticket</td>
+<td>this symbol is touched and <strong>no caller was found</strong> in its repo. When tests reach it anyway, the tooltip says so</td>
+</tr>
+<tr>
+<td><code>boundary not compared</code></td>
+<td>on hovering a node’s pill, with a dashed outline</td>
+<td>a route, network call, or class header that the feature <strong>touches</strong>, and Atlas can’t tell whether it <strong>changed</strong>. See <a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></td>
+</tr>
+<tr>
+<td>nothing at all</td>
+<td>on a row where a call wasn’t resolved</td>
+<td>a refused call leaves <strong>no mark</strong>: the row has no child, and in the Code the name leads nowhere. The count and names are in the brief</td>
+</tr>
+<tr>
+<td><code>? N</code> in Files, “of unknown weight” in the Todo</td>
+<td>on a file or folder; under the count of what is left to read</td>
+<td>the number of <a href="/atlas-site/en/manual/the-glossary#lignes-a-relire">lines to read</a> isn’t known for those symbols. Neither counted nor forgotten, and <strong>never zero</strong></td>
+</tr>
+<tr>
+<td><code>N could not check (untyped receiver)</code></td>
+<td>head of the <a href="/atlas-site/en/manual/the-glossary#panneau-code">Code panel</a>, on a test file</td>
+<td>the test cases Atlas couldn’t tell what they test, next to <code>reach nothing on the map</code>, which is a real <em>no</em></td>
+</tr>
+<tr>
+<td><code>review not read yet</code></td>
+<td>a Board card, and the status tooltip in the header</td>
+<td>the instance hasn’t finished its first read from the <a href="/atlas-site/en/manual/the-glossary#hebergeur">host</a>; nothing failed. Until then, a feature under review keeps its git column, and “Close without coding” waits; then everything refreshes on its own. A kept Board stays on screen until then</td>
+</tr>
+<tr>
+<td><code>? review not checked</code></td>
+<td>Board card and Board header</td>
+<td>the host couldn’t be queried: “In review” says <strong>nothing</strong>, either way</td>
+</tr>
+<tr>
+<td><code>?</code> next to a sentence from the AI</td>
+<td>on a row in Files › This ticket</td>
+<td><em>the AI couldn’t verify</em> what it states, and wrote so: a <strong>declared</strong> admission, not a measurement, which the brief keeps apart from blind spots (<a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="when-the-map-is-wrong-anyway">When the map is wrong anyway</h2>
+<p>If Atlas <strong>did</strong> reach a wrong conclusion, four moves leave your repos’ code untouched.</p>
+<p><strong>Declare what is missing.</strong> The brief names families without a rule, unknown decorators, and
+missing bases. See <a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a>.</p>
+<p><strong>Have the AI fix the structure.</strong> The <strong>overlay</strong> corrects the map: <code>drop</code> folds,
+<code>layer</code> changes the layer, <code>group</code> groups. See <a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>.</p>
+<p><strong>Set aside what never needs reading.</strong> Generated files, modules, schemas:
+<code>defaultSetAside</code> takes them off the project’s worklist; they stay in place in Files, with no dot.</p>
+<p><strong>Say it.</strong> On a node, <code>?</code> records “I have <a href="/atlas-site/en/manual/the-glossary#pas-compris">not understood</a> what this does”, and an anchored thread keeps the
+question in the right place. See <a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>.</p>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>It offers no “report an error” button.</strong> Nothing on screen corrects an edge or
+deletes a node: that goes through the configuration or the overlay, two files in your project.</li>
+<li><strong>It doesn’t explain a blind spot on screen.</strong> The brief gives its <strong>kind</strong>, <strong>count</strong>,
+symbol, and position. To understand a case, you have to open the code.</li>
+<li><strong>It doesn’t rate a blind spot.</strong> The brief lists the most costly first (for lines without a node, the
+file carrying the most code comes first).</li>
+<li><strong>It never fills a gap with an assumption</strong>: no “probable” link, no guessed route, no zero
+for a missing measurement. What a wrapper does (permissions, logging) isn’t read: it remains a call.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>The brief stops at five entries per kind</strong> (“… and N others”): the named list isn’t complete.</li>
+<li><strong>A badly written <code>defaultSetAside</code> pattern matches nothing, silently.</strong> Declare a folder with its
+trailing <code>/</code> (<code>generated/</code>): without it, it is a file name, and with a leading <code>./</code> it matches no
+path. Check in Files that its files have lost their dot.</li>
+<li><strong>Thresholds can’t be changed.</strong> Climb depth, files opened, sites of a cross-cutting element,
+one level of wrapper: these are engine constants, not configuration keys.</li>
+<li><strong>A missing blind spot proves nothing.</strong> Some only speak where they <strong>point</strong> to something: a
+bounded descent if the class injects a network client, an inline handler or an unread wrapper if the
+feature touches it. Silence means “nothing to show here”, not “everything is proven”.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes"><small>← previous</small>What the AI reads and writes</a><a class="droite" href="/atlas-site/en/manual/the-command-line"><small>next →</small>The command line</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#yes-no-i-could-not-check">Yes, no, I could not check</a></li><li><a href="#where-the-admissions-are-gathered">Where the admissions are gathered</a></li><li><a href="#the-blind-spots-one-by-one">The blind spots, one by one</a></li><li><a class="h3" href="#the-reading-report">The reading report</a></li><li><a class="h3" href="#an-effect-request-is-not-its-completion">An effect request is not its completion</a></li><li><a class="h3" href="#a-declaration-is-missing-and-you-can-fix-it">A declaration is missing, and you can fix it</a></li><li><a class="h3" href="#a-cap-was-reached-an-engine-limit">A cap was reached: an engine limit</a></li><li><a class="h3" href="#a-call-or-an-entry-atlas-refuses-to-place">A call or an entry Atlas refuses to place</a></li><li><a class="h3" href="#a-marker-that-lands-nowhere">A marker that lands nowhere</a></li><li><a class="h3" href="#a-modified-line-without-a-node">A modified line without a node</a></li><li><a class="h3" href="#a-read-that-failed-or-is-out-of-reach">A read that failed, or is out of reach</a></li><li><a href="#admissions-that-are-not-blind-spots">Admissions that are not blind spots</a></li><li><a href="#when-the-map-is-wrong-anyway">When the map is wrong anyway</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

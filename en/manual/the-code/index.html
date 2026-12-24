@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Code · Atlas</title><meta name="description" content="The center panel: the real code of your feature, read again from git, with all its changes one below the other or one file at a time, along with its links, its threads and what you've already read."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-code"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-code"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/le-code"><meta property="og:title" content="The Code · Atlas"><meta property="og:description" content="The center panel: the real code of your feature, read again from git, with all its changes one below the other or one file at a time, along with its links, its threads and what you've already read."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/the-code"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/le-code" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code" aria-current="page">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>The Code</h1><p class="chapo">The center panel: the real code of your feature, read again from git, with all its changes one below the other or one file at a time, along with its links, its threads and what you&#39;ve already read.</p><h2 id="all-the-changes-in-sequence">All the changes, in sequence</h2>
+<p>When you open a <a href="/atlas-site/en/manual/the-glossary#feature">feature</a> (a ticket and its branches), the Code shows <strong>Reading</strong>: all the
+<a href="/atlas-site/en/manual/the-glossary#noeud">nodes</a> to review, one below the other. A node is a method, a type or a file touched by the
+<a href="/atlas-site/en/manual/the-glossary#diff">diff</a>, the difference between your branch and its base. You scroll, read and endorse without opening anything.</p>
+<p>The order follows execution. First come the <strong><a href="/atlas-site/en/manual/the-glossary#contrat">contracts</a></strong> (what others depend on), then an
+entry point, then each caller before what it calls. Last comes what no proven call connects, marked “no proven call”. If you’ve
+chosen a step of the <a href="/atlas-site/en/manual/the-glossary#parcours">Walkthrough</a> or a criterion, Reading shows only its nodes.
+Otherwise it shows “The whole feature”.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What you read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>at the top</td>
+<td>the number of nodes, the lines to read, “4/27 read” and a gauge</td>
+</tr>
+<tr>
+<td>header of each node</td>
+<td>its number, name, path, added and removed lines, “Open alone”, and the buttons <code>1</code> to <code>4</code></td>
+</tr>
+<tr>
+<td>in the code</td>
+<td>the changes, with three lines around them</td>
+</tr>
+<tr>
+<td>between two changes</td>
+<td><code>⋯ 40 unchanged lines · expand</code>, or <code>⋯ 12 lines of other nodes · expand</code>: a click opens them</td>
+</tr>
+</tbody>
+</table>
+<p>A node’s header stays pinned at the top while you read that node. That <strong>node</strong> is the one <code>0</code>, <code>1</code>-<code>4</code> and <code>?</code> act on
+(<a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a>); its buttons do the same with the mouse. The selected line in Files follows
+your scrolling. <code>n</code> moves to the next change, from one node to the next.</p>
+<p><a href="/atlas-site/en/manual/the-glossary#fil">Threads</a>, the conversations anchored in the code, are read and opened here as elsewhere.
+Editing, side by side and the “who wrote it” column need the file opened alone.</p>
+<h3 id="reading-or-file">Reading or File</h3>
+<p>Two icons in the panel bar choose what the Code shows:</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Keys</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reading</strong></td>
+<td><code>Space ↑ l</code></td>
+<td>all the changes in sequence</td>
+</tr>
+<tr>
+<td><strong>File</strong></td>
+<td><code>Space ↑ o</code></td>
+<td>the current node, alone, with all the options on this page</td>
+</tr>
+</tbody>
+</table>
+<p>“Open alone”, a tab, a link in the code or a search also open the file alone. <code>Esc</code> brings you back to Reading. In
+<a href="/atlas-site/en/manual/files-and-inventory">Files</a>, clicking a file that is part of Reading scrolls Reading to it. Without a feature, or if the feature has no
+change, there is no Reading: the Code opens file by file.</p>
+<p>The following sections describe a file opened alone.</p>
+<h2 id="tabs">Tabs</h2>
+<p>Each file opened alone gets a <strong>tab</strong> at the top of the Code.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>click a tab</td>
+<td>go back to the file, where you left it, with its folds</td>
+</tr>
+<tr>
+<td>double-click</td>
+<td>keep the tab; otherwise it’s a preview, which the next file you open replaces</td>
+</tr>
+<tr>
+<td><code>×</code>, or middle click</td>
+<td>close</td>
+</tr>
+<tr>
+<td>drag</td>
+<td>change the order; <code>Esc</code> cancels</td>
+</tr>
+<tr>
+<td>right-click</td>
+<td><strong>Split right</strong>, or copy the path</td>
+</tr>
+<tr>
+<td><code>Ctrl+Tab</code></td>
+<td>go back to the tab you visited just before; hold <code>Ctrl</code> to pick another one from the list, <code>Esc</code> cancels</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Split right</strong> gives you two groups of tabs side by side, never more. Only one is active; clicking in the other one makes it active.</p>
+<p><code>Ctrl+Tab</code> works when Atlas is open in its own app window. In an ordinary browser tab, the browser keeps this key for itself.</p>
+<h2 id="the-header">The header</h2>
+<p>The tab row also shows, on the right, the <strong>state</strong> of the node: <code>modified +12 −3</code>, <code>coded +4</code> (not committed yet), <code>unmodified</code> or
+<code>planned</code>, followed by <code>· to review again</code> if the code has changed since you endorsed it. The tooltip adds <code>read</code> or <code>to read</code>.</p>
+<p>The second line tells you where you are: the path <code>repo › folder › file</code>, then the class, the name and the
+<a href="/atlas-site/en/manual/the-glossary#signature">signature</a> (parameters and return type). A click on a part of the path shows it in Files › Project. Then come
+the known facts; those that don’t fit move to the <code>⋯</code> menu.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>⇄ compared to master</code></td>
+<td>the diff starts from a base other than the <a href="/atlas-site/en/manual/the-glossary#projet">project’s</a></td>
+</tr>
+<tr>
+<td><code>⇄ on disk, compared with the last commit</code></td>
+<td>you’re reading a file from disk: the diff is what isn’t committed</td>
+</tr>
+<tr>
+<td><code>kept at 14:02</code></td>
+<td>the <a href="/atlas-site/en/manual/the-glossary#lecture-gardee">kept read</a> is shown while the fresh one is on its way</td>
+</tr>
+<tr>
+<td><code>▶ POST …/orders/create</code></td>
+<td>the entry point, or the network call <code>⇄</code></td>
+</tr>
+<tr>
+<td><code>new</code></td>
+<td>none of this code existed before the feature</td>
+</tr>
+<tr>
+<td><code>Atlas proposes 4 — …</code></td>
+<td>the <a href="/atlas-site/en/manual/the-glossary#criticite-proposee">proposed criticality</a> and its reason</td>
+</tr>
+<tr>
+<td><code>criticality · you 3 · alice 4</code></td>
+<td>the ratings given when endorsing</td>
+</tr>
+<tr>
+<td><code>not understood · you · carol</code></td>
+<td>who said they didn’t understand this code</td>
+</tr>
+<tr>
+<td><code>also read by · alice</code></td>
+<td>who else endorsed it</td>
+</tr>
+<tr>
+<td><code>reached by 3 tests</code></td>
+<td>a click expands the titles of those tests</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>⋯</code> menu holds the rest: <code>↑ usages</code>, copy the path or the link, open in the system file manager, show in
+Files › Project, edit, export a Markdown file as PDF, the display options and the text size (also <code>Ctrl</code> + wheel).</p>
+<p>Below comes what the AI understood, if it wrote it: <code>What it did:</code>, <code>What it does:</code> or <code>Why:</code>. A <code>~</code> warns that
+the text is older than the code. At the bottom, you find the last commit of the file and its message.</p>
+<h3 id="the-label-of-an-endpoint">The label of an endpoint</h3>
+<p><code>▶ POST …/orders/create · v2</code> describes an HTTP route that this code serves; <code>⇄ PATCH /*/customers/*</code>, a call to another service. Everything
+written without a mark is proven. The rest is an <strong><a href="/atlas-site/en/manual/the-glossary#aveu">admission</a></strong>, a gap stated plainly:</p>
+<ul>
+<li><code>…/</code>: Atlas doesn’t know the global route prefix; the <code>routePrefix</code> key declares it
+(<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>);</li>
+<li><code>*</code>: part of the path is computed at run time.</li>
+</ul>
+<h2 id="diff-code-and-reading-a-document">Diff, Code and Reading a document</h2>
+<p>A bar at the top of the file chooses how it is read:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What you see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Diff</strong></td>
+<td>the added, modified and removed lines</td>
+</tr>
+<tr>
+<td><strong>Code</strong></td>
+<td>the version read, without diff colors or removed lines</td>
+</tr>
+<tr>
+<td><strong>Reading</strong></td>
+<td>the formatted document, for a Markdown file, an HTML page or a SQL file</td>
+</tr>
+</tbody>
+</table>
+<p><code>Space ↑ d</code> toggles between Diff and Code, and your choice is remembered. Diff is grayed out when there’s nothing to compare. A <code>.md</code>, <code>.html</code> or
+<code>.sql</code> file opens in Reading by default. Changed lines and threads aren’t shown there: switch to Diff to review them.</p>
+<blockquote>
+<p>⚠️ Two buttons are called “Reading”. The one in the <strong>panel</strong> bar puts the whole feature in sequence. The one on the <strong>file</strong> formats a
+document.</p>
+</blockquote>
+<p><strong>Markdown.</strong> The document appears with its headings, tables and images. <code>⋯</code>, then “export as PDF”, opens the browser’s print dialog: choose
+“Save as PDF”. The PDF contains the whole document and its images; if some are missing, Atlas says how many.</p>
+<p><strong>HTML page.</strong> The page appears as a browser shows it, with the neighboring styles, scripts and images from the repo. It is sandboxed: no network,
+no access to Atlas, links and forms that do nothing. Content from the internet isn’t loaded, and Atlas counts it.</p>
+<p><strong>SQL migration.</strong> Each table created or altered has its section: columns, types, nullability, defaults, keys. A label says what is added,
+modified or removed. Constraints, indexes, triggers and comments unfold below. The <strong>Table · JSON</strong> toggle shows the same facts as JSON.</p>
+<p><strong>Image.</strong> An svg, png, jpg, webp or gif file is displayed directly, up to 10 MB.</p>
+<h2 id="reading-the-diff">Reading the diff</h2>
+<p>By default, the diff is <strong>unified</strong>: removed lines in red above the added ones in green, with the changed words underlined. A
+frame surrounds the open node: that is what you endorse.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Keys</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="/atlas-site/en/manual/the-glossary#cote-a-cote">Side by side</a></strong></td>
+<td><code>Space ↑ s</code></td>
+<td>before on the left, after on the right, whole file; a ribbon links each change to its counterpart</td>
+</tr>
+<tr>
+<td><strong>New only</strong></td>
+<td><code>Space ↑ h</code></td>
+<td>today’s code, without the removed lines; a thin red line marks where they were</td>
+</tr>
+<tr>
+<td><strong>Who wrote it</strong></td>
+<td><code>Space ↑ b</code></td>
+<td>a column with the author and date of each line</td>
+</tr>
+<tr>
+<td><strong>Fold</strong></td>
+<td><code>Space ↑ p</code> or <code>Ctrl+Alt+P</code></td>
+<td>fold or unfold all blocks</td>
+</tr>
+</tbody>
+</table>
+<p>When you maximize the Code panel to the whole screen, it switches to side by side on its own, and returns to your choice when you restore it.
+“New only” and the Code view have a single column: side by side waits until you leave them.</p>
+<p>A function opens unfolded. The chevron in the margin folds it; its first line then says what it hides (<code>⋯ 3 modified</code>) and whether
+there’s still something to read inside. A file where Atlas reads no symbol, such as a stylesheet, is shown around its changes.</p>
+<p>In the margin, a colored mark says which node each line belongs to and how far your review has got; it is thicker for the open
+node. No mark: Atlas doesn’t know which node the line belongs to.</p>
+<p>The “who wrote it” column also says <code>not committed yet</code>, <code>edited by hand</code> (<a href="/atlas-site/en/manual/panels-and-modules#editing-a-file">your edit</a>),
+<code>before the clone’s history</code> or <code>could not read</code>.</p>
+<p>The name of a function, class or constant turns gray at its declaration when it is written nowhere else in the repo:
+its tooltip says “never used in this repository”.</p>
+<h3 id="from-change-to-change">From change to change</h3>
+<p><code>n</code> takes you to the next change, <code>Shift+n</code> to the previous one. At the end of the file, <code>n</code> opens the next touched node. If there is none left, or
+if the Code view is active, Atlas says so. A change inside a folded block is skipped.</p>
+<h3 id="-since-your-endorsement">“⟲ since your endorsement”</h3>
+<p>On a node <a href="/atlas-site/en/manual/the-glossary#a-revoir">to review again</a> (its code has changed since you endorsed it), a block above the diff shows what changed
+<strong>since your review</strong>. The diff of the feature stays below.</p>
+<table>
+<thead>
+<tr>
+<th>What Atlas finds</th>
+<th>What you see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the commit you had reviewed, and changes since</td>
+<td>the exact diff between the two</td>
+</tr>
+<tr>
+<td>that commit, but this file hasn’t moved</td>
+<td>it says so: the change is elsewhere, in a template for instance</td>
+</tr>
+<tr>
+<td>no commit (you had endorsed uncommitted code)</td>
+<td>“no comparison point”: review the diff of the feature</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-test-file">A test file</h3>
+<p>It opens with its titles only; a chevron shows the body of a case. If you come from a node, the cases that reach it stay undimmed.
+A disabled test is struck through.</p>
+<h2 id="links-and-usages">Links and usages</h2>
+<p>A <a href="/atlas-site/en/manual/the-glossary#lien">link</a> is a word on a colored background: a call, a type or a constant whose definition Atlas has proven. A click goes there. A word
+without a background isn’t proven; <code>Ctrl</code> (<code>⌘</code> on a Mac) + click then tries to find its definition with the TypeScript engine, and does nothing if it isn’t
+sure. A plain click in the code never starts a search.</p>
+<p><strong><a href="/atlas-site/en/manual/the-glossary#usages">Usages</a></strong> answer “where does this name appear in this repo?”. Open them with <code>Space s d</code>, with <code>Alt+click</code> on a word, or with
+<code>⋯</code>, then <code>↑ usages</code>. It is a <strong>text</strong> search: you still have to judge each result, and a call coming from another service isn’t in it. “No
+occurrence” doesn’t prove that nobody uses it.</p>
+<p>Select some text on a line: its other <a href="/atlas-site/en/manual/the-glossary#occurrence">occurrences</a> light up, and the header counts them. <code>Esc</code> turns them off.</p>
+<h2 id="finding-and-opening-a-file">Finding and opening a file</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it searches for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+F</code> (<code>⌘+F</code>)</td>
+<td>some text in the open file: <code>Enter</code> next, <code>Shift+Enter</code> previous</td>
+</tr>
+<tr>
+<td><code>Space s f</code></td>
+<td>a file, by name</td>
+</tr>
+<tr>
+<td><code>Space s g</code> or <code>Ctrl+Shift+F</code></td>
+<td>some text in all repos, opened at the line found</td>
+</tr>
+</tbody>
+</table>
+<p><code>Space s f</code> also lets you choose the <a href="/atlas-site/en/manual/the-glossary#base-de-comparaison">comparison base</a>, the point the diff starts from. By default, it is the
+project’s declared <a href="/atlas-site/en/manual/the-glossary#ligne-de-base">base line</a>; you can take another integration branch (<code>develop</code>, <code>master</code>, <code>main</code>).
+The header then says so: <code>⇄ compared to master</code>. This choice applies to this opening and doesn’t change the configuration.</p>
+<p>These searches are described in <a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a>.</p>
+<h2 id="going-back-sharing">Going back, sharing</h2>
+<p><code>Alt+←</code> reopens what you were reading before, <code>Alt+→</code> what you were reading after. Atlas remembers 50 views per feature on this machine, even after a reload.</p>
+<p>The browser address follows the Code. “copy the link”, in <code>⋯</code>, gives an address that reopens the feature on this node; each thread has its own.</p>
+<p>However you open a file, Files shows it in its list, with its folders unfolded. If a node of the feature matches it, you can
+<a href="/atlas-site/en/manual/the-glossary#endossement">endorse</a> it right there. Otherwise, no line is selected and the endorsement keys do nothing.</p>
+<h2 id="editing-in-place-f4">Editing in place: <code>F4</code></h2>
+<p><code>F4</code> (or <code>Space ↑ e</code>, or “edit this file” in <code>⋯</code>) opens the whole file for editing. A bar at the bottom says <strong>where</strong> you’re writing and on which
+branch, then <code>● not saved</code> or <code>saved</code>. <code>Ctrl+S</code> saves, <code>Esc</code> leaves and asks for confirmation if there are unsaved changes. If
+you open another file in the meantime, your draft waits for you.</p>
+<p>Atlas refuses to save if the file has changed on disk in the meantime, and it doesn’t edit an image, a binary file, a file over 2 MB, or a branch
+that isn’t checked out in any folder.</p>
+<p>A <strong>Markdown</strong> file is edited with its preview on the right, updated as you type. <code>Ctrl+V</code> pastes an image into it: it is written next to the document when
+you save. The rules and keys are in <a href="/atlas-site/en/manual/panels-and-modules#editing-a-file">Editing a file</a>.</p>
+<h2 id="threads-anchored-in-the-code">Threads anchored in the Code</h2>
+<p>A thread is anchored on a line or on a whole symbol. A line thread appears below its line; a symbol thread appears at the top of the code,
+marked “◌ on the symbol”. To open one, click a line number, write, then <code>Comment</code>.</p>
+<p>A thread from the AI that you haven’t read says “not opened yet”. It doesn’t stop you from endorsing.</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Reply</code></td>
+<td>add a message</td>
+</tr>
+<tr>
+<td><code>Edit</code></td>
+<td>change your last message, if it isn’t published</td>
+</tr>
+<tr>
+<td><code>Resolve</code> / <code>Reopen</code></td>
+<td>the question has an answer, or no longer has one</td>
+</tr>
+<tr>
+<td><code>File away</code> / <code>Restore</code></td>
+<td>the thread no longer applies; nothing is erased</td>
+</tr>
+<tr>
+<td><code>Delete</code></td>
+<td>erase the thread</td>
+</tr>
+<tr>
+<td><code>Copy link</code></td>
+<td>an address that opens the feature on this thread</td>
+</tr>
+<tr>
+<td><code>↗ Publish…</code></td>
+<td>send it to the <a href="/atlas-site/en/manual/the-glossary#merge-request">merge request</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>↗ Publish…</code> doesn’t send right away. Atlas first shows the target merge request, your permissions and the number of messages, including the AI’s;
+you then confirm. A thread from the <a href="/atlas-site/en/manual/the-glossary#hebergeur">host</a> (GitLab, GitHub) is read here, with a <code>↗</code> link to its conversation.</p>
+<p>“⚠ to re-read” on a thread means that the code changed under it. More in
+<a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>.</p>
+<h2 id="shortcuts">Shortcuts</h2>
+<p><code>Space</code> opens the shortcut box; <code>↑</code> there stands for the center module, here the Code (<a href="/atlas-site/en/manual/the-keyboard">The keyboard</a>). If you’ve moved it, use the
+arrow of its panel.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Space ↑ l</code> / <code>Space ↑ o</code></td>
+<td>Reading / File</td>
+</tr>
+<tr>
+<td><code>Space ↑ d</code></td>
+<td>Diff ⇄ Code</td>
+</tr>
+<tr>
+<td><code>Space ↑ s</code></td>
+<td>unified ⇄ side by side</td>
+</tr>
+<tr>
+<td><code>Space ↑ h</code></td>
+<td>whole diff ⇄ new only</td>
+</tr>
+<tr>
+<td><code>Space ↑ b</code></td>
+<td>show ⇄ hide “who wrote it”</td>
+</tr>
+<tr>
+<td><code>Space ↑ p</code> or <code>Ctrl+Alt+P</code></td>
+<td>fold all ⇄ unfold all</td>
+</tr>
+<tr>
+<td><code>F4</code> or <code>Space ↑ e</code></td>
+<td>edit the file</td>
+</tr>
+<tr>
+<td><code>n</code> / <code>Shift+n</code></td>
+<td>next / previous change</td>
+</tr>
+<tr>
+<td><code>Alt+↑</code> / <code>Alt+↓</code></td>
+<td>scroll the Code without leaving the list</td>
+</tr>
+<tr>
+<td><code>Alt+←</code> / <code>Alt+→</code></td>
+<td>previous / next view</td>
+</tr>
+<tr>
+<td><code>Ctrl+Tab</code></td>
+<td>tab visited just before</td>
+</tr>
+<tr>
+<td><code>Ctrl+F</code></td>
+<td>search in the file</td>
+</tr>
+<tr>
+<td><code>Space s d</code> or <code>Alt+click</code></td>
+<td>usages of a name</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>in this order: turn off the occurrences, leave full screen or side by side, go back to Reading; without Reading, close the Code</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li>It doesn’t replace your editor: no refactoring, no completion.</li>
+<li>It doesn’t run any test.</li>
+<li>It puts no link on a name it hasn’t proven.</li>
+<li>It doesn’t withdraw a message already <a href="/atlas-site/en/manual/the-glossary#publier">published</a> on a merge request.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li>On a large rewritten block, the diff may pair two lines that look alike although neither replaces the other. Side by side helps you decide.</li>
+<li>The comparison base can only be chosen in <code>Space s f</code>. A file opened from Files always starts from the declared base.</li>
+<li>The colors that tell types, functions and properties apart need the TypeScript engine; an uncertain name stays uncolored.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/what-depends-on-what"><small>← previous</small>What depends on what</a><a class="droite" href="/atlas-site/en/manual/reviewing-and-endorsing"><small>next →</small>Reviewing and endorsing</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#all-the-changes-in-sequence">All the changes, in sequence</a></li><li><a class="h3" href="#reading-or-file">Reading or File</a></li><li><a href="#tabs">Tabs</a></li><li><a href="#the-header">The header</a></li><li><a class="h3" href="#the-label-of-an-endpoint">The label of an endpoint</a></li><li><a href="#diff-code-and-reading-a-document">Diff, Code and Reading a document</a></li><li><a href="#reading-the-diff">Reading the diff</a></li><li><a class="h3" href="#from-change-to-change">From change to change</a></li><li><a class="h3" href="#-since-your-endorsement">“⟲ since your endorsement”</a></li><li><a class="h3" href="#a-test-file">A test file</a></li><li><a href="#links-and-usages">Links and usages</a></li><li><a href="#finding-and-opening-a-file">Finding and opening a file</a></li><li><a href="#going-back-sharing">Going back, sharing</a></li><li><a href="#editing-in-place-f4">Editing in place: F4</a></li><li><a href="#threads-anchored-in-the-code">Threads anchored in the Code</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

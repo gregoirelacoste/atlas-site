@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Business decisions · Atlas</title><meta name="description" content="A project rule that the code does not say (“a customer is never deleted, it is archived”), set on the contract it concerns, and served again to the AI wherever that contract is touched or consumed. How it is set, where it comes back, how it is cited, and how it stops applying."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/business-decisions"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/business-decisions"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/les-decisions-metier"><meta property="og:title" content="Business decisions · Atlas"><meta property="og:description" content="A project rule that the code does not say (“a customer is never deleted, it is archived”), set on the contract it concerns, and served again to the AI wherever that contract is touched or consumed. How it is set, where it comes back, how it is cited, and how it stops applying."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/business-decisions"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/les-decisions-metier" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions" aria-current="page">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>Business decisions</h1><p class="chapo">A project rule that the code does not say (“a customer is never deleted, it is archived”), set on the contract it concerns, and served again to the AI wherever that contract is touched or consumed. How it is set, where it comes back, how it is cited, and how it stops applying.</p><p>The vocabulary, once. A <strong><a href="/atlas-site/en/manual/the-glossary#contrat">contract</a></strong> is a type that other parts of the code share: an
+entity, a DTO, an interface, an enum (<a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a>). A
+<strong><a href="/atlas-site/en/manual/the-glossary#fil">thread</a></strong> is a conversation anchored on a <a href="/atlas-site/en/manual/the-glossary#noeud">node</a> of the <a href="/atlas-site/en/manual/the-glossary#carte">map</a> (<a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>).
+A <strong><a href="/atlas-site/en/manual/the-glossary#decision-metier">business decision</a></strong> is a special kind of thread: it carries a rule, it is set on a
+contract, and it comes back through that contract.</p>
+<h2 id="the-problem-it-solves">The problem it solves</h2>
+<p>A <a href="/atlas-site/en/manual/the-glossary#projet">project</a>’s business choices live neither in the code nor in what the AI knows. A human says them in
+passing, in the <a href="/atlas-site/en/manual/the-glossary#fil-de-feature">feature thread</a> or in a review reply, and they never surface again. The
+feature thread talks about the whole <a href="/atlas-site/en/manual/the-glossary#feature">feature</a>, not about a node: it does not come back elsewhere.</p>
+<p>A business decision comes back <strong>through the contract</strong>. Wherever <code>Client</code> is touched, or wherever a node imports it,
+Atlas serves the rule to the AI before it works: this is the <strong>prologue</strong>. A service that looks like the
+first one but never touches a customer receives nothing.</p>
+<p>The Design panel also uses the word “decision”, for the choices that explain a drawn screen. Those are
+files placed next to the drawing, unrelated to this page
+(<a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>).</p>
+<h2 id="setting-a-decision">Setting a decision</h2>
+<p>There is <strong>no action on screen</strong> to set a decision: the AI sets it, when you ask it to
+or from what you said. It goes through the <code>comment</code> tool, with the contract’s ref
+alone and <code>decision: true</code> (<a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a>). The first
+line of the message is the rule, as you would paste it into a conversation. The following lines
+say what breaks if it is forgotten.</p>
+<p>Atlas checks <strong>before writing</strong> that the <a href="/atlas-site/en/manual/the-glossary#ancre">anchor</a> really is a contract, by reading the map of the current
+feature:</p>
+<table>
+<thead>
+<tr>
+<th>where the AI sets it</th>
+<th>what Atlas answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a contract of the map (<code>contract</code> layer)</td>
+<td>accepted, with the contract’s <a href="/atlas-site/en/manual/the-glossary#empreinte">fingerprint</a> at that moment</td>
+</tr>
+<tr>
+<td>a type the map keeps only at the grain of its file, and that this file declares</td>
+<td>accepted</td>
+</tr>
+<tr>
+<td>a contract’s file (<code>…::__file__</code>)</td>
+<td>accepted: the rule applies to everything the file declares</td>
+</tr>
+<tr>
+<td>a contract the feature does not touch, but that one of its files imports under that name</td>
+<td>accepted, without a fingerprint</td>
+</tr>
+<tr>
+<td>a method</td>
+<td>refused, and the refusal <strong>names the contracts this method consumes</strong></td>
+</tr>
+<tr>
+<td>the feature thread</td>
+<td>refused: a rule without a contract stays in the feature thread, and is not served</td>
+</tr>
+<tr>
+<td>a specific line</td>
+<td>refused: a decision is about the whole contract</td>
+</tr>
+<tr>
+<td>a symbol the map does not know</td>
+<td>refused, saying where to look: a contract that <code>digest</code> returns</td>
+</tr>
+<tr>
+<td>a map Atlas cannot read</td>
+<td>refused: “could not check”, never a yes out of ignorance</td>
+</tr>
+</tbody>
+</table>
+<p>The fourth case is the most common: you code the service that archives a customer without touching the
+<code>Client</code> type. The type then has no node in the map (a contract has one only if the feature
+modifies it), but the service file imports it, and that proves it exists under this name, at this
+path. What it does not prove is that the name is a type rather than an exported function.</p>
+<p>One contract can carry several decisions. The only thing refused is the same rule twice:
+same contract, same first line. And a decision does not capture ordinary threads: a
+finding set on the same contract opens its own thread next to it.</p>
+<h2 id="where-it-comes-back">Where it comes back</h2>
+<p>On <strong>another feature</strong>, the prologue serves the decisions. Five skills run this command: <code>ticket</code>,
+<code>resolve</code>, <code>review</code>, and <code>resolve-review</code> before their first line, <code>answer</code> before replying on a node.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> prologue</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#6A737D;--shiki-dark:#6A737D">          # the Guard and the business decisions of this feature</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> prologue</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> PROJ-412</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --json</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # the same, raw</span></span></code></pre>
+<p>Through this command, a decision is served to two kinds of nodes, and only to them:</p>
+<ul>
+<li><strong>the node of the contract itself</strong>, when the feature touches it;</li>
+<li><strong>each node that consumes this contract by import</strong>, whether or not the feature modifies the contract.</li>
+</ul>
+<p>The two grains meet: a decision set on <code>Client</code> comes back to a node that imports the
+file of <code>Client</code>, whether the map keeps this contract at the grain of the type or of the file. It
+<strong>never</strong> comes back to a node that imports <code>Order</code> from the same file, and never to a node of another <a href="/atlas-site/en/manual/the-glossary#repo">repo</a>
+with an identical path.</p>
+<p>Decisions are read <strong>directly from the threads</strong>, on each call: there is nothing to rebuild.</p>
+<p>The feature that set the decision does not serve it to itself: its own threads already come back to it through the
+<a href="/atlas-site/en/manual/the-glossary#panneau-code">Code panel</a> and through what the AI reads.</p>
+<h2 id="what-the-command-prints">What the command prints</h2>
+<p>At the top, a line says how many decisions were served, how many the <a href="/atlas-site/en/manual/the-glossary#chapeau">umbrella</a> knows, and
+how many are superseded. If Atlas could not read them, the line says “could not check”, never zero.</p>
+<p>Then, under each node, the decision has <strong>its own line</strong>:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>api::src/client.service.ts::remove</span></span>
+<span class="line"><span>  ◆ Rule · decision “A customer is never deleted, it is archived.”  [PROJ-380::t7c0f38e4] · set on 2026-09-30 by the AI of Bob's session</span></span>
+<span class="line"><span>    on api::src/types.ts::Client · this node imports this contract · contract unchanged since</span></span></code></pre>
+<p>All the decisions that apply are served: they are not candidates to be
+ranked, they are rules in force.</p>
+<table>
+<thead>
+<tr>
+<th>what comes back</th>
+<th>what it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the rule</td>
+<td>its first line, and its key <code>&lt;feature&gt;::&lt;thread&gt;</code>, the one you cite</td>
+</tr>
+<tr>
+<td>the date and author</td>
+<td><code>set on … by</code> whoever set it, worded for your session (see below)</td>
+</tr>
+<tr>
+<td>the contract</td>
+<td>the one it concerns</td>
+</tr>
+<tr>
+<td>why this node</td>
+<td><code>this node IS this contract</code> or <code>this node imports this contract</code></td>
+</tr>
+<tr>
+<td>the contract since</td>
+<td><code>contract unchanged since</code> · <code>contract CHANGED since — reread it against the code</code> · <code>could not check whether the contract changed since</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Who set it</strong> is worded for the session that reads: the instance’s, your git address.</p>
+<table>
+<thead>
+<tr>
+<th>who set it</th>
+<th>what the line says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the AI of your session</td>
+<td><code>by the AI of your session</code></td>
+</tr>
+<tr>
+<td>a colleague’s AI</td>
+<td><code>by the AI of Bob's session</code>, with their git name, or their address</td>
+</tr>
+<tr>
+<td>unknown (for example a thread written without a git address)</td>
+<td><code>by the AI</code>, with no name, never yours</td>
+</tr>
+</tbody>
+</table>
+<p>This way the AI knows whom to talk to before trying to mark another session’s decision superseded.
+<code>--json</code> carries the same phrase in the <code>qui</code> field, and the raw address in <code>decision.auteur</code>. If the author
+could not be read, the line says the role alone, followed by <code>who: could not check</code>.</p>
+<p>The contract state compares its fingerprint at the moment the decision was set with that of today’s
+map. Without one of the two (a decision set on a contract its feature did not
+touch, or a contract with no node in today’s map), it is “could not check”,
+never “unchanged”.</p>
+<p>A decision that comes back to two nodes in the same response (the contract and a node that imports it)
+prints in full the first time, then as a <code>sent above</code> line with its key. After the
+decisions, the prologue prints the <strong>Guard</strong>: per touched node, the tests that reach it, what depends
+on it, and the baseline of its service (<a href="/atlas-site/en/manual/the-command-line">The command line</a>).</p>
+<h2 id="citing">Citing</h2>
+<p>When the AI relies on a served decision, it <strong>cites</strong> it: the thread carrying what it did with it
+passes the exact key in the tool’s <code>precedents</code> field. The citation is <strong>checked at write time</strong>,
+against the current map: a made-up key, or a decision that <strong>currently concerns no node of the feature</strong>,
+is refused. The <code>resolve</code> and <code>review</code> skills require this citation as soon as a decision has guided the code
+or a finding, and their report names the cited decisions
+(<a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a>).</p>
+<p>A decision that was read and does not apply is <strong>not cited</strong>, and that is all: nothing is set aside, and no
+feedback from the AI removes it from a node. If it no longer holds, it gets marked superseded (below).</p>
+<h2 id="when-it-no-longer-holds-superseded">When it no longer holds: “superseded”</h2>
+<p>A business rule can change without a line of code moving. A decision that no longer holds gets marked
+<strong><a href="/atlas-site/en/manual/the-glossary#remplacee">superseded</a></strong>, naming the one that replaces it:</p>
+<ol>
+<li>the AI first sets the new decision, <strong>on the same contract</strong>;</li>
+<li>then the old one gets marked: by the AI, with <code>comment</code> using <code>remplacee</code> (the old key) and
+<code>remplaceePar</code> (the new key); or by you, from its thread (below).</li>
+</ol>
+<h3 id="marking-from-the-screen">Marking from the screen</h3>
+<p>In the <strong>Code</strong>, including when it shows several symbols one after another, the thread of a live decision has a <strong>Mark as superseded…</strong> button, next to
+“File away”. A click asks Atlas for the possible replacements, searched across the <strong>whole
+umbrella</strong>: the live decisions of the <strong>same contract</strong>, never itself. A superseded one, a filed-away one,
+or a decision of another contract is not among them. Each one says its rule, its feature, its date, and who
+set it; the most recent comes first.</p>
+<ul>
+<li><strong>several</strong>: you choose one, then <strong>Mark as replaced</strong> confirms;</li>
+<li><strong>only one</strong>: it is already selected;</li>
+<li><strong>none</strong>: nothing opens, a line under the thread says why (the replacement must exist
+first: ask your AI to set it on this contract) and the button turns off;</li>
+<li><strong>unreadable list</strong>: “could not read the replacements”, never “none”; the button stays.</li>
+</ul>
+<p>Atlas checks again when you click: a replacement filed away in the meantime is refused, and the box says so. You can mark
+a decision <strong>whichever session set it</strong>. Nothing goes to the host.</p>
+<p>Without a replacement, marking is <strong>refused</strong>, and the refusal says to set the new one first. A
+replacement set on another contract, already superseded itself, or not a decision, is
+refused too. The AI can mark a decision <strong>even if a human has spoken in it</strong>: this is not filing away,
+nothing disappears.</p>
+<p>The AI marks only the decisions that <strong>its session</strong> set: the same git address, ignoring
+case. For a colleague’s decision, it is <strong>refused</strong>. The refusal says who set it, with the words of the
+served decision, and that a human can mark it: <code>decision t… — set by the AI of Bob's session: only a human or the AI of Bob's session mark it “superseded” (a human: “Mark as superseded…”, in the decision's thread)</code>.
+A decision whose author Atlas does not know can be marked from any session. A session that does not know its own git address does not mark a decision whose author is
+known. The replacement can come from any session: only the old one is protected.</p>
+<p>Once superseded, a decision <strong>stops being served immediately</strong>, at the next call of the command, with
+nothing to rebuild: the service reads the threads live. It stays <strong>readable</strong>:</p>
+<ul>
+<li>in the <strong><a href="/atlas-site/en/manual/the-glossary#journal">Journal</a></strong>, its line carries <code>◆ business decision</code> and <code>↻ superseded → &lt;key&gt;</code>, a link;</li>
+<li>in the <strong>Code panel</strong>, the thread carries the same marks, a link <code>→ open the one that replaces it</code>,
+and an <strong>↩ Undo “replaced”</strong> button. The tooltip says when and who marked it (“by you”,
+“by Bob”, “by the AI of Bob’s session”, worded like who set it; the role alone if the author is unknown), and which one holds.</li>
+</ul>
+<p>The link <strong>lands on the thread</strong> of the one that holds, like a click in the Journal: the node in Files › This
+ticket, the thread in the middle of the Code. If it lives in another feature, that feature opens first. When the thread
+cannot be found, the link becomes “⚠ does not land — <reason>”, with the reason on hover. For another feature, Atlas can
+only know once it is open: the Code panel then says so. A click with
+Ctrl or ⌘ opens the feature in a new tab, without landing on the thread.</p>
+<p>Undoing is <strong>up to the human</strong>, whichever session set or marked the decision: the AI
+marks, it does not unmark. Once undone, the decision is served again at the next call.</p>
+<blockquote>
+<p>⚠️ The AI does not <strong>file away</strong> a decision: the rule would stop being served without anyone knowing what
+replaces it. You can file it away, like any thread.</p>
+</blockquote>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>It does not set a decision on its own</strong>, and the screen has no action to set one: the
+AI does, at your request or from what you said.</li>
+<li><strong>The prologue does not serve a decision by resemblance</strong>: the node must touch
+its contract. A rule without a contract stays in the feature thread.</li>
+<li><strong>It shares no decision between projects</strong>: a business decision stays private to its project.</li>
+<li><strong>It does not turn a decision into a test</strong>, and does not check that the code respects it.</li>
+<li><strong>It never deletes a superseded decision</strong>: it stays readable, and can be undone.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>Setting a decision on a contract the feature does not touch</strong> proves that the name exists at this
+path (a file imports it), not that it is a type rather than an exported function.</li>
+<li><strong>The contract “since”</strong> can only be read with two fingerprints: a decision set on an untouched
+contract will say “could not check” as long as the contract is not a node of the map.</li>
+<li><strong>Marking from the screen happens only on the decision’s thread</strong>, in the Code: neither the
+Journal nor a key leads there; <code>Esc</code> closes the choice box before the Code.</li>
+<li><strong>Two machines that mark the same decision</strong> without syncing: at the next share, the
+most recent marking wins, and the other leaves no trace on screen.</li>
+<li><strong>The text of served decisions is not counted</strong> in the token cost of the command.</li>
+<li><strong>A DTO from a mixed file</strong> is attached to the node that names it in its signature, not by import:
+a decision can come back through this path, a little less proven than an import.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/the-keyboard"><small>← previous</small>The keyboard</a><a class="droite" href="/atlas-site/en/manual/the-glossary"><small>next →</small>The glossary</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-problem-it-solves">The problem it solves</a></li><li><a href="#setting-a-decision">Setting a decision</a></li><li><a href="#where-it-comes-back">Where it comes back</a></li><li><a href="#what-the-command-prints">What the command prints</a></li><li><a href="#citing">Citing</a></li><li><a href="#when-it-no-longer-holds-superseded">When it no longer holds: “superseded”</a></li><li><a class="h3" href="#marking-from-the-screen">Marking from the screen</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

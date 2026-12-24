@@ -1,0 +1,767 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Le clavier · Atlas</title><meta name="description" content="Une touche à retenir, Espace : elle ouvre la boîte des raccourcis, qui te dit la suite. Voici toutes les commandes, les gestes directs, et les raisons d'un refus."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/manuel/le-clavier"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/le-clavier"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-keyboard"><meta property="og:title" content="Le clavier · Atlas"><meta property="og:description" content="Une touche à retenir, Espace : elle ouvre la boîte des raccourcis, qui te dit la suite. Voici toutes les commandes, les gestes directs, et les raisons d'un refus."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/manuel/le-clavier"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site">🗺️ Atlas</a><nav><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main" aria-current="page">Manuel</a><a href="/atlas-site/articles" class="large">Écrits</a><a class="langue" href="/atlas-site/en/manual/the-keyboard" hreflang="en" lang="en" title="Read this page in English">English</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Changer de thème">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="Le manuel"><h2>Le manuel</h2><ol><li><a href="/atlas-site/manuel/prise-en-main">Prise en main</a></li><li><a href="/atlas-site/manuel/lire-une-feature">Lire une feature</a></li><li><a href="/atlas-site/manuel/ce-qui-depend-de-quoi">Ce qui dépend de quoi</a></li><li><a href="/atlas-site/manuel/le-code">Le Code</a></li><li><a href="/atlas-site/manuel/relire-et-endosser">Relire et endosser</a></li><li><a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers et inventaire</a></li><li><a href="/atlas-site/manuel/le-panneau-git">L&#39;onglet Git</a></li><li><a href="/atlas-site/manuel/le-tableau">Le Tableau</a></li><li><a href="/atlas-site/manuel/ticket-fils-et-journal">Ticket, fils et Journal</a></li><li><a href="/atlas-site/manuel/configurer-un-projet">Configurer un projet</a></li><li><a href="/atlas-site/manuel/les-stacks-et-project-json">Les stacks et project.json</a></li><li><a href="/atlas-site/manuel/brancher-l-ia">Brancher l&#39;IA</a></li><li><a href="/atlas-site/manuel/ce-que-l-ia-lit-et-ecrit">Ce que l&#39;IA lit et écrit</a></li><li><a href="/atlas-site/manuel/quand-atlas-ne-voit-pas">Quand Atlas ne voit pas</a></li><li><a href="/atlas-site/manuel/la-ligne-de-commande">La ligne de commande</a></li><li><a href="/atlas-site/manuel/gitlab-et-github">GitLab et GitHub</a></li><li><a href="/atlas-site/manuel/le-clavier" aria-current="page">Le clavier</a></li><li><a href="/atlas-site/manuel/les-decisions-metier">Les décisions métier</a></li><li><a href="/atlas-site/manuel/le-glossaire">Le glossaire</a></li><li><a href="/atlas-site/manuel/la-recette">La recette</a></li><li><a href="/atlas-site/manuel/deposer-une-recette">Déposer une recette</a></li><li><a href="/atlas-site/manuel/les-panneaux-et-les-modules">Les panneaux et les modules</a></li><li><a href="/atlas-site/manuel/le-suivi-d-un-ticket">Le suivi d&#39;un ticket</a></li></ol></nav><article class="corps"><h1>Le clavier</h1><p class="chapo">Une touche à retenir, Espace : elle ouvre la boîte des raccourcis, qui te dit la suite. Voici toutes les commandes, les gestes directs, et les raisons d&#39;un refus.</p><h2 id="la-touche-maîtresse">La touche maîtresse</h2>
+<p><code>Espace</code> ouvre une boîte en bas à droite : c’est la <a href="/atlas-site/manuel/le-glossaire#touche-maitresse">touche maîtresse</a>.
+La boîte liste ce que tu peux taper. Une ou deux touches de plus, et le geste part. Aucun délai entre deux
+frappes : prends ton temps.</p>
+<table>
+<thead>
+<tr>
+<th>Après <code>Espace</code></th>
+<th>Ce que ça fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>←</code> <code>↑</code> <code>→</code> <code>↓</code></td>
+<td>choisir le panneau gauche, centre, droit ou bas : l’agrandir, le cacher, y montrer un module, le commander</td>
+</tr>
+<tr>
+<td><code>f</code> · <code>d</code> · <code>t</code></td>
+<td>montrer directement Fichiers · Features · le Terminal</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>chercher</td>
+</tr>
+<tr>
+<td><code>h</code></td>
+<td>ouvrir une page</td>
+</tr>
+</tbody>
+</table>
+<p>L’écran est un cadre fixe : chaque module a sa place, et une touche le désigne <strong>là où il est</strong>. Le cadre est
+décrit dans <a href="/atlas-site/manuel/les-panneaux-et-les-modules">Les panneaux et les modules</a>.</p>
+<h2 id="piloter-un-panneau--espace-puis-une-flèche">Piloter un panneau : <code>Espace</code> puis une flèche</h2>
+<h3 id="les-gestes-communs-aux-quatre-panneaux">Les gestes communs aux quatre panneaux</h3>
+<table>
+<thead>
+<tr>
+<th>Après <code>Espace</code> + une flèche</th>
+<th>Geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>la même flèche</td>
+<td>plein écran ⇄ restaurer</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>cacher ⇄ révéler ce panneau</td>
+</tr>
+<tr>
+<td><code>1</code>, <code>2</code>, <code>3</code>…</td>
+<td>montrer un module de ce panneau</td>
+</tr>
+<tr>
+<td>une lettre</td>
+<td>commander le module montré</td>
+</tr>
+</tbody>
+</table>
+<p>Les chiffres suivent l’ordre de la barre d’icônes :</p>
+<table>
+<thead>
+<tr>
+<th>Panneau</th>
+<th><code>1</code></th>
+<th><code>2</code></th>
+<th><code>3</code></th>
+<th><code>4</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Espace ←</code></td>
+<td>Features</td>
+<td>Fichiers</td>
+<td>Local</td>
+<td>Revue</td>
+</tr>
+<tr>
+<td><code>Espace ↑</code></td>
+<td>Code</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Espace →</code></td>
+<td><a href="/atlas-site/manuel/le-suivi-d-un-ticket">Résolution</a></td>
+<td><a href="/atlas-site/manuel/la-recette">Recette</a></td>
+<td>Base de données</td>
+<td>Conception</td>
+</tr>
+<tr>
+<td><code>Espace ↓</code></td>
+<td>Git</td>
+<td>Terminal</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Un plein écran retire les autres panneaux sans rien perdre : leurs lectures reviennent avec leurs tailles.
+Agrandir le Code le passe côte à côte et déplie le fichier entier ; restaurer rend la vue que tu avais.</p>
+<p><strong>Les lettres sont celles du module montré.</strong> <code>Espace → r</code> ouvre le Résultat quand la Recette est à droite, et
+rien quand c’est Résolution. Un panneau caché n’a aucune lettre. Features, Local, Revue, Base de données et
+Conception n’en ont pas non plus : ils se pilotent à la souris.</p>
+<h3 id="fichiers-espace-">Fichiers (<code>Espace ←</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Lettre</th>
+<th>Geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p</code></td>
+<td>Projet : tous les fichiers</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>Ce ticket : ce que la <a href="/atlas-site/manuel/le-glossaire#feature">feature</a> touche</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>relire la liste</td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td><a href="/atlas-site/manuel/le-glossaire#filtre-contrats">contrats</a> seuls ⇄ tout</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td><a href="/atlas-site/manuel/le-glossaire#filtre-entrees">entrées</a> seules ⇄ tout</td>
+</tr>
+</tbody>
+</table>
+<p><code>k</code> et <code>e</code> filtrent l’ordre de lecture de Ce ticket. Les deux ensemble montrent les contrats <strong>et</strong> les
+entrées. Voir <a href="/atlas-site/manuel/lire-une-feature">Lire une feature</a>.</p>
+<h3 id="code-espace-">Code (<code>Espace ↑</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Lettre</th>
+<th>Geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>l</code></td>
+<td>Lecture : tous les changements de la feature à la suite</td>
+</tr>
+<tr>
+<td><code>o</code></td>
+<td>Fichier : le <a href="/atlas-site/manuel/le-glossaire#noeud">nœud</a> en cours, seul</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>tout plier ⇄ déplier</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>unifié ⇄ côte à côte</td>
+</tr>
+<tr>
+<td><code>h</code></td>
+<td>tout le diff ⇄ nouveau seul (les lignes supprimées cachées)</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>Diff ⇄ Code (sans couleur de diff)</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>qui a écrit chaque ligne : montrer ⇄ masquer</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>éditer le fichier (= <code>F4</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Ce que montre chaque vue est dans <a href="/atlas-site/manuel/le-code">Le Code</a>.</p>
+<h3 id="résolution-et-recette-espace-">Résolution et Recette (<code>Espace →</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Module montré</th>
+<th>Lettres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Résolution</td>
+<td><code>t</code> Todo · <code>p</code> Parcours · <code>c</code> Critères · <code>j</code> <a href="/atlas-site/manuel/le-glossaire#journal">Journal</a> · <code>h</code> Historique</td>
+</tr>
+<tr>
+<td>Recette</td>
+<td><code>r</code> Résultat · <code>q</code> Requêtes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="git-et-terminal-espace-">Git et Terminal (<code>Espace ↓</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Module montré</th>
+<th>Lettres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git</td>
+<td><code>l</code> Local · <code>b</code> Branches &amp; repos · <code>r</code> Revue</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td><code>n</code> nouveau terminal</td>
+</tr>
+</tbody>
+</table>
+<p>Local et Revue vivent à gauche : <code>l</code> et <code>r</code> les y montrent.</p>
+<h2 id="chercher--espace-s">Chercher : <code>Espace s</code></h2>
+<table>
+<thead>
+<tr>
+<th>Lettre</th>
+<th>Geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>f</code></td>
+<td>un fichier par son nom</td>
+</tr>
+<tr>
+<td><code>g</code></td>
+<td>un texte dans le contenu des fichiers</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>les <a href="/atlas-site/manuel/le-glossaire#usages">usages</a> d’un nom, sa définition d’abord</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>un symbole par son nom</td>
+</tr>
+</tbody>
+</table>
+<p>Les quatre ouvrent la même fenêtre, chacune sur son onglet. Elles cherchent dans tous les dépôts du
+<a href="/atlas-site/manuel/le-glossaire#chapeau">chapeau</a>, pas seulement dans ceux de la feature. Un texte sélectionné au moment où tu
+presses <code>Espace</code> devient la saisie. Refermer la fenêtre oublie la recherche. Ce que chacune trouve est
+dans <a href="/atlas-site/manuel/fichiers-et-inventaire">Fichiers et inventaire</a>.</p>
+<h2 id="ouvrir-une-page--espace-h">Ouvrir une page : <code>Espace h</code></h2>
+<table>
+<thead>
+<tr>
+<th>Lettre</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t</code></td>
+<td><a href="/atlas-site/manuel/le-tableau">Tableau</a></td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td><a href="/atlas-site/manuel/configurer-un-projet">Config</a></td>
+</tr>
+<tr>
+<td><code>i</code></td>
+<td>IA</td>
+</tr>
+</tbody>
+</table>
+<p>La même frappe referme la page ; <code>Échap</code> aussi.</p>
+<h2 id="les-gestes-directs">Les gestes directs</h2>
+<p>Ce qu’on répète trente fois par <a href="/atlas-site/manuel/le-glossaire#seance">séance</a> se passe de la boîte. Ces touches partent
+<strong>sans préfixe</strong>.</p>
+<h3 id="relire">Relire</h3>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>endosser : relu, sans noter</td>
+</tr>
+<tr>
+<td><code>1</code>–<code>4</code></td>
+<td>endosser en notant la <a href="/atlas-site/manuel/le-glossaire#note-de-criticite">criticité</a> ; le même chiffre à nouveau retire</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>je n’ai <a href="/atlas-site/manuel/le-glossaire#pas-compris">pas compris</a></td>
+</tr>
+<tr>
+<td><code>n</code> / <code>Maj+n</code></td>
+<td>changement suivant / précédent</td>
+</tr>
+</tbody>
+</table>
+<p>Endosser, c’est signer une ligne lue. Ces touches visent le nœud <strong>sélectionné</strong>, et seulement si le Code est à
+l’écran. En Lecture, c’est le nœud dont l’en-tête est collé en haut. Un dossier ou un dépôt ne s’endosse pas
+d’un geste. <code>0</code> sur un nœud déjà endossé retire la signature ; sur un nœud à revoir, il la renouvelle. Le sens
+exact de chaque note est dans <a href="/atlas-site/manuel/relire-et-endosser">Relire et endosser</a>.</p>
+<p>En Lecture, <code>n</code> passe d’un changement au suivant, d’un nœud à l’autre, et dit quand tu es au bout. Dans un
+fichier ouvert seul, il parcourt ses changements, puis ouvre le nœud touché voisin.</p>
+<h3 id="se-déplacer">Se déplacer</h3>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>↑</code> <code>↓</code></td>
+<td>ligne précédente / suivante de la liste</td>
+</tr>
+<tr>
+<td><code>→</code> <code>←</code></td>
+<td>déplier, puis descendre / replier, puis remonter</td>
+</tr>
+<tr>
+<td><code>Alt+↑</code> / <code>Alt+↓</code></td>
+<td>faire défiler le Code sans quitter la liste</td>
+</tr>
+<tr>
+<td><code>Alt+←</code> / <code>Alt+→</code></td>
+<td>vue précédente / suivante de l’historique</td>
+</tr>
+<tr>
+<td><code>Ctrl+Tab</code> / <code>Ctrl+Maj+Tab</code></td>
+<td>l’onglet du Code visité juste avant</td>
+</tr>
+</tbody>
+</table>
+<p><code>Ctrl+Tab</code> marche comme dans un IDE. Un appui bref revient au dernier onglet. Garde <code>Ctrl</code> enfoncé : la liste
+s’affiche, chaque <code>Tab</code> y descend d’un cran, et relâcher <code>Ctrl</code> ouvre l’onglet visé ; <code>Échap</code> annule. Il lui
+faut la fenêtre d’application d’Atlas : dans un onglet ordinaire, le navigateur garde ces touches.</p>
+<h3 id="chercher-plier-éditer-zoomer">Chercher, plier, éditer, zoomer</h3>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Geste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+F</code></td>
+<td>chercher dans le fichier ouvert au Code (<code>Entrée</code> suivant, <code>Maj+Entrée</code> précédent, <code>Échap</code> ferme)</td>
+</tr>
+<tr>
+<td><code>Ctrl+Maj+F</code></td>
+<td>chercher dans le contenu des fichiers (= <code>Espace s g</code>)</td>
+</tr>
+<tr>
+<td><code>F4</code></td>
+<td>éditer le fichier ouvert</td>
+</tr>
+<tr>
+<td><code>Ctrl+Alt+P</code></td>
+<td>tout plier ⇄ tout déplier <strong>la vue où tu es</strong></td>
+</tr>
+<tr>
+<td><code>Ctrl</code> + molette · <code>Ctrl</code> + <code>=</code> <code>-</code> <code>0</code></td>
+<td>grossir, réduire, remettre la taille du <strong>seul module</strong> visé</td>
+</tr>
+<tr>
+<td><code>Alt+F12</code></td>
+<td>aller au terminal ⇄ le replier</td>
+</tr>
+<tr>
+<td><code>Ctrl+Maj+T</code> · <code>Ctrl+Maj+Entrée</code></td>
+<td>nouveau terminal</td>
+</tr>
+</tbody>
+</table>
+<p>Sur un Mac, <code>⌘</code> vaut <code>Ctrl</code> pour chercher, plier et zoomer.</p>
+<p><code>Ctrl+Alt+P</code> agit sur le panneau cliqué en dernier : les dossiers de Fichiers, les dépliants de l’onglet montré
+dans Résolution, les worktrees de Git, les dépliants de la Recette. Ailleurs, il plie le Code. S’il reste un pli
+ouvert il ferme tout ; sinon il ouvre tout. <code>Ctrl+Maj+P</code> fait pareil, sauf sous Firefox, qui le garde.</p>
+<h2 id="échap-défait-le-dernier-geste"><code>Échap</code> défait le dernier geste</h2>
+<p>Une pression, un seul effet : le premier de cette liste qui s’applique.</p>
+<ol>
+<li>La boîte des raccourcis se ferme.</li>
+<li>La page ouverte se referme. Au Tableau, la fiche du ticket d’abord.</li>
+<li>Les occurrences allumées dans le Code s’éteignent.</li>
+<li>Un choix en cours dans un fil se referme, sans rien poster.</li>
+<li>Le panneau agrandi retrouve sa taille.</li>
+<li>Le côte à côte redevient unifié.</li>
+<li>Avec une feature, la <strong>Lecture</strong> revient au Code. Si elle y est déjà, elle reste.</li>
+<li>Sans feature, le fichier ouvert se ferme.</li>
+</ol>
+<p>Une fenêtre, un menu, un champ de recherche ou l’édition d’un fichier gardent <code>Échap</code> pour eux tant qu’ils
+sont ouverts. <code>Échap</code> n’éteint pas une étape du Parcours : reclique-la, ou utilise le <code>✕</code> au-dessus de la
+liste.</p>
+<h2 id="ce-que-la-boîte-dit-delle-même">Ce que la boîte dit d’elle-même</h2>
+<table>
+<thead>
+<tr>
+<th>Marque</th>
+<th>Ce qu’elle dit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>●</code> en bout de ligne</td>
+<td>c’est <strong>déjà à l’écran</strong></td>
+</tr>
+<tr>
+<td>une lettre atténuée, une raison dessous</td>
+<td>elle ne peut <strong>rien faire ici</strong>, et voici pourquoi</td>
+</tr>
+<tr>
+<td>une ligne rouge sous la liste</td>
+<td>ta dernière frappe n’a rien donné ; la boîte attend la suivante</td>
+</tr>
+</tbody>
+</table>
+<p>Au premier niveau, elle rappelle aussi les gestes directs.</p>
+<h3 id="les-raisons-dune-lettre-grise">Les raisons d’une lettre grise</h3>
+<table>
+<thead>
+<tr>
+<th>Raison affichée</th>
+<th>Quand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pas sur une page</code></td>
+<td>une page occupe l’écran : seule la famille <code>h</code> agit</td>
+</tr>
+<tr>
+<td><code>sans feature</code></td>
+<td>aucune feature n’est ouverte, et ce geste en a besoin</td>
+</tr>
+<tr>
+<td><code>sans carte</code></td>
+<td>la <a href="/atlas-site/manuel/le-glossaire#carte">carte</a> n’est pas chargée : les filtres et la Recette attendent</td>
+</tr>
+<tr>
+<td><code>Code masqué — montre son panneau</code></td>
+<td>plier le Code, alors qu’il est caché</td>
+</tr>
+<tr>
+<td><code>rien d’ouvert à droite</code></td>
+<td>plier, ou passer côte à côte, sans rien d’ouvert au Code</td>
+</tr>
+<tr>
+<td><code>aucun fichier lu en texte à droite — ouvre un nœud</code></td>
+<td>Diff ⇄ Code sans fichier texte ouvert</td>
+</tr>
+<tr>
+<td><code>rien à lire : cette feature n’a pas de changement</code></td>
+<td>Lecture ou Fichier sur une feature vide</td>
+</tr>
+<tr>
+<td><code>aucun nom à chercher : …</code></td>
+<td>les usages, sans nom sélectionné, survolé ni ouvert</td>
+</tr>
+</tbody>
+</table>
+<p><code>nouveau seul actif</code> et <code>vue Code active</code> te disent qu’une vue en empêche une autre : reviens à tout le diff
+(<code>Espace ↑ h</code>) ou au Diff (<code>Espace ↑ d</code>).</p>
+<p>Taper une lettre grise ne ferme pas la boîte : elle répète la raison, et tu peux en taper une autre.</p>
+<h3 id="se-tromper-fermer-laisser-passer">Se tromper, fermer, laisser passer</h3>
+<table>
+<thead>
+<tr>
+<th>Ce que tu tapes</th>
+<th>Ce qui se passe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>une lettre inconnue</td>
+<td>la boîte le dit, <code>rien sous « Espace ↑ » : x</code>, et attend</td>
+</tr>
+<tr>
+<td><code>Ctrl</code> ou <code>⌘</code> avec une touche</td>
+<td>la touche va au navigateur, la boîte reste ouverte</td>
+</tr>
+<tr>
+<td><code>Espace</code> ou <code>Échap</code></td>
+<td>la boîte se ferme</td>
+</tr>
+<tr>
+<td>un clic n’importe où</td>
+<td>la boîte se ferme, comme un menu</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quand-aucune-feature-nest-ouverte">Quand aucune feature n’est ouverte</h2>
+<p>Atlas est alors en <a href="/atlas-site/manuel/le-glossaire#mode-local">mode local</a> : il montre ton projet tel qu’il est sur le
+disque (<a href="/atlas-site/manuel/prise-en-main">Prise en main</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Ça marche</th>
+<th>Ça attend une feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Features, Fichiers › Projet, Local</td>
+<td>Fichiers › Ce ticket et ses filtres</td>
+</tr>
+<tr>
+<td>le Code et ses vues, l’édition</td>
+<td>la Lecture</td>
+</tr>
+<tr>
+<td>les quatre recherches</td>
+<td>Résolution, Recette, Conception</td>
+</tr>
+<tr>
+<td>Git, le Terminal, la Base de données</td>
+<td>Revue</td>
+</tr>
+<tr>
+<td>les pages</td>
+<td><code>0</code>, <code>1</code>–<code>4</code>, <code>?</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="là-où-le-clavier-ne-part-pas">Là où le clavier ne part pas</h2>
+<ul>
+<li><strong>Dans un champ de saisie</strong>, rien ne part : <code>Espace</code> y écrit une espace, <code>0</code> un zéro.</li>
+<li><strong>Dans l’éditeur et dans le terminal</strong>, les touches sont à eux. <code>Ctrl+Espace</code> sort du terminal et ouvre la
+boîte.</li>
+<li><strong>Derrière une fenêtre</strong>, rien ne part : ni la boîte, ni un geste direct.</li>
+<li><strong>Pendant qu’une page occupe l’écran</strong>, la boîte s’ouvre encore, pour en changer. Les gestes directs, eux,
+n’agissent pas : <code>0</code> signerait un nœud que tu ne vois plus.</li>
+</ul>
+<p>Un bouton ou un lien qui a le focus ne gêne pas : <code>Espace</code> y ouvre la boîte quand même.</p>
+<h2 id="azerty-et-claviers-sans-lettres-latines">AZERTY et claviers sans lettres latines</h2>
+<ul>
+<li><strong>Les lettres</strong> se lisent à ce qui est écrit sur la touche. <code>f</code> est la touche marquée F, en AZERTY comme en
+QWERTY.</li>
+<li><strong>Les chiffres</strong> se lisent à la position. En AZERTY, la touche <code>à</code> endosse comme <code>0</code>, et <code>&amp;</code> <code>é</code> <code>"</code> <code>'</code>
+notent de 1 à 4, avec ou sans <code>Maj</code>. Le pavé numérique marche aussi.</li>
+<li><strong>Le <code>?</code></strong> se lit au caractère : tape un point d’interrogation, quelle que soit la combinaison chez toi.</li>
+<li>Sur un clavier <strong>cyrillique ou grec</strong>, les lettres se lisent à la position, comme sur un QWERTY.</li>
+</ul>
+<h2 id="les-claviers-locaux">Les claviers locaux</h2>
+<h3 id="la-fenêtre-de-recherche">La fenêtre de recherche</h3>
+<p>Tout s’y fait sans quitter le champ :</p>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>↑</code> <code>↓</code></td>
+<td>changer de ligne ; l’aperçu suit</td>
+</tr>
+<tr>
+<td><code>Entrée</code></td>
+<td>ouvrir la ligne choisie, et fermer la fenêtre</td>
+</tr>
+<tr>
+<td><code>PageUp</code> / <code>PageDown</code></td>
+<td>faire défiler l’aperçu</td>
+</tr>
+<tr>
+<td><code>Tab</code> / <code>Maj+Tab</code></td>
+<td>onglet suivant / précédent, la saisie gardée</td>
+</tr>
+<tr>
+<td><code>Alt+C</code> · <code>Alt+W</code></td>
+<td>dans Contenu : respecter la casse · mot entier</td>
+</tr>
+<tr>
+<td><code>Alt+B</code></td>
+<td>dans Fichier, avec une feature : changer de <a href="/atlas-site/manuel/le-glossaire#base-de-comparaison">base de comparaison</a></td>
+</tr>
+<tr>
+<td><code>Échap</code></td>
+<td>fermer ; un clic à côté aussi</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fichiers">Fichiers</h3>
+<p>Dans <strong>Projet</strong>, les flèches déplacent un curseur. Un fichier s’ouvre quand tu t’arrêtes dessus, ou tout de
+suite avec <code>Entrée</code>. Ce curseur ne s’endosse pas. Dans <strong>Ce ticket</strong>, les flèches sélectionnent, et le Code
+suit.</p>
+<h3 id="les-onglets-du-code">Les onglets du Code</h3>
+<p>Quand un onglet a le focus : <code>←</code> <code>→</code> <code>Début</code> <code>Fin</code> se déplacent, <code>Entrée</code> ouvre, <code>Suppr</code> ferme. Dans le code,
+<code>Tab</code> atteint le chevron d’un bloc et <code>Entrée</code> le plie.</p>
+<h3 id="longlet-git">L’onglet Git</h3>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+K</code> (<code>⌘+K</code>)</td>
+<td>chercher un dépôt, une branche, un worktree ou un commit ; taper une lettre fait pareil</td>
+</tr>
+<tr>
+<td><code>↑</code> <code>↓</code></td>
+<td>de commit en commit</td>
+</tr>
+<tr>
+<td><code>→</code></td>
+<td>aller au commit parent</td>
+</tr>
+<tr>
+<td><code>Échap</code></td>
+<td>fermer la recherche ou le sélecteur</td>
+</tr>
+</tbody>
+</table>
+<p>Voir <a href="/atlas-site/manuel/le-panneau-git">L’onglet Git</a>. Dans <strong>Local</strong>, <code>Ctrl+Entrée</code> commite depuis le message ; dans la
+console de la <strong>Base de données</strong>, il joue la requête.</p>
+<h3 id="le-terminal">Le terminal</h3>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Alt+←</code> / <code>Alt+→</code></td>
+<td>onglet précédent / suivant</td>
+</tr>
+<tr>
+<td><code>Ctrl+Maj+C</code> / <code>Ctrl+Maj+V</code></td>
+<td>copier la sélection / coller</td>
+</tr>
+<tr>
+<td><code>Ctrl+F4</code></td>
+<td>fermer l’onglet</td>
+</tr>
+<tr>
+<td><code>Maj+Échap</code></td>
+<td>replier le terminal</td>
+</tr>
+<tr>
+<td><code>Ctrl+Espace</code></td>
+<td>revenir à Atlas, la boîte ouverte</td>
+</tr>
+</tbody>
+</table>
+<h3 id="léditeur">L’éditeur</h3>
+<p><code>Ctrl+S</code> enregistre, <code>Échap</code> quitte. Le reste est dans
+<a href="/atlas-site/manuel/les-panneaux-et-les-modules#retoucher-un-fichier">Retoucher un fichier</a>.</p>
+<h3 id="le-tableau">Le Tableau</h3>
+<p><code>Tab</code> passe d’une carte à l’autre, <code>Entrée</code> ouvre la fiche. Dans le champ de recherche, <code>Échap</code> vide la saisie,
+puis quitte le champ.</p>
+<h2 id="raccourcis">Raccourcis</h2>
+<p>L’essentiel, sur une fiche :</p>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Espace</code></td>
+<td>la boîte des raccourcis</td>
+</tr>
+<tr>
+<td><code>Espace f</code> · <code>Espace d</code> · <code>Espace t</code></td>
+<td>Fichiers · Features · Terminal</td>
+</tr>
+<tr>
+<td><code>Espace → t</code> · <code>→ p</code> · <code>→ c</code></td>
+<td>Todo · Parcours · Critères (Résolution montrée)</td>
+</tr>
+<tr>
+<td><code>Espace ↑ l</code> · <code>↑ o</code></td>
+<td>Lecture · Fichier</td>
+</tr>
+<tr>
+<td><code>Espace</code> + deux fois la même flèche</td>
+<td>plein écran ⇄ restaurer</td>
+</tr>
+<tr>
+<td><code>Espace</code> + flèche + <code>0</code></td>
+<td>cacher ⇄ révéler</td>
+</tr>
+<tr>
+<td><code>Espace s f</code> · <code>s g</code> · <code>s d</code> · <code>s s</code></td>
+<td>fichier · contenu · usages · symbole</td>
+</tr>
+<tr>
+<td><code>Espace h t</code> · <code>h c</code> · <code>h i</code></td>
+<td>Tableau · Config · IA</td>
+</tr>
+<tr>
+<td><code>0</code> · <code>1</code>–<code>4</code> · <code>?</code></td>
+<td>endosser · en notant · pas compris</td>
+</tr>
+<tr>
+<td><code>n</code> / <code>Maj+n</code></td>
+<td>changement suivant / précédent</td>
+</tr>
+<tr>
+<td><code>Alt+←</code> / <code>Alt+→</code></td>
+<td>reculer / avancer dans l’historique</td>
+</tr>
+<tr>
+<td><code>Ctrl+Tab</code></td>
+<td>l’onglet du Code visité juste avant</td>
+</tr>
+<tr>
+<td><code>F4</code> · <code>Alt+F12</code></td>
+<td>éditer · terminal</td>
+</tr>
+<tr>
+<td><code>Échap</code></td>
+<td>défaire le dernier geste</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</h2>
+<ul>
+<li><strong>Il ne laisse pas redéfinir une touche</strong> : aucun réglage de clavier, ni dans Config, ni dans un fichier.</li>
+<li><strong>Il n’attend jamais une frappe</strong> : pas de délai, rien ne se perd selon ta vitesse.</li>
+<li><strong>Il n’agit pas hors de ce que tu vois</strong> : pas d’endossement derrière une page, une fenêtre ou un Code caché.</li>
+<li><strong>Il prend peu de touches à ton navigateur</strong> : seulement celles de cette page. Tes autres raccourcis <code>Ctrl</code> et
+<code>⌘</code> restent à lui.</li>
+<li><strong>Il n’enregistre pas tes gestes</strong> : il retient l’état de l’écran, jamais les touches qui y mènent.</li>
+</ul>
+<h2 id="limites-connues">Limites connues</h2>
+<ul>
+<li><strong>La boîte ne se cherche pas</strong> : ni filtre, ni recherche par mot. On l’ouvre et on lit.</li>
+<li><strong>Les gestes directs ne sont rappelés qu’au premier niveau</strong> de la boîte.</li>
+<li><strong><code>Ctrl+Tab</code> dépend de la fenêtre</strong> : dans un onglet ordinaire, il change d’onglet du navigateur.</li>
+<li><strong><code>⌘</code> ne remplace pas <code>Ctrl</code> partout</strong> : le terminal et <code>Ctrl+Tab</code> se tapent avec <code>Ctrl</code>.</li>
+</ul>
+<nav class="suite" aria-label="Page suivante et précédente"><a href="/atlas-site/manuel/gitlab-et-github"><small>← précédent</small>GitLab et GitHub</a><a class="droite" href="/atlas-site/manuel/les-decisions-metier"><small>suivant →</small>Les décisions métier</a></nav></article><nav class="cote toc" aria-label="Sur cette page"><h2>Sur cette page</h2><ul><li><a href="#la-touche-maîtresse">La touche maîtresse</a></li><li><a href="#piloter-un-panneau--espace-puis-une-flèche">Piloter un panneau : Espace puis une flèche</a></li><li><a class="h3" href="#les-gestes-communs-aux-quatre-panneaux">Les gestes communs aux quatre panneaux</a></li><li><a class="h3" href="#fichiers-espace-">Fichiers (Espace ←)</a></li><li><a class="h3" href="#code-espace-">Code (Espace ↑)</a></li><li><a class="h3" href="#résolution-et-recette-espace-">Résolution et Recette (Espace →)</a></li><li><a class="h3" href="#git-et-terminal-espace-">Git et Terminal (Espace ↓)</a></li><li><a href="#chercher--espace-s">Chercher : Espace s</a></li><li><a href="#ouvrir-une-page--espace-h">Ouvrir une page : Espace h</a></li><li><a href="#les-gestes-directs">Les gestes directs</a></li><li><a class="h3" href="#relire">Relire</a></li><li><a class="h3" href="#se-déplacer">Se déplacer</a></li><li><a class="h3" href="#chercher-plier-éditer-zoomer">Chercher, plier, éditer, zoomer</a></li><li><a href="#échap-défait-le-dernier-geste">Échap défait le dernier geste</a></li><li><a href="#ce-que-la-boîte-dit-delle-même">Ce que la boîte dit d’elle-même</a></li><li><a class="h3" href="#les-raisons-dune-lettre-grise">Les raisons d’une lettre grise</a></li><li><a class="h3" href="#se-tromper-fermer-laisser-passer">Se tromper, fermer, laisser passer</a></li><li><a href="#quand-aucune-feature-nest-ouverte">Quand aucune feature n’est ouverte</a></li><li><a href="#là-où-le-clavier-ne-part-pas">Là où le clavier ne part pas</a></li><li><a href="#azerty-et-claviers-sans-lettres-latines">AZERTY et claviers sans lettres latines</a></li><li><a href="#les-claviers-locaux">Les claviers locaux</a></li><li><a class="h3" href="#la-fenêtre-de-recherche">La fenêtre de recherche</a></li><li><a class="h3" href="#fichiers">Fichiers</a></li><li><a class="h3" href="#les-onglets-du-code">Les onglets du Code</a></li><li><a class="h3" href="#longlet-git">L’onglet Git</a></li><li><a class="h3" href="#le-terminal">Le terminal</a></li><li><a class="h3" href="#léditeur">L’éditeur</a></li><li><a class="h3" href="#le-tableau">Le Tableau</a></li><li><a href="#raccourcis">Raccourcis</a></li><li><a href="#ce-quatlas-ne-fait-pas">Ce qu’Atlas ne fait pas</a></li><li><a href="#limites-connues">Limites connues</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — relire et valider le code que ton IA écrit.</span><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main">Manuel</a><a href="/atlas-site/articles">Écrits</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

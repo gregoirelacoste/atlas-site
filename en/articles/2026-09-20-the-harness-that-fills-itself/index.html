@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The harness that fills itself · Atlas</title><meta name="description" content="Everyone writes instruction files for their AI, and studies say they are useless. What we built instead: a harness nobody writes, fed by review, and a measure that refuses to be a score."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-09-20-the-harness-that-fills-itself"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-09-20-the-harness-that-fills-itself"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/articles/2026-09-20-le-harnais-qui-se-remplit-tout-seul"><meta property="og:title" content="The harness that fills itself · Atlas"><meta property="og:description" content="Everyone writes instruction files for their AI, and studies say they are useless. What we built instead: a harness nobody writes, fed by review, and a measure that refuses to be a score."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-09-20-the-harness-that-fills-itself"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles" aria-current="page" class="large">Writing</a><a class="langue" href="/atlas-site/articles/2026-09-20-le-harnais-qui-se-remplit-tout-seul" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class><article class="corps corps-seul"><div style="color: var(--encre-2); font-size: .85rem;">September 20, 2026</div><h1 id="the-harness-that-fills-itself">The harness that fills itself</h1>
+<blockquote>
+<p><strong>Note, December 14, 2026.</strong> This article describes the harness and the precedents as they were in
+September. Atlas has since removed them (the harness and the precedents service no longer exist in
+the product): what follows is a snapshot of the thinking at that date, not a description of what Atlas
+does today. The text is not rewritten, like all the writing on this site.</p>
+</blockquote>
+<p>One word has taken hold this year in everything to do with coding agents: the
+<strong>harness</strong>. OpenAI used it in February, Birgitta Böckeler at Martin Fowler’s in April, and it was
+already circulating the year before. The idea behind it is simple and changes how you look at these
+tools: an agent is not a model. It is a model <strong>plus everything you put around it</strong>: what you give it
+to read, what you allow it to do, what checks behind it, what it retains from one time to the next.</p>
+<p>That “everything around” weighs heavily. With the same model and on the same tasks, resolution rates
+have been measured ranging from zero to over sixty percent depending on the harness. The gap between
+two harnesses exceeds the gap between two models. In other words, the question “which model” has
+become less important than the question “what does it run in”.</p>
+<p>And meanwhile, on the side of those who review, the numbers go the other way. A telemetry study of
+twenty-two thousand developers, published this year, puts the median time to review a contribution
+up by more than four hundred percent since assistants arrived, incidents per contribution up too,
+and nearly a third of contributions merged with no review at all. These numbers come from vendors with a
+stake in the matter, and I keep only the direction. It is clear: we produce faster than we know how to check.</p>
+<p>Atlas was born in that position, the reviewer’s. What I would like to tell here is how we came to see
+it as a harness, and why it is a harness of a somewhat particular kind, one that nobody writes.</p>
+<h2 id="what-is-in-a-harness">What is in a harness</h2>
+<p>Böckeler proposes a grid I find more useful than all the others. A harness is made of two sorts of
+parts. The <strong>guides</strong>, which you give the agent before it acts: instructions, context, examples. And
+the <strong>sensors</strong>, which look at what it did afterwards: tests, a linter, another model that judges.
+Each part can be mechanical (a test runs in a few milliseconds and does not get it wrong) or
+inferential (a model that reads and gives its opinion, more flexible and less reliable).</p>
+<p>She adds a sentence I reread several times: <em>a good harness does not necessarily seek to remove human
+intervention, but to direct it where it counts most.</em></p>
+<p>That is exactly the question a reviewer asks facing three repos modified by an AI in one afternoon.
+Not “do I review everything” (we no longer can) but “where do I look”. A tool that rebuilds the path
+of a feature through the services, that says which data contract moved and what depends on it, that
+marks what has been reviewed and what has not: that is a harness. It does not code, it executes
+nothing, it orchestrates no loop. It supplies the context and it places sensors around work others do.
+Böckeler would call that an outer harness.</p>
+<h2 id="instruction-files-rot">Instruction files rot</h2>
+<p>The most widespread harness part today is a text file at the root of the project, with a name in
+capitals, that explains to the AI how to behave here. Everyone has one. I thought it worked.</p>
+<p>A team at ETH Zurich measured it. On real tasks, with and without this file, the result is clear:
+<strong>no significant gain</strong>, a slight downward trend, and twenty percent more inference cost. The detail
+that hurts: the instructions are in fact followed. The agent explores more, as asked, for nothing. And
+the study specifies that this holds as much for files written by developers as for those generated by
+a model.</p>
+<p>OpenAI, in its own account of its experience, puts it as an image: a big instruction file becomes <em>a
+graveyard of stale rules</em>. They replaced it with about a hundred lines of table of contents, and they
+keep it fresh with automated checks, like code.</p>
+<p>A third study reconciles the two: on the same tasks, a static file brings almost nothing; a file
+<strong>refined against failing attempts</strong> brings more. The authors’ conclusion fits in one line: what is
+decisive is not the file, it is <em>the way it is produced</em>.</p>
+<p>I came to these readings with an unease I had not named. The instruction file of my own project is
+kept with care, reread at every change of rule, and the usage documentation, written by checking it
+against the code, still found some twenty discrepancies in a single pass. A harness written by hand
+is a harness that is right on the day it is written.</p>
+<h2 id="writing-nothing">Writing nothing</h2>
+<p>Hence the bet, which did not appear as an idea but as a constraint we set ourselves: <strong>nobody writes
+the project harness</strong>. It is made of what use leaves behind.</p>
+<p>Concretely, a review with Atlas leaves traces, and these traces have a precise shape. A discussion
+thread, set on a line of code, with the author’s answer below. An endorsement, “I reviewed this”,
+with, recently, a rating that says what it breaks if it is wrong. A question mark, shared and signed,
+that says “I did not understand what this does”. A conclusion in the ticket thread: what we
+understood about the cause, what we decided.</p>
+<p>None of this is an instruction. These are <strong>facts</strong>, anchored on the code that carries them, dated,
+and perishable: when the line changes, the thread goes stale, the endorsement turns “to review again”,
+the annotation fades. A stale fact shows. A stale rule does not: that is the whole difference with the
+graveyard.</p>
+<p>The harness is the accumulation of these facts, and the question becomes: what is it for, for the AI
+that will review the next feature?</p>
+<h2 id="precedents">Precedents</h2>
+<p>When the AI reviews a new feature with Atlas, it receives, node by node, what a past review said <strong>on
+a node of the same type</strong>, and since this week, from the same file first, or from a file that shares a
+data contract with it. It does not receive a judgment. It receives the thread as it was written, and
+what it <strong>cost</strong>: a human answered, or said nothing; the code concerned changed afterwards, or not; the
+place was endorsed later, or is still pending; a test appeared, or not.</p>
+<p>It is a case base, in the sense of the nineteen-nineties: you do not generalize, you find the closest
+case and let the reader judge. The review skill reads the precedent <strong>before</strong> the code, forms its
+opinion, and cites what it used. It can only cite what it was served: a missing key is refused at
+writing time. What a precedent brought it, it also says (beside the point, or missing), and that
+feedback never becomes knowledge: it stays a signal for those who tune the sorting.</p>
+<p>For a long time, only the threads opened by the AI entered this base. We ended up admitting threads
+opened by a human, on one condition: that something came of them. A human comment left without answer or
+resolution teaches no one anything; a human comment followed by an answer is the best precedent there
+is.</p>
+<h2 id="a-measure-that-refuses-to-be-a-score">A measure that refuses to be a score</h2>
+<p>This is where the conversation was the longest. The request was clear, on September 19:</p>
+<blockquote>
+<p>“It has to be readable by a human in a simplified form… scoring, evolution, level… we must see a
+progression, we must see token savings… Measurement is a key factor of success and retention.”</p>
+</blockquote>
+<p>And my answer was to refuse the score. Not the measure: the score.</p>
+<p>We know what a maturity score becomes: we saw it with the maturity models of the 2000s, we see it with
+website performance grades. As soon as a single number summarizes a system, the system starts working
+for the number. And a harness score, on top of that, would lie about its own basis: it would add up
+things measured and things guessed, and nobody would know anymore which was which.</p>
+<p>What we built is called a <strong>chronology</strong>, and the word was chosen against “score”, “level”, and
+“progression”. Each rebuild of the precedents index <strong>adds a line</strong>: nothing is edited, nothing is
+rewritten. Each line says what use has accumulated and what it yields, with three rules that never
+change:</p>
+<ul>
+<li><strong>each number carries its denominator</strong>. Not “73%”: “73% (163 of 223 pairs, 120 questions)”;</li>
+<li><strong>what has not been measured says so</strong>, instead of showing zero. On the first real line of the
+project where Atlas was born, the effect on reviews reads “no history yet”, and the human check “not
+done yet”. It is true, and it is more useful than a zero;</li>
+<li><strong>what is missing is named</strong>. The sorting did not serve the right target thirty-three times; for
+each, the line says which one was expected, which one was served, and why, most often “two memories as
+close as each other: nothing separates them”. It is not a penalty, it is a work list.</li>
+</ul>
+<p>You read the line in the project configuration, under the other settings, and in the terminal when you run
+the rebuild. You compare it to the previous one. You see what was gained and what was lost, and a target
+that simply left the index because its thread was resolved is not counted as a loss. From time to time,
+you run a check: Atlas draws thirty pairs, and the human says for each whether the target should have
+been served. The disagreement, if there is one, is written on the next line. It is what decides whether
+the definition of “neighbor” holds.</p>
+<p>The first line of the project where Atlas was born says this: 364 precedents, of which 231 opened by
+the AI and 133 by a human; on the questions where it can be verified, the right file is served 73 times
+out of 100. I do not know yet whether that is good. I know the next line will tell me whether it is
+better, and that nobody will be able to dress it up.</p>
+<h2 id="what-we-refused">What we refused</h2>
+<p>Three things, to finish, because a position shows above all in what it rules out.</p>
+<p>We refused to let the AI <strong>synthesize</strong> this brain of the project: a summary of learnings by framework,
+by repo, by ticket. It was tempting, and it is the best-documented failure of a context maintained by a
+model: as it rewrites, it shortens, then it erases. Eighteen thousand tokens rewritten into a hundred
+and twenty-two from one step to the next, in a study from this year. Facts stay facts, served as they
+are; the synthesis, if someone wants it, they write themselves and sign it.</p>
+<p>We refused to let Atlas’s <strong>tools</strong> write code. A skill can code, in the user’s session, between a
+prologue that reads the map and an epilogue that records what was done, but no tool modifies a repo.
+What belongs to the human has no tool: approval, specification, resolving a thread. The absence is the
+guarantee.</p>
+<p>And we refused to measure the effect before having a history. The index has been building for a few
+days. What precedents change in a review (fewer false positives, better questions, tokens saved)
+will be measured with and without, on the same features, in a month. The line will tell. Until then it
+says “not yet”, and that is the only honest thing it can say.</p>
+</article></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

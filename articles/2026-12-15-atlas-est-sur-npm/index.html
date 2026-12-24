@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atlas est sur npm · Atlas</title><meta name="description" content="Atlas n'est plus une bêta sur invitation : npm i -g atlas-review suffit. Pourquoi on l'ouvre, pour qui il est fait, ce qui reste sur ta machine, et comment quitter l'ancienne version."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/articles/2026-12-15-atlas-est-sur-npm"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/articles/2026-12-15-atlas-est-sur-npm"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/articles/2026-12-15-atlas-is-on-npm"><meta property="og:title" content="Atlas est sur npm · Atlas"><meta property="og:description" content="Atlas n'est plus une bêta sur invitation : npm i -g atlas-review suffit. Pourquoi on l'ouvre, pour qui il est fait, ce qui reste sur ta machine, et comment quitter l'ancienne version."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/articles/2026-12-15-atlas-est-sur-npm"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site">🗺️ Atlas</a><nav><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main">Manuel</a><a href="/atlas-site/articles" aria-current="page" class="large">Écrits</a><a class="langue" href="/atlas-site/en/articles/2026-12-15-atlas-is-on-npm" hreflang="en" lang="en" title="Read this page in English">English</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Changer de thème">◐</button></nav></header><main class><article class="corps corps-seul"><div style="color: var(--encre-2); font-size: .85rem;">15 décembre 2026</div><h1 id="atlas-est-sur-npm">Atlas est sur npm</h1>
+<p>Depuis le 14 décembre, Atlas s’installe ainsi :</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> i</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -g</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> atlas-review</span></span></code></pre>
+<p>Il faut Node 22 ou plus et git. Pas de compte, pas de jeton, pas de formulaire. Le paquet est public,
+la licence est propriétaire et gratuite à l’usage, et le code source reste privé.</p>
+<h2 id="pourquoi-on-louvre">Pourquoi on l’ouvre</h2>
+<p>Pendant la bêta, Atlas se distribuait par un paquet privé sur un registre qui exigeait un jeton, et
+l’accès se demandait par un formulaire. Chaque étape de ce chemin se paie avant la première carte : un
+jeton à créer, un registre à configurer, une invitation à attendre. Or Atlas se juge à la première
+relecture, et tout ce qui la retarde la rend moins probable. Un outil qui dit « relis ton code » ne
+peut pas commencer par un parcours d’accès.</p>
+<p>Il n’y avait pas non plus de raison de garder la porte fermée par prudence. Atlas ne parle à aucun
+serveur du mainteneur, n’a pas de compte et n’envoie rien : le paquet ne contient que ce qui tourne
+sur ta machine. Le garder derrière un jeton ne protégeait personne.</p>
+<h2 id="pour-qui">Pour qui</h2>
+<p>Pour une équipe qui livre des fonctionnalités sur plusieurs dépôts, souvent écrites avec une IA de
+code, et qui doit relire et valider ce code sans l’avoir écrit. Une fonctionnalité touche trois
+dépôts, <code>projet-api</code>, un front, une librairie partagée ; <code>alice</code> la relit un mardi, <code>carol</code> un jeudi.
+La revue classique leur donne trois diffs alphabétiques. Atlas leur donne un chemin : par où ça
+entre, ce que ça appelle, ce que ça traverse, et ce que chacune a déjà relu.</p>
+<p>Ce n’est pas un outil pour un projet d’un seul dépôt qu’on écrit seul : il y servirait, mais ce n’est
+pas là qu’il fait la différence. Et il ne lit pas tous les langages : JavaScript et TypeScript, Kotlin,
+Swift, avec leurs frameworks courants. Un projet en Python ou en Go n’y trouvera rien.</p>
+<h2 id="comment-linstaller-et-lancer-un-premier-projet">Comment l’installer, et lancer un premier projet</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> i</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -g</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> atlas-review</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> mon-chapeau</span><span style="color:#6A737D;--shiki-dark:#6A737D">     # le dossier qui contient tes dépôts, côte à côte</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> init</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">atlas</span></span></code></pre>
+<p><code>atlas init</code> déclare le dossier comme projet et, dans un terminal, te demande quelle IA de code tu
+utilises avant de toucher à sa configuration. <code>atlas</code> démarre l’instance du projet et ouvre le
+navigateur. La mise à jour se fait par <code>atlas update</code>, qui garde la même forme que l’installation :
+une commande, et c’est toi qui la tapes.</p>
+<h2 id="ce-qui-reste-local">Ce qui reste local</h2>
+<p>On ne le répète jamais assez, parce que c’est ce qui décide si on ose l’essayer sur du code qui n’est
+pas le sien.</p>
+<ul>
+<li><strong>Un daemon sur <code>127.0.0.1</code></strong>, sur ta machine. Pas de service hébergé à essayer.</li>
+<li><strong>Aucun serveur d’Atlas.</strong> Rien ne remonte : ni ton code, ni tes noms de fichiers, ni ce que tu as
+relu, ni une télémétrie.</li>
+<li><strong>Aucun modèle embarqué, aucune clé d’API.</strong> Atlas n’appelle aucun service d’IA. C’est ta session
+de code qui l’interroge, avec ses propres droits.</li>
+<li><strong>Deux destinations réseau, et tu les connais</strong> : ton hébergeur de dépôt (GitHub ou GitLab), pour
+lire et, sur un clic confirmé, publier la conversation d’une revue ; et npm, pour savoir si une
+version plus récente existe.</li>
+</ul>
+<p>Ce que tu relis et ce que tu endosses vivent dans <code>.atlas-workspace/</code>, à côté de tes dépôts. Ce dossier
+se versionne si tu veux le partager, et il se supprime si tu veux tout oublier.</p>
+<h2 id="si-tu-avais-lancienne-version">Si tu avais l’ancienne version</h2>
+<p>Le paquet a changé de nom : <code>atlas-review</code> remplace <code>@gregoirelacoste/atlas</code>. Depuis une version
+récente, <code>atlas update</code> fait la bascule tout seul. Sinon, à la main :</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> uninstall</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -g</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> @gregoirelacoste/atlas</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> i</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -g</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> atlas-review</span></span></code></pre>
+<p>Et, facultatif, pour effacer la ligne qui désignait l’ancien registre :</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> config</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> delete</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> @gregoirelacoste:registry</span></span></code></pre>
+<p>Tes projets et ta configuration ne bougent pas : ils ne vivaient pas dans le paquet. Le jeton de
+l’ancienne installation ne sert plus à celle-ci.</p>
+<h2 id="ce-quon-ne-sait-pas-encore">Ce qu’on ne sait pas encore</h2>
+<p>On ne sait pas qui va réellement l’installer. Une bêta sur invitation avait l’avantage de savoir à
+qui on parlait ; un paquet public ne le dit pas, et Atlas n’envoie rien qui permette de le savoir.
+Les retours viendront de ceux qui écrivent.</p>
+<p>Il y a aussi un pari sur la licence. Gratuite à l’usage mais fermée, c’est un compromis : on ne peut
+pas le lire, ni le forker, ni corriger un défaut soi-même. On le tient pour acceptable tant que
+l’outil ne touche à rien qu’il ne montre pas — et c’est pour ça que ce qu’il fait à tes dépôts s’écrit
+si précisément.</p>
+</article></main><footer class="pied"><div class="dedans"><span>Atlas — relire et valider le code que ton IA écrit.</span><a href="/atlas-site/installer">Installer</a><a href="/atlas-site/manuel/prise-en-main">Manuel</a><a href="/atlas-site/articles">Écrits</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>

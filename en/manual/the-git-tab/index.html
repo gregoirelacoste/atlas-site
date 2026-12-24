@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Git tab · Atlas</title><meta name="description" content="The bottom panel is the place for git: the commit log, one repo at a time. From there you can also do, after a confirmation, what your git client would do."><link rel="canonical" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-git-tab"><link rel="alternate" hreflang="en" href="https://gregoirelacoste.github.io/atlas-site/en/manual/the-git-tab"><link rel="alternate" hreflang="fr" href="https://gregoirelacoste.github.io/atlas-site/manuel/le-panneau-git"><meta property="og:title" content="The Git tab · Atlas"><meta property="og:description" content="The bottom panel is the place for git: the commit log, one repo at a time. From there you can also do, after a confirmation, what your git client would do."><meta property="og:type" content="website"><meta property="og:url" content="https://gregoirelacoste.github.io/atlas-site/en/manual/the-git-tab"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><link rel="icon" href="/atlas-site/favicon.svg" type="image/svg+xml"><script>
+    (() => { try { const t = localStorage.getItem('atlas-site-theme');
+      if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch {} })();
+  </script><link rel="stylesheet" href="/atlas-site/_astro/Base.LD-x8q5e.css"></head><body><header class="tete"><a class="marque" href="/atlas-site/en">🗺️ Atlas</a><nav><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started" aria-current="page">Manual</a><a href="/atlas-site/en/articles" class="large">Writing</a><a class="langue" href="/atlas-site/manuel/le-panneau-git" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a><button class="theme-bt" id="theme-bt" type="button" aria-label="Change theme">◐</button></nav></header><main class="doc"><nav class="cote" aria-label="The manual"><h2>The manual</h2><ol><li><a href="/atlas-site/en/manual/getting-started">Getting started</a></li><li><a href="/atlas-site/en/manual/reading-a-feature">Reading a feature</a></li><li><a href="/atlas-site/en/manual/what-depends-on-what">What depends on what</a></li><li><a href="/atlas-site/en/manual/the-code">The Code</a></li><li><a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a></li><li><a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a></li><li><a href="/atlas-site/en/manual/the-git-tab" aria-current="page">The Git tab</a></li><li><a href="/atlas-site/en/manual/the-board">The Board</a></li><li><a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a></li><li><a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a></li><li><a href="/atlas-site/en/manual/stacks-and-project-json">Stacks and project.json</a></li><li><a href="/atlas-site/en/manual/connecting-your-ai">Connecting your AI</a></li><li><a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">What the AI reads and writes</a></li><li><a href="/atlas-site/en/manual/when-atlas-cannot-see">When Atlas cannot see</a></li><li><a href="/atlas-site/en/manual/the-command-line">The command line</a></li><li><a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a></li><li><a href="/atlas-site/en/manual/the-keyboard">The keyboard</a></li><li><a href="/atlas-site/en/manual/business-decisions">Business decisions</a></li><li><a href="/atlas-site/en/manual/the-glossary">The glossary</a></li><li><a href="/atlas-site/en/manual/the-acceptance-run">The acceptance run</a></li><li><a href="/atlas-site/en/manual/submitting-an-acceptance-run">Submitting an acceptance run</a></li><li><a href="/atlas-site/en/manual/panels-and-modules">Panels and modules</a></li><li><a href="/atlas-site/en/manual/tracking-a-ticket">Tracking a ticket</a></li></ol></nav><article class="corps"><h1>The Git tab</h1><p class="chapo">The bottom panel is the place for git: the commit log, one repo at a time. From there you can also do, after a confirmation, what your git client would do.</p><p>Three tools deal with git, and this page describes all of them. <strong>Git</strong> (Branches &amp; repos) sits at the
+bottom of the screen. <strong>Local</strong> (what is not committed) and <strong>Review</strong> (the conversation of the reviews)
+are in the left panel. The frame itself is described in <a href="/atlas-site/en/manual/panels-and-modules">panels and modules</a>.</p>
+<h2 id="show-or-hide-the-tab">Show or hide the tab</h2>
+<p>The icon bar at the bottom left shows or folds it. With no feature open, it is there by default. With a
+feature open, it stays folded until you open it. The keyboard chords are at the end of the page.</p>
+<h2 id="one-repo-at-a-time-chips-and-selector">One repo at a time: chips and selector</h2>
+<p>The tab shows <strong>one repo</strong> at a time. With a feature open, you get the repos of the feature. With no
+feature, you get all the member repos of the umbrella.</p>
+<ul>
+<li><strong>Up to six repos</strong>: one <strong>chip</strong> each. A <code>⚠</code> on a chip flags a worktree whose folder is gone, or a
+branch that has diverged from origin.</li>
+<li><strong>More than six</strong>: a single button, showing the selected repo, its facts and the number of repos. It
+opens a <strong>selector</strong> (type to filter, <code>↑</code> <code>↓</code> to move, <code>Enter</code> to choose, <code>Esc</code> to close) with two
+groups: <strong>Needs a look</strong> (a <code>⚠</code>, uncommitted changes, behind origin, or a failed read), then <strong>The others</strong>.</li>
+</ul>
+<p>In this button and this selector, each repo says in a few words what needs action: <code>3 changes</code>, <code>↓12</code>
+(commits on origin not yet pulled into the main folder), <code>could not read</code>. A quiet repo says nothing.</p>
+<h2 id="search-ctrl-k">Search: <code>Ctrl K</code></h2>
+<p><code>Ctrl K</code> (<code>⌘ K</code>), or a letter typed in the tab, opens a search with four groups: <strong>Repos</strong>, <strong>Branches</strong>,
+<strong>Worktrees</strong>, <strong>Commits</strong>. A repo, branch or worktree name matches from the first character. A sha or a
+commit message matches from three characters on, <strong>across all repos</strong>.</p>
+<h2 id="the-branch-tree-left">The branch tree (left)</h2>
+<p>For the selected repo, from top to bottom:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MAIN FOLDER</strong></td>
+<td>the checked-out branch (or <code>detached HEAD</code>) and its path</td>
+</tr>
+<tr>
+<td><strong>LINES</strong></td>
+<td><code>master</code>, <code>main</code> or <code>develop</code>, and their copies on each remote (<code>origin/master</code>): the lines you branch from and measure against</td>
+</tr>
+<tr>
+<td><strong>WORKTREES</strong></td>
+<td>each linked worktree; <code>folder gone</code> or <code>3 changes</code> when that applies, nothing when it is clean</td>
+</tr>
+<tr>
+<td><strong>LOCAL</strong></td>
+<td>your branches, grouped by prefix (<code>feat/</code>, <code>fix/</code>), with their state against the upstream</td>
+</tr>
+<tr>
+<td><strong>ORIGIN</strong> and other remotes</td>
+<td>folded at first</td>
+</tr>
+<tr>
+<td><strong>TAGS</strong></td>
+<td>folded at first</td>
+</tr>
+</tbody>
+</table>
+<p>Expected states are left out: <code>clean</code>, <code>= origin</code> and <code>no upstream</code> are not shown.</p>
+<h2 id="the-log-center">The log (center)</h2>
+<p>This is <code>git log --all --date-order</code>, loaded <strong>in pages of 200 commits</strong> as you scroll. Each line shows
+the graph, the subject with its labels, the author and the date.</p>
+<ul>
+<li><strong>One color per branch</strong>, the same for the local branch and its copy on origin.</li>
+<li><strong><code>master</code> (or <code>main</code>, <code>develop</code>) takes lane 0</strong>, with a thicker stroke.</li>
+<li><strong>Labels by kind</strong>: <code>HEAD</code> (ringed in the graph), local branches, remote branches, a <code>⇄</code> when the local
+branch and its copy point to the same commit, the worktree where a branch is checked out, and tags.</li>
+<li>With a feature open, <strong>the fork</strong> (the commit where the diff of the map starts) is marked <code>fork</code> on its line.</li>
+<li><code>↑</code> <code>↓</code> move from commit to commit; <code>→</code> goes to the first parent of the commit.</li>
+</ul>
+<p>Above the log: <strong>All branches</strong> ⇄ <strong>Focus PROJ-412</strong> (only the branches of the feature and its base; the
+choice is remembered <strong>per repo</strong>, and focus is the default when a feature is open), <strong>Filters</strong> (author,
+text, date, path; the button counts the ones in use) and <strong>↻ Fetch</strong> (<code>git fetch --prune</code> on this repo),
+which integrates nothing. The log follows the disk on its own while it is on screen.</p>
+<h2 id="the-details-right">The details (right)</h2>
+<p>What you see depends on your selection:</p>
+<ul>
+<li><strong>a commit</strong>: its sha, its parents (clickable), the author and date, its labels, and <strong>its files</strong>.
+Click a file to open it in the <a href="/atlas-site/en/manual/the-code">Code</a> with this commit’s change. Buttons offer a
+checkout, a branch or a worktree at this commit;</li>
+<li><strong>a branch</strong>: its state in one sentence (behind, diverged, deleted on origin, only on origin…), its
+sha, its upstream and its worktree;</li>
+<li><strong>a worktree</strong>: the folder, the branch, the commit, what is not committed, and buttons: <strong>Open ticket
+PROJ-412</strong>, <strong>Terminal here</strong>, <strong>Remove the worktree…</strong>. If its folder is gone, <strong>Clean up
+(git worktree prune)…</strong>.</li>
+</ul>
+<h2 id="actions-always-after-a-confirmation">Actions: always after a confirmation</h2>
+<p><strong>Right-click</strong> a commit, a branch label or a branch in the tree to open the menu of git actions. The
+actions are sorted into sections: go, create, integrate, remote, copy, destroy. An action that changes
+something first opens a <strong>confirmation</strong>, which shows:</p>
+<ul>
+<li>the <strong>title</strong> of the action and its <strong>consequence</strong>, in one sentence;</li>
+<li>the <strong>exact command</strong> that will run (for example <code>git merge feat/login-bug</code>);</li>
+<li>the <strong>folder</strong> where it runs, and its <strong>state</strong>: the uncommitted files found there, or
+<code>could not read</code>;</li>
+<li>an <strong>upfront refusal</strong>, in red, when the action cannot succeed (a folder that is not clean where it must
+be, an operation already in progress). The <strong>Run</strong> button then stays grayed out.</li>
+</ul>
+<p>An action that asks for a name or a mode refreshes the command at each keystroke.</p>
+<table>
+<thead>
+<tr>
+<th>On…</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a commit</td>
+<td>checkout of the branch that points to it (detached only if there is none) · new branch here · new worktree here · merge into the current branch · rebase the current branch onto it · cherry-pick · revert · reset here (<code>soft</code>, <code>mixed</code> or <code>hard</code>; <code>hard</code> erases uncommitted changes, and the confirmation says so) · compare with the main folder · copy the sha</td>
+</tr>
+<tr>
+<td>a branch</td>
+<td>checkout (a branch that only exists on origin is created to track it; on <code>origin/x</code>, your local branch that is behind <strong>moves forward</strong>) · merge into the current one · rebase the current one onto it · <strong>pull</strong> (<code>--ff-only</code>, where it is checked out) · push · <strong>force push</strong> (<code>--force-with-lease</code>, only on a diverged branch) · <a href="/atlas-site/en/manual/gitlab-and-github#merging-the-merge-request"><strong>merge its open MR</strong></a> · terminal in its folder · copy the name · delete</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Deleting a branch</strong> asks where: local, on origin, or both, with no default choice when both exist. It is
+refused on the current branch, on a branch checked out in a worktree and on a line (<code>master</code>, <code>main</code>,
+<code>develop</code>). A branch that is not merged says so first, with the commits you would lose.</p>
+<p>If git stops on a conflict, the error is shown as is under the command, and the confirmation offers
+<strong>Abort (git merge –abort)</strong>, or <code>rebase</code>, <code>cherry-pick</code>, <code>revert</code> depending on the operation in
+progress. Nothing is resolved for you. Once the action is done, the log and the map are read again.</p>
+<h2 id="open-the-ticket">Open the ticket</h2>
+<p>On a branch, the right-click menu offers <strong>Open ticket PROJ-412</strong>. If it is already the open feature, the
+menu says <code>already open</code>. The same button is in the details of a worktree.</p>
+<h2 id="with-a-feature-the-repos-column">With a feature: the repos column</h2>
+<p>When a feature is open, the <strong>Repos of PROJ-412</strong> column, left of the log, lists its repos. Click a repo to
+show it in the log. For each one you read:</p>
+<ul>
+<li>a square in <strong>its color</strong>, its name, then <code>→</code> and its <strong><a href="/atlas-site/en/manual/the-glossary#cible">target</a></strong>: the branch
+it must be merged into. The tooltip says where the target comes from; only a target <code>chosen by hand</code>
+says so on screen. Its menu changes the target, and the choice is shared with the team. If the review
+decides, Atlas writes nothing: it shows the <code>gh</code> or <code>glab</code> command to run;</li>
+<li><strong>one row per branch of the ticket</strong>, with its open MR next to it (<code>!227</code>, a link);</li>
+<li><code>merged into develop</code>, with branches folded, when there is nothing left to do there.</li>
+</ul>
+<p>When a repo has several branches for the ticket (the feat, then the fix redone under the same number), that
+is the <strong><a href="/atlas-site/en/manual/the-glossary#lignee">lineage</a></strong>: they are numbered <code>①</code>, <code>②</code>, <code>③</code>, from oldest to newest.</p>
+<p><strong>Click a <a href="/atlas-site/en/manual/the-glossary#rang">rank</a> to read it everywhere</strong>: <code>②</code> in every repo that has one. This is
+a personal <em>reading</em> choice, never shared. The map and the header follow, and the bar says
+<code>rank ② forced · back to auto</code>. Without a choice, Atlas reads the furthest-along branch; the tooltip says so.</p>
+<p><strong><a href="/atlas-site/en/manual/the-glossary#versions-paralleles">Parallel versions</a></strong> (neither contains the other) are not
+numbered. They are marked <code>version</code>, and a click reads that one for this repo (a shared choice).
+<strong>set aside</strong> takes a repo out of the feature, <strong>give back</strong> puts it back.</p>
+<h3 id="the-chips-one-fact-each">The chips: one fact each</h3>
+<table>
+<thead>
+<tr>
+<th>Chip</th>
+<th>The fact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>(none)</em></td>
+<td>checked out in the main folder, or nowhere (the tooltip says which)</td>
+</tr>
+<tr>
+<td><code>worktree</code></td>
+<td>checked out in a linked worktree</td>
+</tr>
+<tr>
+<td><code>merged</code>, in green</td>
+<td>merged into its target, and a merge proves it; if merged elsewhere, the chip names the line (<code>master</code>)</td>
+</tr>
+<tr>
+<td><code>no commit of its own</code></td>
+<td>nothing beyond the target, but no merge found: fast-forward, or a branch still empty</td>
+</tr>
+<tr>
+<td><code>7 commits not merged yet</code></td>
+<td>what is not yet in the line</td>
+</tr>
+<tr>
+<td><code>? not merged</code></td>
+<td>the commits could not be counted: the line is unreadable</td>
+</tr>
+<tr>
+<td><code>3 to push</code></td>
+<td>3 commits its upstream does not have: what a push would send</td>
+</tr>
+<tr>
+<td><code>no upstream</code></td>
+<td>the branch tracks nothing on origin (<code>2 to push · no upstream</code>)</td>
+</tr>
+<tr>
+<td><code>to push: could not read</code></td>
+<td>the count failed (never shown as zero)</td>
+</tr>
+<tr>
+<td><code>never pushed</code></td>
+<td>origin does not know this branch, checked out in no folder</td>
+</tr>
+<tr>
+<td><code>origin no longer has it</code></td>
+<td>origin deleted its copy: rewritten since (squash, rebase)</td>
+</tr>
+<tr>
+<td><code>2 changes</code></td>
+<td>not committed, in this folder</td>
+</tr>
+<tr>
+<td><code>5 behind</code></td>
+<td>origin has commits this folder does not</td>
+</tr>
+<tr>
+<td><code>read from origin · 3 behind</code></td>
+<td>a local branch that is behind, with nothing to lose: Atlas reads origin</td>
+</tr>
+<tr>
+<td><code>3 behind origin</code></td>
+<td>the local branch is kept: uncommitted work, unreadable state, or commits of its own</td>
+</tr>
+<tr>
+<td><code>could not compare to origin</code></td>
+<td>the local branch is read without knowing whether it is behind</td>
+</tr>
+<tr>
+<td><code>deleted</code></td>
+<td>branch deleted after its merge; the map is rebuilt from the merge</td>
+</tr>
+</tbody>
+</table>
+<p>When a merge is found, Atlas knows the <a href="/atlas-site/en/manual/the-glossary#fourche">fork</a> from before it, and the map stays
+readable. Without a merge commit, it does not claim a merge it did not see.</p>
+<p>A local branch that is strictly behind origin, checked out nowhere or in a clean folder, is read from
+origin: map, Code, Board, proof of merge. Atlas does not pull.</p>
+<h3 id="the-actions-in-the-bar">The actions in the bar</h3>
+<ul>
+<li><strong><code>Switch 2 repos to PROJ-412</code></strong>: one <code>git checkout</code> per repo, on the branch of the ticket. It appears
+only where git will accept it, and refuses a folder with uncommitted changes.</li>
+<li><strong><code>Update N repos</code></strong>: <code>git pull --ff-only</code> on the repos already on their branch, behind and clean. If git
+refuses, its message comes through verbatim.</li>
+</ul>
+<h2 id="local-what-is-nowhere-yet">Local: what is nowhere yet</h2>
+<p>Local is a tool in the left panel, next to Files. It is the “Commit” view of an IDE, but across <strong>all the
+checkouts of the umbrella</strong>, with or without an open feature: the main folder of each
+<a href="/atlas-site/en/manual/the-glossary#repo">repo</a> <em>and</em> each linked <a href="/atlas-site/en/manual/the-glossary#worktree">worktree</a>. Atlas watches
+them: whatever moves shows up on its own.</p>
+<p>At the top: <code>12 files uncommitted in 3 folders</code>, the number of checkouts read (hover to list them), the
+time of the last read (<code>read at 18:46:11 · watched</code>), and <code>↻</code>, the only way to reread even what has not
+changed. A checkout the machine cannot watch is <code>re-read on the heartbeat</code>, every 5 s.</p>
+<p>Below: <strong>Modified</strong> and <strong>Untracked</strong>, then what remains <strong>To push</strong>. In the first two: the checkout, its
+folders (empty chains are compacted) and its files. Each checkout line shows its
+<a href="/atlas-site/en/manual/the-glossary#branche">branch</a> name, the ticket it holds (highlighted if it is the open feature), and
+<code>worktree</code> when it is not the main folder. Click to fold anything; folds survive the refresh.</p>
+<p>The state of a file is a letter, as in git:</p>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M</code></td>
+<td>modified</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>added to the index</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>deleted</td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td>renamed (the old name shows behind an arrow)</td>
+</tr>
+<tr>
+<td><code>T</code></td>
+<td>type changed</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>untracked, never committed</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>in conflict</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Click a file to open it in the <a href="/atlas-site/en/manual/the-code">Code</a></strong>, with or without a feature, as a
+<a href="/atlas-site/en/manual/the-glossary#diff">diff</a> from <code>HEAD</code> to the working tree of <em>this</em> checkout
+(<code>on disk, compared with the last commit</code>), with the folder, branch, ticket and state. With no feature,
+the Files module shows <strong>the same letters</strong> (<a href="/atlas-site/en/manual/files-and-inventory">Files and inventory</a>). There is no
+diff for a worktree with a detached HEAD, and Atlas says so.</p>
+<blockquote>
+<p>⚠️ <strong>A failed read is never shown as “clean”.</strong> Local says <em>I could not re-read the local</em> and keeps the
+<strong>last successful read</strong>, with its date. Unreadable checkouts are counted: <code>N folders unreadable — I could not check</code>.</p>
+</blockquote>
+<p><strong>Commit from Local</strong>: check files, a whole folder, or just some hunks (<strong>hunks</strong> unfolds them). Write the
+message, then <strong>Commit…</strong> (<code>Ctrl+Enter</code>) or <strong>Commit and push…</strong>. <strong>Amend</strong> redoes the last commit. A
+confirmation shows what goes in. A commit touches only one folder at a time, under your git identity. If
+the index already holds files you did not check, the commit is refused, and they are named. Under
+<strong>To push</strong>, each folder has its own <strong>Push…</strong> button.</p>
+<h2 id="review-the-review-conversation">Review: the review conversation</h2>
+<p>Review is a tool in the left panel, and it needs an open feature. Atlas reads the conversation at the host
+and shows it <strong>in the order it happened</strong>, per repo: a separator <em>X pushed 3 commits</em>, then the threads
+open at that moment, then the next push. At the top, the bar counts <code>3 unresolved · across 8 threads</code>, and
+<code>↻</code> reads again.</p>
+<p>The word comes from the host: GitLab says “<a href="/atlas-site/en/manual/the-glossary#merge-request">merge request</a>” (<code>!12</code>),
+GitHub says “pull request” (<code>#12</code>). Across both, or when no host is read, the screen says <strong>review</strong>.</p>
+<p>An <code>Open:</code> row lists <strong>all</strong> the reviews of the feature, with their links. Each repo block repeats that
+link, a count (<code>4 threads · 1 unresolved</code>), the <a href="/atlas-site/en/manual/gitlab-and-github#merging-the-merge-request"><strong>Merge…</strong></a>
+button of an open review, and the <strong><a href="/atlas-site/en/manual/the-glossary#chip-d-integration">integration chip</a></strong>: <code>merged</code>
+or <code>nothing outside develop</code>. Its proof is <strong>git</strong>, never the status the host displays.</p>
+<blockquote>
+<p>⚠️ <strong>On GitHub, each commit is shown as a push</strong> (GitHub does not version its diff;
+<a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a>).</p>
+</blockquote>
+<p><strong>“Resolved” is the verdict of the code’s author at the host. It is not your validation.</strong> A resolved
+<a href="/atlas-site/en/manual/the-glossary#fil">thread</a> says so in words (<code>resolved by …</code>) and stays unfolded in Review. What
+<em>you</em> endorsed is a different axis: <a href="/atlas-site/en/manual/reviewing-and-endorsing">Reviewing and endorsing</a>.</p>
+<p>What the view refuses to hide: a pushed branch with no review (<code>no MR</code>), the <strong>general discussions</strong>
+(counted apart: <code>4 threads · 2 general discussions</code>), a thread <code>on the file</code> or with an unreadable line
+(<code>could not read its line</code>), a <code>bot</code> author when the host says so, a <strong>capped</strong> read, a repo or its
+discussions that cannot be read (never “0 threads”), <code>no remote</code>, <code>no token</code>, and who you are, if that was
+not read.</p>
+<p>Threads placed on a line also show up in the <a href="/atlas-site/en/manual/the-code">Code</a>, and all of them are in the
+<a href="/atlas-site/en/manual/the-glossary#journal">Journal</a>. To write and publish a thread, see
+<a href="/atlas-site/en/manual/ticket-threads-and-journal">Ticket, threads and Journal</a>.</p>
+<h2 id="git-for-the-shared-workspace">Git for the shared workspace</h2>
+<p><code>.atlas-workspace/</code> holds what you <strong>declare</strong>: endorsements, threads, specs. Sharing it means versioning
+it, from <strong>Config › Project</strong> (<a href="/atlas-site/en/manual/configuring-a-project">Configuring a project</a>), which states one
+<strong>status</strong> in a sentence:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>What is shown</th>
+<th>The action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>not a repo</td>
+<td><code>this workspace is not shared…</code></td>
+<td><code>Make a repo of this workspace</code></td>
+</tr>
+<tr>
+<td>no remote</td>
+<td><code>versioned, but with no remote repository…</code></td>
+<td><code>Connect a remote repo</code></td>
+</tr>
+<tr>
+<td>behind, or crossed</td>
+<td><code>colleagues have written — Atlas pulls it…</code></td>
+<td>none: the next round does it</td>
+</tr>
+<tr>
+<td>to send</td>
+<td><code>you have work nobody else sees yet</code></td>
+<td><code>Share</code></td>
+</tr>
+<tr>
+<td>silent remote, or offline</td>
+<td><code>your threads and your validations are not leaving…</code> (<code>what arrives is here…</code> if only sending is failing), then <code>the remote repository is not answering</code> or <code>no network</code></td>
+<td>none: each round retries</td>
+</tr>
+<tr>
+<td>blocked</td>
+<td><code>blocked by a state made outside Atlas…</code></td>
+<td>the command shown</td>
+</tr>
+<tr>
+<td>up to date</td>
+<td><code>up to date ✓</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Every minute, the instance does a <strong>round</strong>: it commits what you wrote, pulls the team’s work and pushes
+yours. Each person writes <strong>their own file</strong>
+(<a href="/atlas-site/en/manual/what-the-ai-reads-and-writes">one file per person</a>): nothing is merged. What arrives on the open
+feature is reread on its own, except while you are typing. When two versions of <code>ticket.md</code> cross, the
+newest stays and the other is filed next to it (<code>ticket.conflit-&lt;who&gt;-&lt;date&gt;.md</code>), and the Ticket says so.
+A pull or a send that returns nothing for 20 s is cut off, and the next round retries. A local commit or
+replay is never cut off.</p>
+<p><code>Pull</code> runs a round without sending, <code>Share</code> runs a round that sends (after confirmation), <code>Fetch</code> reads the
+remote again (if it succeeds, it clears the signal, except when only sending is silent). Your <strong>open</strong>
+threads and the branch you are reading stay in <code>curation/local/</code>. The <strong>Share my work automatically</strong> box is
+checked by default. The flag in the header lights up only when there is something to do: <code>⚠ workspace</code>
+(blocked, or a silent remote or no network three rounds in a row) or <code>⇧ workspace</code> (nothing has left for a day).</p>
+<p>A workspace stored inside another git repo refuses every operation: <em>is not a git repository of its own</em>.</p>
+<h2 id="shortcuts">Shortcuts</h2>
+<table>
+<thead>
+<tr>
+<th>Chord / key</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl K</code> (<code>⌘ K</code>)</td>
+<td>search for a repo, branch, worktree or commit (typing anywhere in the tab does the same)</td>
+</tr>
+<tr>
+<td><code>Space ↓ 0</code> · <code>Space ↓ ↓</code></td>
+<td>hide or show the bottom panel · enlarge or restore it</td>
+</tr>
+<tr>
+<td><code>Space ↓ b</code> · <code>l</code> · <code>r</code></td>
+<td>with Git shown: Branches &amp; repos · Local · Review</td>
+</tr>
+<tr>
+<td><code>↑</code> <code>↓</code></td>
+<td>move from commit to commit in the log</td>
+</tr>
+<tr>
+<td><code>→</code></td>
+<td>go to the first parent of the commit</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>close the selector, the search or the confirmation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-atlas-does-not-do">What Atlas does not do</h2>
+<ul>
+<li><strong>It never merges, rebases or pushes on its own.</strong> These actions exist in the tab, but run only on your
+click <strong>and</strong> a confirmation that shows the exact command. No AI tool leads there.</li>
+<li><strong>It never deletes anything on its own.</strong> A branch or a worktree goes only on your action, after the same
+confirmation.</li>
+<li><strong>It never writes to the index while reading</strong> (map, Code, AI). A commit on a
+<a href="/atlas-site/en/manual/the-glossary#repo-membre">member repo</a> only comes from Local, confirmed. The only automatic commit
+and push targets the <strong><a href="/atlas-site/en/manual/the-glossary#workspace-partage">shared workspace</a></strong>.</li>
+<li><strong>It does not resolve a conflict</strong>: it shows git’s error and offers to abort the operation.</li>
+<li><strong>It does not create a review, give an approval or resolve a thread</strong>: that happens at the host. The
+exceptions, on your click: <a href="/atlas-site/en/manual/ticket-threads-and-journal">publishing a thread</a> and
+<a href="/atlas-site/en/manual/gitlab-and-github#merging-the-merge-request">merging</a>.</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>Without a token, Review is empty, and it says so</strong> repo by repo, with a sentence naming what to do. To
+set the token, check that it was found, and see what has never been tested against GitHub (the
+conversation, publishing, forks, Enterprise), read <a href="/atlas-site/en/manual/gitlab-and-github">GitLab and GitHub</a>.</li>
+<li><strong>The log loads in pages of 200 commits.</strong> The next ones come as you scroll. A commit outside the branches
+read, or outside the focus, is reported instead of disappearing.</li>
+<li><strong>Local only refreshes while on screen</strong>: when you reopen it, it rereads what changes.</li>
+</ul>
+<nav class="suite" aria-label="Next and previous page"><a href="/atlas-site/en/manual/files-and-inventory"><small>← previous</small>Files and inventory</a><a class="droite" href="/atlas-site/en/manual/the-board"><small>next →</small>The Board</a></nav></article><nav class="cote toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#show-or-hide-the-tab">Show or hide the tab</a></li><li><a href="#one-repo-at-a-time-chips-and-selector">One repo at a time: chips and selector</a></li><li><a href="#search-ctrl-k">Search: Ctrl K</a></li><li><a href="#the-branch-tree-left">The branch tree (left)</a></li><li><a href="#the-log-center">The log (center)</a></li><li><a href="#the-details-right">The details (right)</a></li><li><a href="#actions-always-after-a-confirmation">Actions: always after a confirmation</a></li><li><a href="#open-the-ticket">Open the ticket</a></li><li><a href="#with-a-feature-the-repos-column">With a feature: the repos column</a></li><li><a class="h3" href="#the-chips-one-fact-each">The chips: one fact each</a></li><li><a class="h3" href="#the-actions-in-the-bar">The actions in the bar</a></li><li><a href="#local-what-is-nowhere-yet">Local: what is nowhere yet</a></li><li><a href="#review-the-review-conversation">Review: the review conversation</a></li><li><a href="#git-for-the-shared-workspace">Git for the shared workspace</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#what-atlas-does-not-do">What Atlas does not do</a></li><li><a href="#known-limits">Known limits</a></li></ul></nav></main><footer class="pied"><div class="dedans"><span>Atlas — review and approve the code your AI writes.</span><a href="/atlas-site/en/install">Install</a><a href="/atlas-site/en/manual/getting-started">Manual</a><a href="/atlas-site/en/articles">Writing</a></div></footer><script>
+    document.getElementById('theme-bt')?.addEventListener('click', () => {
+      const r = document.documentElement;
+      // clair → sombre → système, et le tour recommence. « Système » RETIRE la clé : c'est ce qui
+      // rend le choix distinct d'une absence de choix.
+      const suite = { clair: 'sombre', sombre: '', '': 'clair' };
+      const v = suite[r.dataset.theme || ''];
+      if (v) { r.dataset.theme = v; try { localStorage.setItem('atlas-site-theme', v); } catch {} }
+      else { delete r.dataset.theme; try { localStorage.removeItem('atlas-site-theme'); } catch {} }
+    });
+  </script></body></html>
